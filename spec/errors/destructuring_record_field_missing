@@ -1,0 +1,30 @@
+type Item {
+  name : String
+}
+
+component Main {
+  fun render : String {
+    let { title: title } = { name: "" }
+    title
+  }
+}
+--------------------------------------------------------------------------------
+░ ERROR (DESTRUCTURING_RECORD_FIELD_MISSING) ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+A required key is not present on this record:
+
+  Item(name: String)
+
+The key is here:
+
+    ┌ errors/destructuring_record_field_missing:7:11
+    ├───────────────────────────────────────────────
+   3│ }
+   4│
+   5│ component Main {
+   6│   fun render : String {
+   7│     let { title: title } = { name: "" }
+    │           ⌃⌃⌃⌃⌃
+   8│     title
+   9│   }
+  10│ }

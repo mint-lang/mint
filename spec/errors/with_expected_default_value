@@ -1,0 +1,12 @@
+component Test {
+  with value : String =
+--------------------------------------------------------------------------------
+░ ERROR (WITH_EXPECTED_DEFAULT_VALUE) ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+I was expecting the default value of a value but I found "a space" instead:
+
+   ┌ errors/with_expected_default_value:2:23
+   ├────────────────────────────────────────
+  1│ component Test {
+  2│   with value : String =
+   │                        ⌃⌃⌃⌃

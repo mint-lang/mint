@@ -8,11 +8,21 @@ module Mint
       property optional_count : Int32 = 0
       property label : String?
 
+      # Where an open function type (`Function(Html) with *`) is written: the
+      # values its functions need are given by whoever calls them.
+      property origin : Ast::Node?
+
+      # The listed needs of an open function type
+      # (`Function(Html) with { item : String }`), by name.
+      property needs : Hash(String, Checkable)?
+
       def initialize(
         @name,
         @parameters = [] of Checkable,
         @label = nil,
         @variants = [] of Type,
+        @origin = nil,
+        @needs = nil,
       )
       end
 
@@ -21,6 +31,19 @@ module Mint
       end
 
       def to_pretty
+        if items = needs
+          listed =
+            items.map { |key, value| "#{key} : #{value.to_pretty}" }
+
+          "#{pretty} with { #{listed.join(", ")} }"
+        elsif origin
+          "#{pretty} with *"
+        else
+          pretty
+        end
+      end
+
+      private def pretty
         if parameters.empty?
           name
         else

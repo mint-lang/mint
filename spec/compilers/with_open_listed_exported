@@ -1,0 +1,57 @@
+exports:
+  - Button
+================================================================================
+component Label {
+  with item : String = "none"
+
+  fun render : Html {
+    <span>item</span>
+  }
+}
+
+component Button {
+  property content : Function(Html) with { item : String }
+
+  fun render : Html {
+    <div>
+      <Label/>
+      content()
+    </div>
+  }
+}
+
+component Main {
+  fun render : Html {
+    provide { item: "apple" } {
+      <Button content={() { <Label/> }}/>
+    }
+  }
+}
+--------------------------------------------------------------------------------
+import {
+  createElement as A,
+  embed as B
+} from "./runtime.js";
+
+export const
+  C = ({
+    a
+  }) => {
+    return A(`span`, {}, [a])
+  },
+  D = ({
+    b = `none`,
+    content
+  }) => {
+    return A(`div`, {}, [
+      A(C, {
+        a: b
+      }),
+      content({
+        item: b
+      })
+    ])
+  };
+
+export const
+  Button = B(D);

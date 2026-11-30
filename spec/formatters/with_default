@@ -1,0 +1,27 @@
+type Ui {
+  theme : String
+}
+
+component Test {
+  with   ui:Ui={ theme: "light" }
+
+  fun render : String {
+    with   value:String="a" {
+      ui.theme + value
+    }
+  }
+}
+--------------------------------------------------------------------------------
+type Ui {
+  theme : String
+}
+
+component Test {
+  with ui : Ui = { theme: "light" }
+
+  fun render : String {
+    with value : String = "a" {
+      ui.theme + value
+    }
+  }
+}

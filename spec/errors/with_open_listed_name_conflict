@@ -1,0 +1,29 @@
+module Test {
+  fun field (render : Function(Html) with { item : String, item : String }) : Html {
+    render()
+  }
+}
+--------------------------------------------------------------------------------
+░ ERROR (ENTITY_NAME_CONFLICT) ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+There is already a need with the name "item" in this open function type:
+
+   ┌ errors/with_open_listed_name_conflict:2:45
+   ├─────────────────────────────────────────────────────────────────────────────────────
+  1│ module Test {
+  2│   fun field (render : Function(Html) with { item : String, item : String }) : Html {
+   │                                             ⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃
+  3│     render()
+  4│   }
+  5│ }
+
+You are trying to define something with the same name here:
+
+   ┌ errors/with_open_listed_name_conflict:2:60
+   ├─────────────────────────────────────────────────────────────────────────────────────
+  1│ module Test {
+  2│   fun field (render : Function(Html) with { item : String, item : String }) : Html {
+   │                                                            ⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃
+  3│     render()
+  4│   }
+  5│ }

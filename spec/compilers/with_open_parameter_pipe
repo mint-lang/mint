@@ -1,0 +1,49 @@
+component Wrap {
+  property item : Function(String, Html) with *
+
+  fun render : Html {
+    provide { theme: "dark" } {
+      <div>
+        "x" |> item()
+        "y" |> item
+      </div>
+    }
+  }
+}
+
+component Main {
+  fun render : Html {
+    <Wrap
+      item={
+        (value : String) {
+          with theme : String {
+            <span>value + theme</span>
+          }
+        }
+      }/>
+  }
+}
+--------------------------------------------------------------------------------
+import { createElement as A } from "./runtime.js";
+
+export const
+  B = ({
+    a
+  }) => {
+    const b = `dark`;
+    return A(`div`, {}, [
+      a(`x`, {
+        theme: b
+      }),
+      a(`y`, {
+        theme: b
+      })
+    ])
+  },
+  C = () => {
+    return A(B, {
+      a: (c, d) => {
+        return A(`span`, {}, [c + d.theme])
+      }
+    })
+  };

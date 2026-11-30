@@ -1,0 +1,59 @@
+module Forms {
+  fun field (render : Function(Html) with { tone : String }) : Html {
+    provide { tone: "loud" } {
+      render()
+    }
+  }
+}
+
+component Row {
+  with item : String
+
+  fun render : Html {
+    Forms.field(() { <span>item</span> })
+  }
+}
+
+component Main {
+  fun render : Html {
+    provide { item: "apple" } {
+      <Row/>
+    }
+  }
+}
+--------------------------------------------------------------------------------
+░ ERROR (WITH_NOT_LISTED) ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+The value "item" is needed by a function whose open type doesn't list it, so
+whoever calls the function can't give it. List it in the type or provide it in
+the function:
+
+  Row.render
+  → with item : String (errors/with_not_listed_member:13:28)
+
+The open function type is here:
+
+   ┌ errors/with_not_listed_member:2:23
+   ├──────────────────────────────────────────────────────────────────────
+  1│ module Forms {
+  2│   fun field (render : Function(Html) with { tone : String }) : Html {
+   │                       ⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃
+  3│     provide { tone: "loud" } {
+  4│       render()
+  5│     }
+  6│   }
+
+The function is here:
+
+    ┌ errors/with_not_listed_member:13:17
+    ├──────────────────────────────────────────
+   9│ component Row {
+  10│   with item : String
+  11│
+  12│   fun render : Html {
+  13│     Forms.field(() { <span>item</span> })
+    │                 ⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃
+  14│   }
+  15│ }
+  16│
+  17│ component Main {

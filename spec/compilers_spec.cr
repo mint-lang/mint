@@ -5,6 +5,7 @@ struct Config
 
   getter exports = [] of String
   getter? optimize = false
+  getter? program = false
 
   def initialize
   end
@@ -51,7 +52,7 @@ Dir
           generate_source_maps: false,
           optimize: config.optimize?,
           generate_manifest: false,
-          include_program: false,
+          include_program: config.program?,
           test: test_information,
           hash_routing: false,
           live_reload: false,

@@ -1,0 +1,52 @@
+================================================================================
+exports:
+  - Button
+================================================================================
+component Label {
+  with item : String
+
+  fun render : Html {
+    <span>item</span>
+  }
+}
+
+component Button {
+  property content : Function(Html) with { item : String }
+
+  fun render : Html {
+    content()
+  }
+}
+
+component Main {
+  fun render : Html {
+    provide { item: "apple" } {
+      <Button content={() { <Label/> }}/>
+    }
+  }
+}
+--------------------------------------------------------------------------------
+░ ERROR (WITH_OPEN_EXPORTED) ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+The value "item" is listed by an open function type of an exported function or
+component and has no default value, so nothing can give it when the function is
+called from JavaScript:
+
+  Button.render
+  → functions of Function(Html) with { item : String } (errors/with_open_exported:13:5)
+  → with item : String (errors/with_open_exported:10:44)
+
+The open function type is here:
+
+    ┌ errors/with_open_exported:10:22
+    ├───────────────────────────────────────────────────────────
+   6│   }
+   7│ }
+   8│
+   9│ component Button {
+  10│   property content : Function(Html) with { item : String }
+    │                      ⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃
+  11│
+  12│   fun render : Html {
+  13│     content()
+  14│   }

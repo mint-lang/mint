@@ -1,0 +1,104 @@
+type Ui {
+  theme : String
+}
+
+type Mode {
+  Light
+  Dark
+}
+
+module Defaults {
+  const THEME = "light"
+}
+
+module Labels {
+  fun mode : String {
+    with mode : Mode = Mode.Light {
+      case mode {
+        Light => "light"
+        Dark => "dark"
+      }
+    }
+  }
+}
+
+component Button {
+  with ui : Ui = { theme: Defaults.THEME }
+
+  fun render : Html {
+    <button class={ui.theme}>Labels.mode()</button>
+  }
+}
+
+component Main {
+  fun render : Html {
+    <div>
+      <Button/>
+
+      provide { ui: { theme: "dark" }, mode: Mode.Dark } {
+        <Button/>
+      }
+    </div>
+  }
+}
+--------------------------------------------------------------------------------
+import {
+  createElement as E,
+  pattern as D,
+  variant as A,
+  record as B,
+  match as C
+} from "./runtime.js";
+
+export const
+  F = A(0, `Dark`),
+  G = A(0, `Light`),
+  a = B(`Ui`),
+  b = `light`,
+  c = (d) => {
+    return C(d, [
+      [
+        D(G, []),
+        () => {
+          return `light`
+        }
+      ],
+      [
+        D(F, []),
+        () => {
+          return `dark`
+        }
+      ]
+    ])
+  },
+  H = ({
+    e,
+    f
+  }) => {
+    return E(`button`, {
+      className: f.theme
+    }, [c(e)])
+  },
+  I = ({
+    g = new G(),
+    h = a({
+      theme: b
+    })
+  }) => {
+    return E(`div`, {}, [
+      E(H, {
+        e: g,
+        f: h
+      }),
+      (() => {
+        const i = a({
+          theme: `dark`
+        });
+        const j = new F();
+        return E(H, {
+          e: j,
+          f: i
+        })
+      })()
+    ])
+  };

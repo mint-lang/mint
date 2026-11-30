@@ -1,0 +1,103 @@
+exports:
+  - Button
+  - Panel
+================================================================================
+type Maybe(a) {
+  Nothing
+  Just(a)
+}
+
+component Button {
+  with theme : String = "light"
+
+  fun label : String {
+    theme
+  }
+
+  fun render : Html {
+    <span>theme</span>
+  }
+}
+
+component Panel {
+  fun handleClick : String {
+    case button {
+      Maybe.Just(item) => item.label()
+      Maybe.Nothing => ""
+    }
+  }
+
+  fun render : Html {
+    <div onClick={handleClick}>
+      <Button as button/>
+    </div>
+  }
+}
+--------------------------------------------------------------------------------
+import {
+  patternVariable as G,
+  createElement as C,
+  useRefSignal as D,
+  pattern as F,
+  useMemo as B,
+  variant as A,
+  setRef as H,
+  embed as I,
+  match as E
+} from "./runtime.js";
+
+export const
+  J = A(1, `Just`),
+  K = A(0, `Nothing`),
+  L = ({
+    a = `light`,
+    _
+  }) => {
+    const b = (c) => {
+      return c
+    };
+    const d = B(() => {
+      return {}
+    }, []);
+    Object.assign(d, {
+      b: (e = a) => {
+        return (...f) => {
+          return b(e, ...f)
+        }
+      }
+    });
+    (_ ? _(d) : null);
+    return C(`span`, {}, [a])
+  },
+  M = ({
+    g = `light`
+  }) => {
+    const
+      h = D(new K()),
+      i = () => {
+        return E(h.value, [
+          [
+            F(J, [G]),
+            (j) => {
+              return j.b()()
+            }
+          ],
+          [
+            F(K, []),
+            () => {
+              return ``
+            }
+          ]
+        ])
+      };
+    return C(`div`, {
+      "onClick": i
+    }, [C(L, {
+      a: g,
+      _: H(h, J, K)
+    })])
+  };
+
+export const
+  Button = I(L),
+  Panel = I(M);

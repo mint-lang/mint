@@ -1,0 +1,42 @@
+type Maybe {
+  Just(String)
+}
+
+component Main {
+  fun render : String {
+    let Maybe.Just(key, other) = Maybe.Just("") or return ""
+    key
+  }
+}
+--------------------------------------------------------------------------------
+░ ERROR (DESTRUCTURING_NO_PARAMETER) ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+You are trying to destructure the 2 parameter from the type variant: Just
+
+The variant only has 1 parameters.
+
+You are trying to destructure it here:
+
+    ┌ errors/destructuring_no_parameter:7:25
+    ├─────────────────────────────────────────────────────────────
+   3│ }
+   4│
+   5│ component Main {
+   6│   fun render : String {
+   7│     let Maybe.Just(key, other) = Maybe.Just("") or return ""
+    │                         ⌃⌃⌃⌃⌃
+   8│     key
+   9│   }
+  10│ }
+
+The option is defined here:
+
+   ┌ errors/destructuring_no_parameter:2:3
+   ├──────────────────────────────────────
+  1│ type Maybe {
+  2│   Just(String)
+   │   ⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃
+  3│ }
+  4│
+  5│ component Main {
+  6│   fun render : String {
