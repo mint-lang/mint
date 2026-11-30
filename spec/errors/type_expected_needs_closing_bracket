@@ -1,0 +1,19 @@
+module Test {
+  fun field (render : Function(Html) with { item : String ) : Html {
+    render()
+  }
+}
+--------------------------------------------------------------------------------
+░ ERROR (TYPE_EXPECTED_NEEDS_CLOSING_BRACKET) ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+I was expecting the closing bracket of the needs of an open function but I found
+")" instead:
+
+   ┌ errors/type_expected_needs_closing_bracket:2:59
+   ├─────────────────────────────────────────────────────────────────────
+  1│ module Test {
+  2│   fun field (render : Function(Html) with { item : String ) : Html {
+   │                                                           ⌃
+  3│     render()
+  4│   }
+  5│ }

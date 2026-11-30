@@ -27,7 +27,11 @@ module Mint
             js.call(Builtin::CreateProvider, [
               [node.subscription] of Item,
               if update
-                compile_function(update, skip_const: true)
+                # It's an entry point (the runtime calls it): its hidden
+                # parameters default to the default values.
+                with_values(unit_values(update)) do
+                  compile_function(update, skip_const: true)
+                end
               else
                 js.arrow_function { js.return(js.null) }
               end,

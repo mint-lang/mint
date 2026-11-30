@@ -157,6 +157,8 @@ module Mint
         snippet node
       end unless result
 
+      record_landings(function_type, result, args)
+
       final = result.parameters.last
 
       if captures.empty?
@@ -170,6 +172,26 @@ module Mint
           captures.map { |index| result.parameters[index] }
 
         Type.new("Function", captures + [final])
+      end
+    end
+
+    # Records the type each argument lands in: the declared type of the
+    # parameter, or for a type variable the type it is resolved to if that is
+    # a stored open function type (otherwise the value keeps its own type).
+    def record_landings(function_type : Checkable, result : Checkable, args : Hash(Int32, Ast::Field))
+      args.each do |index, argument|
+        next if argument.discard?
+
+        case declared = function_type.parameters[index]?
+        when Type
+          artifacts.landings[argument.value] = declared
+        else
+          resolved = result.parameters[index]?
+
+          if (origin = type_origin(resolved)) && !call_slot(origin)
+            artifacts.landings[argument.value] = resolved
+          end
+        end
       end
     end
   end

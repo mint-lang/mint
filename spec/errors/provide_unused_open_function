@@ -1,0 +1,66 @@
+type Form {
+  name : String
+}
+
+component Input {
+  with form : Form
+
+  fun render : Html {
+    <input name={form.name}/>
+  }
+}
+
+module List {
+  fun append (items : Array(a), item : a) : Array(a) {
+    `[...#{items}, #{item}]`
+  }
+}
+
+store Later {
+  state renders : Array(Function(Html) with *) = []
+
+  fun add (render : Function(Html) with *) : Promise(Void) {
+    next { renders: List.append(renders, render) }
+  }
+}
+
+module Forms {
+  fun field (render : Function(Html) with *) : Promise(Void) {
+    provide { form: { name: "field" } } {
+      Later.add(() { render() })
+    }
+  }
+}
+
+component Main {
+  connect Later exposing { renders }
+
+  fun render : Html {
+    provide { form: { name: "main" } } {
+      <button onClick={(event : Html.Event) { Forms.field(() { <Input/> }) }}>
+        for view of renders {
+          view()
+        }
+      </button>
+    }
+  }
+}
+--------------------------------------------------------------------------------
+░ ERROR (PROVIDE_UNUSED) ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+The value "form" is provided but nothing reads it.
+
+The value in question is here:
+
+    ┌ errors/provide_unused_open_function:29:15
+    ├───────────────────────────────────────────────────────────────
+  25│ }
+  26│
+  27│ module Forms {
+  28│   fun field (render : Function(Html) with *) : Promise(Void) {
+  29│     provide { form: { name: "field" } } {
+    │               ⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃
+  30│       Later.add(() { render() })
+  31│     }
+  32│   }
+  33│ }

@@ -1,0 +1,44 @@
+global component Toast {
+  with theme : String = "light"
+
+  const COLOR = theme + "!"
+
+  state current : String = theme
+
+  fun label : String {
+    theme
+  }
+
+  fun render : Html {
+    <div>COLOR current label() theme</div>
+  }
+}
+
+component Main {
+  fun render : Html {
+    <div/>
+  }
+}
+--------------------------------------------------------------------------------
+import {
+  createElement as A,
+  signal as B
+} from "./runtime.js";
+
+export const
+  C = () => {
+    return A(`div`, {})
+  },
+  a = B(`light`),
+  b = `light` + `!`,
+  c = () => {
+    return `light`
+  },
+  D = () => {
+    return A(`div`, {}, [
+      b,
+      a.value,
+      c(),
+      `light`
+    ])
+  };

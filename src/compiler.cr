@@ -5,18 +5,17 @@ module Mint
 
     # Represents a compiled item
     alias Item = Ast::Node | Builtin | String | Signal | Indent | Raw | Size |
-                 Function | Await | SourceMapped | Record | Context |
-                 Variable | Encoder | Decoder | Asset | Deferred |
-                 ContextProvider | Tag
+                 Function | Await | SourceMapped | Record | HiddenProp |
+                 Variable | Encoder | Decoder | Asset | Deferred | Tag
 
     # Represents an generated identifier from the parts of the union type.
-    alias Id = Ast::Node | Variable | Encoder | Decoder | Record | Context | Size | Tag
+    alias Id = Ast::Node | Variable | Encoder | Decoder | Record | Size | Tag
 
     # Represents compiled code.
     alias Compiled = Array(Item)
 
     # Represents entities which are used in a program.
-    alias Used = Set(Ast::Node | Encoder | Decoder | Record | Builtin | Context | Tag)
+    alias Used = Set(Ast::Node | Encoder | Decoder | Record | Builtin | Tag)
 
     # Represents an reference to a deferred file
     record Deferred, value : Ast::Node
@@ -28,8 +27,8 @@ module Mint
     # Represents an reference to a file
     record Asset, value : Ast::Node
 
-    record ContextProvider, value : Ast::Node
-    record Context, value : Ast::Node
+    # Represents a value passed to a component as a hidden property.
+    record HiddenProp, component : Ast::Component, name : String
 
     # A node for tracking source mappings.
     record SourceMapped, value : Compiled, node : Ast::Node
@@ -104,11 +103,9 @@ module Mint
       Signal
       Batch
 
-      # Providers and Context.
+      # Providers.
       CreateProvider
       Subscriptions
-      CreateContext
-      UseContext
       UseId
       Uuid
 
@@ -251,7 +248,7 @@ module Mint
       if touched.includes?(node) || !node.in?(artifacts.checked)
         [] of Item
       else
-        ([SourceMapped.new(node: node, value: yield)] of Item).tap do
+        ([SourceMapped.new(node: node, value: wrap_open(node, yield))] of Item).tap do
           touched.add(node)
         end
       end
@@ -277,7 +274,7 @@ module Mint
       return unless node.in?(artifacts.checked)
       return if touched.includes?(node)
       touched.add(node)
-      yield
+      with_values(unit_values(node)) { with_cut({} of String => Compiled) { yield } }
     end
 
     # Resolves top-level nodes.
@@ -299,7 +296,7 @@ module Mint
             data.each do |language, node|
               if node.value.in?(artifacts.checked)
                 memo[language] ||= {} of String => Compiled
-                memo[language]["'#{key}'"] = compile(node.value)
+                memo[language]["'#{key}'"] = translation(node.value)
               end
             end
           end
@@ -319,6 +316,14 @@ module Mint
       end
     end
 
+    # Compiles the value of a translation. It's an entry point: the values
+    # it needs are their default values.
+    def translation(node : Ast::Node) : Compiled
+      with_values(default_values(top_node(node))) do
+        with_cut({} of String => Compiled) { compile(node) }
+      end
+    end
+
     def exports : Compiled
       exports =
         exported.compact_map do |node|
@@ -329,7 +334,7 @@ module Mint
                  Ast::Provider,
                  Ast::Module,
                  Ast::Store
-              {"#{parent.name.value}.#{node.name.value}", [node] of Item}
+              {"#{parent.name.value}.#{node.name.value}", exported_function(node)}
             end
           when Ast::Constant
             case parent = node.parent
@@ -356,6 +361,24 @@ module Mint
         [] of Item
       else
         ["export "] + js.constants(exports)
+      end
+    end
+
+    # Returns an exported function: its hidden parameters come first, so
+    # JavaScript calls it through a function which leaves them `undefined`
+    # (they get their default values).
+    def exported_function(node : Ast::Function) : Compiled
+      names =
+        hidden_names(node)
+
+      return [node] of Item if names.empty?
+
+      rest =
+        ["..."] + [Variable.new] of Item
+
+      js.arrow_function([rest]) do
+        js.return(js.call([node] of Item,
+          names.map { ["undefined"] of Item } + [rest]))
       end
     end
 
@@ -474,13 +497,11 @@ module Mint
 
     def gather_used(item : Item, used : Used)
       case item
-      in Variable, Deferred, String, Asset, Await, Raw, Size
+      in Variable, Deferred, String, Asset, Await, Raw, Size, HiddenProp
       in Tag
         used.add(item)
-      in SourceMapped, Function, ContextProvider
+      in SourceMapped, Function
         gather_used(item.value, used)
-      in Context
-        used.add(item)
       in Indent
         gather_used(item.items, used)
       in Signal

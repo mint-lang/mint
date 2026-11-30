@@ -1,0 +1,76 @@
+type Form {
+  name : String
+}
+
+component Input {
+  with form : Form
+  with theme : String
+
+  fun render : Html {
+    <input name={form.name} class={theme}/>
+  }
+}
+
+module Themes {
+  fun wrap (render : Function(Html) with *) : Html {
+    provide { theme: "dark" } {
+      render()
+    }
+  }
+}
+
+module Forms {
+  fun field (render : Function(Html) with *) : Html {
+    provide { form: { name: "email" } } {
+      Themes.wrap(() { render() })
+    }
+  }
+}
+
+component Main {
+  fun render : Html {
+    Forms.field(() { <Input/> })
+  }
+}
+--------------------------------------------------------------------------------
+import {
+  createElement as B,
+  record as A
+} from "./runtime.js";
+
+export const
+  a = A(`Form`),
+  b = (c) => {
+    const d = `dark`;
+    return c({
+      theme: d
+    })
+  },
+  e = (f) => {
+    const g = a({
+      name: `email`
+    });
+    return b((h) => {
+      return f({
+        form: g,
+        theme: h.theme
+      })
+    })
+  },
+  C = ({
+    i,
+    j
+  }) => {
+    return B(`input`, {
+      "name": i.name,
+      className: j
+    })
+  },
+  D = () => {
+    return e((k) => {
+      return B(C, {
+        i: k.form,
+        j: k.theme
+      })
+    })
+  };

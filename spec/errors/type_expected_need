@@ -1,0 +1,19 @@
+module Test {
+  fun field (render : Function(Html) with { }) : Html {
+    render()
+  }
+}
+--------------------------------------------------------------------------------
+░ ERROR (TYPE_EXPECTED_NEED) ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+I was expecting the name of a value an open function needs but I found "})"
+instead:
+
+   ┌ errors/type_expected_need:2:45
+   ├────────────────────────────────────────────────────────
+  1│ module Test {
+  2│   fun field (render : Function(Html) with { }) : Html {
+   │                                             ⌃⌃
+  3│     render()
+  4│   }
+  5│ }

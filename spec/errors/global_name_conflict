@@ -1,47 +1,47 @@
-module Main {
-  fun message() : String {
+module Dialog {
+  fun message : String {
     "Hello, world!"
   }
 }
 
-component Main {
+global component Dialog {
   fun render : Html {
-    <div>"#{Main.message()}"</div>
+    <div>Dialog.message()</div>
   }
 }
 --------------------------------------------------------------------------------
 ░ ERROR (GLOBAL_NAME_CONFLICT) ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
 
-There is already a module with the name: Main
+There is already a module with the name: Dialog
 
 You are trying to define something with the same name here:
 
     ┌ errors/global_name_conflict:7:1
-    ├───────────────────────────────────
+    ├────────────────────────────────
    3│     "Hello, world!"
    4│   }
    5│ }
    6│
-    │ ⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄
-   7│ component Main {
+    │ ⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄
+   7│ global component Dialog {
    8│   fun render : Html {
-   9│     <div>"#{Main.message()}"</div>
+   9│     <div>Dialog.message()</div>
   10│   }
   11│ }
-    │ ⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃
+    │ ⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃
 
 The module is defined here:
 
     ┌ errors/global_name_conflict:1:1
-    ├───────────────────────────────────
-    │ ⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄
-   1│ module Main {
-   2│   fun message() : String {
+    ├────────────────────────────────
+    │ ⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄⌄
+   1│ module Dialog {
+   2│   fun message : String {
    3│     "Hello, world!"
    4│   }
    5│ }
-    │ ⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃
+    │ ⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃
    6│
-   7│ component Main {
+   7│ global component Dialog {
    8│   fun render : Html {
-   9│     <div>"#{Main.message()}"</div>
+   9│     <div>Dialog.message()</div>

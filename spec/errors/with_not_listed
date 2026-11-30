@@ -1,0 +1,65 @@
+type Form {
+  name : String
+}
+
+component Input {
+  with form : Form
+  with theme : String
+
+  fun render : Html {
+    <input name={form.name} class={theme}/>
+  }
+}
+
+module Forms {
+  fun field (render : Function(Html) with { form : Form }) : Html {
+    render()
+  }
+}
+
+component Main {
+  fun render : Html {
+    provide { theme: "dark", form: { name: "email" } } {
+      Forms.field(() { <Input/> })
+    }
+  }
+}
+--------------------------------------------------------------------------------
+░ ERROR (WITH_NOT_LISTED) ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+The value "theme" is needed by a function whose open type doesn't list it, so
+whoever calls the function can't give it. List it in the type or provide it in
+the function:
+
+  Main.render
+  → <Input/> (errors/with_not_listed:23:24)
+  → with theme : String (errors/with_not_listed:10:36)
+
+The open function type is here:
+
+    ┌ errors/with_not_listed:15:23
+    ├────────────────────────────────────────────────────────────────────
+  11│   }
+  12│ }
+  13│
+  14│ module Forms {
+  15│   fun field (render : Function(Html) with { form : Form }) : Html {
+    │                       ⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃
+  16│     render()
+  17│   }
+  18│ }
+  19│
+
+The function is here:
+
+    ┌ errors/with_not_listed:23:19
+    ├─────────────────────────────────────────────────────────
+  19│
+  20│ component Main {
+  21│   fun render : Html {
+  22│     provide { theme: "dark", form: { name: "email" } } {
+  23│       Forms.field(() { <Input/> })
+    │                   ⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃
+  24│     }
+  25│   }
+  26│ }
