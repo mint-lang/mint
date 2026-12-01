@@ -1,0 +1,50 @@
+component Label {
+  with item : String = "none"
+
+  fun render : Html {
+    <span>item</span>
+  }
+}
+
+module M {
+  fun check (html : Html) : Bool {
+    true
+  }
+}
+
+suite "S" {
+  test "t" {
+    M.check(<Label/>)
+  }
+}
+--------------------------------------------------------------------------------
+import {
+  createElement as A,
+  testRunner as B
+} from "./runtime.js";
+
+export const
+  a = (b) => {
+    return true
+  },
+  C = ({
+    c
+  }) => {
+    return A(`span`, {}, [c])
+  };
+
+export default () => {
+  new B([{
+    tests: [{
+      proc: () => {
+        return a(A(C, {
+          c: `none`
+        }))
+      },
+      location: {"start":[16,2],"end":[18,3],"filename":"compilers/test_with_default"},
+      name: `t`
+    }],
+    location: {"start":[15,0],"end":[19,1],"filename":"compilers/test_with_default"},
+    name: `S`
+  }], {}, ``, ``)
+};

@@ -1,0 +1,13 @@
+module Test {
+  fun around (render : Function(Html)   with   {item:String,form   :   String}) : Html {
+    render()
+  }
+}
+--------------------------------------------------------------------------------
+module Test {
+  fun around (
+    render : Function(Html) with { item : String, form : String }
+  ) : Html {
+    render()
+  }
+}

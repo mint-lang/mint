@@ -1,0 +1,42 @@
+component Wrap {
+  property item : Function(String, Html) with *
+
+  fun render : Html {
+    <div>`#{item}("x")`</div>
+  }
+}
+
+component Main {
+  fun render : Html {
+    <Wrap
+      item={
+        (value : String) {
+          with theme : String {
+            <span>value + theme</span>
+          }
+        }
+      }/>
+  }
+}
+--------------------------------------------------------------------------------
+░ ERROR (WITH_NOT_PROVIDED) ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+The value "theme" is needed here but nothing provides it:
+
+  Main.render
+  → with theme : String (errors/with_not_provided_open_unknown_use:14:16)
+
+The value is needed by this:
+
+    ┌ errors/with_not_provided_open_unknown_use:14:16
+    ├────────────────────────────────────────────────
+  10│   fun render : Html {
+  11│     <Wrap
+  12│       item={
+  13│         (value : String) {
+  14│           with theme : String {
+    │                ⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃
+  15│             <span>value + theme</span>
+  16│           }
+  17│         }
+  18│       }/>

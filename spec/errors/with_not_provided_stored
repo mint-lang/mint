@@ -1,0 +1,70 @@
+component Label {
+  with item : String
+
+  fun render : Html {
+    <span>item</span>
+  }
+}
+
+store Dialogs {
+  state renders : Array(Function(Html) with *) = []
+
+  fun open (render : Function(Html) with *) : Promise(Void) {
+    next { renders: [render] }
+  }
+}
+
+component Main {
+  connect Dialogs exposing { renders }
+
+  fun render : Html {
+    <div>
+      provide { item: "apple" } {
+        <button onClick={(event : Html.Event) { Dialogs.open(() { <Label/> }) }}/>
+      }
+
+      for view of renders {
+        view()
+      }
+    </div>
+  }
+}
+--------------------------------------------------------------------------------
+░ ERROR (WITH_NOT_PROVIDED) ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+The value "item" is needed here but nothing provides it:
+
+  Main.render
+  → functions stored in Dialogs.renders (errors/with_not_provided_stored:27:9)
+  → <Label/> (errors/with_not_provided_stored:23:67)
+  → with item : String (errors/with_not_provided_stored:5:11)
+
+Provide it around this (or further up):
+
+    ┌ errors/with_not_provided_stored:27:9
+    ├───────────────────────────────────────────────────────────────────────────────────
+  23│         <button onClick={(event : Html.Event) { Dialogs.open(() { <Label/> }) }}/>
+  24│       }
+  25│
+  26│       for view of renders {
+  27│         view()
+    │         ⌃⌃⌃⌃
+  28│       }
+  29│     </div>
+  30│   }
+  31│ }
+
+The value is needed by this:
+
+    ┌ errors/with_not_provided_stored:5:11
+    ├─────────────────────────────────────
+   1│ component Label {
+   2│   with item : String
+   3│
+   4│   fun render : Html {
+   5│     <span>item</span>
+    │           ⌃⌃⌃⌃
+   6│   }
+   7│ }
+   8│
+   9│ store Dialogs {

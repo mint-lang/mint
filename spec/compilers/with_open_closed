@@ -1,0 +1,96 @@
+component Label {
+  with item : String
+
+  fun render : Html {
+    <span>item</span>
+  }
+}
+
+component Item {
+  with item : String
+
+  fun render : Html {
+    <div>
+      <span>item</span>
+      Wrapper.around(() { <button onClick={(event : Html.Event) { Debug.log(item) }}>item</button> })
+    </div>
+  }
+}
+
+module Debug {
+  fun log (value : String) : Promise(Void) {
+    `console.log(#{value})`
+  }
+}
+
+module Wrapper {
+  fun around (render : Function(Html) with *) : Html {
+    provide { item: "inner" } {
+      <div onClick={render}>
+        render()
+      </div>
+    }
+  }
+}
+
+component Main {
+  fun render : Html {
+    provide { item: "apple" } {
+      <div>
+        <Item/>
+        Wrapper.around(() { <Label/> })
+      </div>
+    }
+  }
+}
+--------------------------------------------------------------------------------
+import { createElement as A } from "./runtime.js";
+
+export const
+  a = (b) => {
+    const c = `inner`;
+    return A(`div`, {
+      "onClick": () => {
+        return b({
+          item: c
+        })
+      }
+    }, [b({
+      item: c
+    })])
+  },
+  d = (e) => {
+    return (console.log(e))
+  },
+  B = ({
+    f
+  }) => {
+    return A(`div`, {}, [
+      A(`span`, {}, [f]),
+      a((g) => {
+        return A(`button`, {
+          "onClick": (h) => {
+            return d(g.item)
+          }
+        }, [g.item])
+      })
+    ])
+  },
+  C = ({
+    i
+  }) => {
+    return A(`span`, {}, [i])
+  },
+  D = () => {
+    const j = `apple`;
+    return A(`div`, {}, [
+      A(B, {
+        f: j
+      }),
+      a((k) => {
+        return A(C, {
+          i: k.item
+        })
+      })
+    ])
+  };

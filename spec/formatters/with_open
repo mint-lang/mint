@@ -1,0 +1,11 @@
+module Test {
+  fun around (render : Function(Html)   with   *) : Html {
+    render()
+  }
+}
+--------------------------------------------------------------------------------
+module Test {
+  fun around (render : Function(Html) with *) : Html {
+    render()
+  }
+}

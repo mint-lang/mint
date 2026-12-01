@@ -1,0 +1,32 @@
+type Ui {
+  theme : String
+}
+
+component Main {
+  with ui : Ui = { theme: "light" }
+
+  const CLASS = ui.theme
+
+  fun render : Html {
+    <div class={CLASS}/>
+  }
+}
+--------------------------------------------------------------------------------
+import {
+  createElement as C,
+  useSignal as B,
+  record as A
+} from "./runtime.js";
+
+export const
+  a = A(`Ui`),
+  D = ({
+    b = a({
+      theme: `light`
+    })
+  }) => {
+    const c = B(b.theme);
+    return C(`div`, {
+      className: c.value
+    })
+  };

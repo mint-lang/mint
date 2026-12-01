@@ -1,0 +1,118 @@
+component Label {
+  with item : String = "none"
+  with theme : String
+
+  fun render : Html {
+    <span class={theme}>item</span>
+  }
+}
+
+module List {
+  fun append (items : Array(a), item : a) : Array(a) {
+    `[...#{items}, #{item}]`
+  }
+}
+
+store Dialogs {
+  state renders : Array(Function(Html) with { theme : String }) = []
+
+  fun open (render : Function(Html) with { theme : String }) : Promise(Void) {
+    next { renders: List.append(renders, render) }
+  }
+}
+
+component Host {
+  fun render : Html {
+    <div>
+      for view of Dialogs.renders {
+        provide { theme: "dark" } {
+          view()
+        }
+      }
+    </div>
+  }
+}
+
+component Row {
+  fun render : Html {
+    provide { item: "apple", theme: "light" } {
+      <button onClick={(event : Html.Event) { Dialogs.open(() { provide { item: "pear" } { <Label/> } }) }}>
+        <Label/>
+      </button>
+    }
+  }
+}
+
+component Main {
+  fun render : Html {
+    <div>
+      <Row/>
+      <Host/>
+    </div>
+  }
+}
+--------------------------------------------------------------------------------
+import {
+  createElement as B,
+  signal as A
+} from "./runtime.js";
+
+export const
+  a = (b, c) => {
+    return ([...b, c])
+  },
+  d = A([]),
+  e = (f) => {
+    return (() => {
+      d.value = a(d.value, f)
+    })()
+  },
+  C = ({
+    g,
+    h
+  }) => {
+    return B(`span`, {
+      className: h
+    }, [g])
+  },
+  D = () => {
+    const i = `apple`;
+    const j = `light`;
+    return B(`button`, {
+      "onClick": (k) => {
+        return e((l) => {
+          const m = `pear`;
+          return B(C, {
+            g: m,
+            h: l.theme
+          })
+        })
+      }
+    }, [B(C, {
+      g: i,
+      h: j
+    })])
+  },
+  E = () => {
+    return B(`div`, {}, [(() => {
+      const _0 = [];
+      const _1 = d.value;
+      let _i = -1;
+      for (let n of _1) {
+        _i++;
+        _0.push((() => {
+          const o = `dark`;
+          return n({
+            theme: o
+          })
+        })())
+      };
+      return _0
+    })()])
+  },
+  F = () => {
+    return B(`div`, {}, [
+      B(D, {}),
+      B(E, {})
+    ])
+  };

@@ -1,0 +1,68 @@
+component Label {
+  with item : String = "none"
+  with tone : String = "plain"
+
+  fun render : Html {
+    <span class={tone}>item</span>
+  }
+}
+
+store Dialogs {
+  state renders : Array(Function(Html) with { tone : String }) = []
+
+  fun open (render : Function(Html) with { item : String, tone : String }) : Promise(Void) {
+    next { renders: Array.push(renders, render) }
+  }
+}
+
+module Array {
+  fun push (array : Array(item), item : item) : Array(item) {
+    `[...#{array}, #{item}]`
+  }
+}
+
+component Main {
+  fun render : Html {
+    <button onClick={(event : Html.Event) { Dialogs.open(() { <Label/> }) }}/>
+  }
+}
+--------------------------------------------------------------------------------
+░ ERROR (WITH_NOT_LISTED) ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+The value "item" is needed by a function whose open type doesn't list it, so
+whoever calls the function can't give it. List it in the type or provide it in
+the function:
+
+  Dialogs.open
+  → functions of Function(Html) with { item : String, tone : String } (errors/with_not_listed_stored:14:41)
+  → with item : String (errors/with_not_listed_stored:13:44)
+
+The open function type is here:
+
+    ┌ errors/with_not_listed_stored:11:25
+    ├─────────────────────────────────────────────────────────────────────────────────────────────
+   7│   }
+   8│ }
+   9│
+  10│ store Dialogs {
+  11│   state renders : Array(Function(Html) with { tone : String }) = []
+    │                         ⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃
+  12│
+  13│   fun open (render : Function(Html) with { item : String, tone : String }) : Promise(Void) {
+  14│     next { renders: Array.push(renders, render) }
+  15│   }
+
+The function is here:
+
+    ┌ errors/with_not_listed_stored:14:41
+    ├─────────────────────────────────────────────────────────────────────────────────────────────
+  10│ store Dialogs {
+  11│   state renders : Array(Function(Html) with { tone : String }) = []
+  12│
+  13│   fun open (render : Function(Html) with { item : String, tone : String }) : Promise(Void) {
+  14│     next { renders: Array.push(renders, render) }
+    │                                         ⌃⌃⌃⌃⌃⌃
+  15│   }
+  16│ }
+  17│
+  18│ module Array {

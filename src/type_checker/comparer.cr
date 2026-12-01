@@ -55,7 +55,7 @@ module Mint
               end
             end
 
-          Type.new(node.name, parameters, node.label, variants)
+          Type.new(node.name, parameters, node.label, variants, node.origin, node.needs)
         else
           node
         end
@@ -139,6 +139,11 @@ module Mint
             end
           end
 
+          # An open function type stays open when it meets a closed one.
+          unless node1.origin
+            node1.origin = node2.origin
+            node1.needs = node2.needs
+          end
           node1
         else
           raise "Not unified!"
@@ -216,7 +221,7 @@ module Mint
             end
           end
 
-        Type.new(node.name, params, node.label, variants)
+        Type.new(node.name, params, node.label, variants, node.origin, node.needs)
       end
 
       def fresh(node : Record)

@@ -1,0 +1,122 @@
+type Maybe(a) {
+  Nothing
+  Just(a)
+}
+
+component Wrap {
+  property item : Function(Html) with * = () { with theme : String { <b>theme</b> } }
+
+  fun render : Html {
+    provide { theme: "dark" } {
+      <div>item()</div>
+    }
+  }
+}
+
+module Items {
+  fun make : Function(Html) with * {
+    () {
+      with theme : String {
+        <i>theme</i>
+      }
+    }
+  }
+}
+
+component Main {
+  state flag : Bool = true
+
+  fun render : Html {
+    <div>
+      <Wrap/>
+
+      <Wrap
+        item={
+          if flag {
+            () { with theme : String { <span>theme</span> } }
+          } else {
+            () { <span/> }
+          }
+        }/>
+
+      <Wrap
+        item={
+          case Maybe.Just("") {
+            Maybe.Just => () { with theme : String { <span>theme</span> } }
+            Maybe.Nothing => () { <span/> }
+          }
+        }/>
+
+      provide { theme: "light" } {
+        Items.make()()
+      }
+    </div>
+  }
+}
+--------------------------------------------------------------------------------
+import {
+  createElement as B,
+  newVariant as E,
+  useSignal as C,
+  pattern as F,
+  variant as A,
+  match as D
+} from "./runtime.js";
+
+export const
+  G = A(1, `Just`),
+  H = A(0, `Nothing`),
+  I = ({
+    a = (b) => {
+      return B(`b`, {}, [b.theme])
+    }
+  }) => {
+    const c = `dark`;
+    return B(`div`, {}, [a({
+      theme: c
+    })])
+  },
+  d = () => {
+    return (e) => {
+      return B(`i`, {}, [e.theme])
+    }
+  },
+  J = () => {
+    const f = C(true);
+    return B(`div`, {}, [
+      B(I, {}),
+      B(I, {
+        a: (f.value ? (g) => {
+          return B(`span`, {}, [g.theme])
+        } : (h) => {
+          return B(`span`, {})
+        })
+      }),
+      B(I, {
+        a: D(E(G)(``), [
+          [
+            F(G, []),
+            () => {
+              return (i) => {
+                return B(`span`, {}, [i.theme])
+              }
+            }
+          ],
+          [
+            F(H, []),
+            () => {
+              return (j) => {
+                return B(`span`, {})
+              }
+            }
+          ]
+        ])
+      }),
+      (() => {
+        const k = `light`;
+        return d()({
+          theme: k
+        })
+      })()
+    ])
+  };
