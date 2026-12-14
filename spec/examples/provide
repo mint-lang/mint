@@ -260,3 +260,62 @@ component Main {
     }
   }
 }
+-------------------------------------------------------------------------------
+type Entry {
+  Item(id : String, content : Function(Html) with *)
+  Other(content : Function(Html) with *)
+}
+
+type Content {
+  Normal(items : Array(Entry))
+}
+
+component List {
+  property content : Content
+
+  fun render : Html {
+    <div>
+      for entry of items {
+        case entry {
+          Item(id, render) =>
+            provide { value: id } {
+              render()
+            }
+
+          Other(render) =>
+            provide { value: "" } {
+              render()
+            }
+        }
+      }
+    </div>
+  }
+
+  get items : Array(Entry) {
+    case content {
+      Normal(items) => items
+    }
+  }
+}
+
+component Main {
+  fun render : Html {
+    <div>
+      <List
+        content={
+          Normal(
+            for id of ["a", "b"] {
+              Item(id, () { with value : String { <b>value</b> } })
+            })
+        }/>
+
+      <List
+        content={
+          Normal(
+            [
+              Other(() { with value : String { <i>value</i> } })
+            ])
+        }/>
+    </div>
+  }
+}

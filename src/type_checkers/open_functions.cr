@@ -119,14 +119,18 @@ module Mint
         {cache[parent]?} if parent.default == node
       when Ast::ArrayLiteral
         # An item of an array lands in the type of the items.
-        landing_type(parent).try do |item|
-          case type = item[0].try { |value| Comparer.prune(value) }
-          when Type
-            {type.parameters.first?} if type.name == "Array"
-          end
-        end
+        array_item_landing(parent)
+      when Ast::For
+        # The body of a `for` gives the items of the array it makes.
+        array_item_landing(parent) if parent.body == node
       when Ast::Field
         return unless parent.value == node
+
+        if (call = parent.parent).is_a?(Ast::Call)
+          if landed = tag_landing(call, parent)
+            return landed
+          end
+        end
 
         if artifacts.landings.has_key?(node)
           return {artifacts.landings[node]}
@@ -163,6 +167,39 @@ module Mint
         when Ast::HtmlElement
           # The browser calls event handlers: it can't give values.
           {nil.as(Checkable?)}
+        end
+      end
+    end
+
+    # Returns the type the items of an array land in, if the array (made by
+    # the node) lands in a declared one.
+    def array_item_landing(node : Ast::Node) : Tuple(Checkable?)?
+      landing_type(node).try do |item|
+        case type = item[0].try { |value| Comparer.prune(value) }
+        when Type
+          {type.parameters.first?} if type.name == "Array"
+        end
+      end
+    end
+
+    # A bare tag (`Item(id, () { … })`) has no declared parameters of its own:
+    # it's matched to a variant of the type the call lands in. Returns the type
+    # the argument (the field) lands in: the parameter of that variant.
+    def tag_landing(call : Ast::Call, field : Ast::Field) : Tuple(Checkable?)?
+      return unless (expression = call.expression).is_a?(Ast::Variable)
+      return if variables.has_key?(expression)
+      return unless @tags.includes?(expression.value)
+
+      case type = landing_type(call).try(&.[0]).try { |item| Comparer.prune(item) }
+      when Type
+        return unless variant = type.variants.find(&.name.==(expression.value))
+
+        return unless index = call.arguments.index(&.same?(field))
+
+        # Like a call of the variant itself (see `record_landings`).
+        case declared = variant.parameters[index]?
+        when Type
+          {declared.as(Checkable?)}
         end
       end
     end
