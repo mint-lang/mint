@@ -32,37 +32,62 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as B,
-  record as A
+  createElement as D,
+  instance as C,
+  useMemo as B,
+  record as A,
+  cells as E
 } from "./runtime.js";
 
 export const
   a = A(`Ui`),
-  C = ({
+  F = ({
     b,
     c = b.theme
   }) => {
-    const d = (e) => {
-      return e.theme
-    };
-    return B(`button`, {
-      className: b.theme
-    }, [
-      c,
-      d(b),
-      (() => {
-        const f = a({
-          theme: `inner`
-        });
-        return d(f)
-      })()
-    ])
-  },
-  D = () => {
-    const g = a({
-      theme: `dark`
+    const d = B(() => {
+      const e = C({
+        f: (g) => {
+          return g.theme
+        },
+        h: () => {
+          return D(`button`, {
+            className: e.b.value.theme
+          }, [
+            e.c.value,
+            e.f(e.b.value),
+            (() => {
+              const i = a({
+                theme: `inner`
+              });
+              return e.f(i)
+            })()
+          ])
+        }
+      });
+      return e
+    }, []);
+    E(d, {
+      c: 0,
+      b: 0
     });
-    return B(C, {
-      b: g
-    })
+    d.c.value = c;
+    d.b.value = b;
+    return d.h()
+  },
+  G = () => {
+    const j = B(() => {
+      const k = C({
+        l: () => {
+          const m = a({
+            theme: `dark`
+          });
+          return D(F, {
+            b: m
+          })
+        }
+      });
+      return k
+    }, []);
+    return j.l()
   };

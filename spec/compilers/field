@@ -15,16 +15,26 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as B,
+  createElement as D,
+  instance as C,
+  useMemo as B,
   record as A
 } from "./runtime.js";
 
 export const
   a = A(`Test`),
-  C = () => {
-    a({
-      a: `Hello`,
-      b: 0
-    });
-    return B(`div`, {})
+  E = () => {
+    const b = B(() => {
+      const c = C({
+        d: () => {
+          a({
+            a: `Hello`,
+            b: 0
+          });
+          return D(`div`, {})
+        }
+      });
+      return c
+    }, []);
+    return b.d()
   };

@@ -20,26 +20,36 @@ component Main {
 --------------------------------------------------------------------------------
 import {
   createProvider as B,
-  createElement as E,
+  createElement as F,
+  instance as E,
+  useMemo as D,
   record as C,
   signal as A,
-  useId as D
+  useId as G
 } from "./runtime.js";
 
 export const
   a = A(``),
   b = new Map(),
-  F = B(b, () => {
+  H = B(b, () => {
     return null
   }),
   c = C(`Subscription`),
-  G = () => {
-    const d = D();
-    F(d, () => {
+  I = () => {
+    const d = D(() => {
+      const e = E({
+        f: () => {
+          return F(`div`, {})
+        }
+      });
+      return e
+    }, []);
+    const g = G();
+    H(g, () => {
       return c({
         a: true,
         b: false
       })
     });
-    return E(`div`, {})
+    return d.f()
   };

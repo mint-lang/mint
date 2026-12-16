@@ -36,41 +36,55 @@ component Main {
 --------------------------------------------------------------------------------
 import {
   createProvider as A,
-  createElement as F,
-  useDidUpdate as E,
-  useEffect as D,
+  createElement as E,
+  useDidUpdate as H,
+  useEffect as G,
+  instance as D,
+  capture as I,
+  useMemo as C,
   record as B,
-  useId as C
+  useId as F
 } from "./runtime.js";
 
 export const
   a = new Map(),
-  G = A(a, () => {
+  J = A(a, () => {
     return null
   }),
   b = B(`MouseProvider.Data`),
-  H = () => {
-    const c = C();
-    D(() => {
-      (() => {
-        return null
-      })();
-      return () => {
-        return null
-      }
-    }, []);
-    E(() => {
-      return null
-    });
-    G(c, () => {
-      return (false ? b({
-        moves: (d) => {
+  K = () => {
+    const c = C(() => {
+      const d = D({
+        e: () => {
           return null
         },
-        ups: (e) => {
+        f: () => {
           return null
+        },
+        g: () => {
+          return null
+        },
+        h: () => {
+          return E(`div`, {})
         }
+      });
+      return d
+    }, []);
+    const i = F();
+    G(() => {
+      c.e();
+      return c.f
+    }, []);
+    H(c.g);
+    J(i, () => {
+      return (false ? b({
+        moves: I(1, (j) => {
+          return null
+        }),
+        ups: I(2, (k) => {
+          return null
+        })
       }) : null)
     });
-    return F(`div`, {})
+    return c.h()
   };

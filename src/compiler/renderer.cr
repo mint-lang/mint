@@ -127,6 +127,11 @@ module Mint
         in Signal
           # Signals are special because we need to use the `.value` accessor.
           append(io, "#{pool.of(item.value, base)}.value")
+        in Member
+          append(io, pool.of(item.instance, base))
+          append(io, ".")
+          render(item.member.as(Item), io)
+          append(io, ".value") if item.value
         in Size
           append(io, pool.of(item, base))
         in Tag

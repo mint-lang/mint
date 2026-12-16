@@ -29,44 +29,54 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  encodeVariant as I,
+  encodeVariant as K,
   decodeVariant as C,
   decodeString as D,
-  encodeMaybe as K,
-  encodeArray as H,
-  decodeArray as G,
+  encodeMaybe as M,
+  encodeArray as J,
+  decodeArray as I,
   decodeMaybe as E,
-  newVariant as F,
+  newVariant as H,
   decodeType as B,
-  identity as J,
-  compare as L,
+  identity as L,
+  instance as G,
+  compare as N,
+  useMemo as F,
   variant as A
 } from "./runtime.js";
 
 export const
-  M = A(1, `Err`),
-  N = A(1, `Just`),
-  O = A(0, `Nothing`),
-  P = A(1, `Ok`),
-  Q = A(2, `VariantWithMaybe`),
+  O = A(1, `Err`),
+  P = A(1, `Just`),
+  Q = A(0, `Nothing`),
+  R = A(1, `Ok`),
+  S = A(2, `VariantWithMaybe`),
   a = B(`DecodeTest`, {
-    "VariantWithMaybe": C(Q, [
-      D(P, M),
-      E(D(P, M), P, M, N, O)
-    ], P, M)
-  }, P, M),
-  R = () => {
-    const b = [
-      F(Q)(`A`, F(N)(`B`)),
-      F(Q)(`A`, new O())
-    ];
-    const c = G(a, P, M)((H(I([[
-      Q,
-      [
-        J,
-        K(J, N)
-      ]
-    ]]))(b)));
-    L(F(P)(b), c);
-    return ``
+    "VariantWithMaybe": C(S, [
+      D(R, O),
+      E(D(R, O), R, O, P, Q)
+    ], R, O)
+  }, R, O),
+  T = () => {
+    const b = F(() => {
+      const c = G({
+        d: () => {
+          const e = [
+            H(S)(`A`, H(P)(`B`)),
+            H(S)(`A`, new Q())
+          ];
+          const f = I(a, R, O)((J(K([[
+            S,
+            [
+              L,
+              M(L, P)
+            ]
+          ]]))(e)));
+          N(H(R)(e), f);
+          return ``
+        }
+      });
+      return c
+    }, []);
+    return b.d()
   };

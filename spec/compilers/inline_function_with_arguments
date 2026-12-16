@@ -13,13 +13,27 @@ component Main {
   }
 }
 --------------------------------------------------------------------------------
-export const A = () => {
-  const a = () => {
-    const b = (c) => {
-      return c
-    };
-    return b(`Joe`)
-  };
-  a();
-  return ``
+import {
+  instance as B,
+  capture as C,
+  useMemo as A
+} from "./runtime.js";
+
+export const D = () => {
+  const a = A(() => {
+    const b = B({
+      c: () => {
+        const d = C(1, (e) => {
+          return e
+        });
+        return d(`Joe`)
+      },
+      f: () => {
+        b.c();
+        return ``
+      }
+    });
+    return b
+  }, []);
+  return a.f()
 };

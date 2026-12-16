@@ -44,7 +44,13 @@ component Main {
   }
 }
 --------------------------------------------------------------------------------
-import { createElement as A } from "./runtime.js";
+import {
+  createElement as A,
+  instance as C,
+  capture as D,
+  useMemo as B,
+  cells as E
+} from "./runtime.js";
 
 export const
   a = (b) => {
@@ -62,35 +68,70 @@ export const
   d = (e) => {
     return (console.log(e))
   },
-  B = ({
+  F = ({
     f
   }) => {
-    return A(`div`, {}, [
-      A(`span`, {}, [f]),
-      a((g) => {
-        return A(`button`, {
-          "onClick": (h) => {
-            return d(g.item)
-          }
-        }, [g.item])
-      })
-    ])
+    const g = B(() => {
+      const h = C({
+        i: () => {
+          return A(`div`, {}, [
+            A(`span`, {}, [h.f.value]),
+            a(D(2, (j) => {
+              return A(`button`, {
+                "onClick": D([
+                  1,
+                  j
+                ], (k) => {
+                  return d(j.item)
+                })
+              }, [j.item])
+            }))
+          ])
+        }
+      });
+      return h
+    }, []);
+    E(g, {
+      f: 0
+    });
+    g.f.value = f;
+    return g.i()
   },
-  C = ({
-    i
+  G = ({
+    l
   }) => {
-    return A(`span`, {}, [i])
+    const m = B(() => {
+      const n = C({
+        o: () => {
+          return A(`span`, {}, [n.l.value])
+        }
+      });
+      return n
+    }, []);
+    E(m, {
+      l: 0
+    });
+    m.l.value = l;
+    return m.o()
   },
-  D = () => {
-    const j = `apple`;
-    return A(`div`, {}, [
-      A(B, {
-        f: j
-      }),
-      a((k) => {
-        return A(C, {
-          i: k.item
-        })
-      })
-    ])
+  H = () => {
+    const p = B(() => {
+      const q = C({
+        r: () => {
+          const s = `apple`;
+          return A(`div`, {}, [
+            A(F, {
+              f: s
+            }),
+            a(D(3, (t) => {
+              return A(G, {
+                l: t.item
+              })
+            }))
+          ])
+        }
+      });
+      return q
+    }, []);
+    return p.r()
   };

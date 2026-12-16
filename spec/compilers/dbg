@@ -4,13 +4,25 @@ component Main {
   }
 }
 --------------------------------------------------------------------------------
-import { inspect as A } from "./runtime.js";
+import {
+  instance as B,
+  inspect as C,
+  useMemo as A
+} from "./runtime.js";
 
-export const B = () => {
-  return (() => {
-    const a = `Hello World!`;
-    console.log(`compilers/dbg:3:4`);
-    console.log(A(a));
-    return a
-  })()
+export const D = () => {
+  const a = A(() => {
+    const b = B({
+      c: () => {
+        return (() => {
+          const d = `Hello World!`;
+          console.log(`compilers/dbg:3:4`);
+          console.log(C(d));
+          return d
+        })()
+      }
+    });
+    return b
+  }, []);
+  return a.c()
 };

@@ -37,19 +37,21 @@ component Panel {
 import {
   patternVariable as G,
   createElement as C,
-  useRefSignal as D,
+  useRefSignal as J,
+  instance as D,
   pattern as F,
   useMemo as B,
   variant as A,
   setRef as H,
-  embed as I,
+  embed as K,
+  cells as I,
   match as E
 } from "./runtime.js";
 
 export const
-  J = A(1, `Just`),
-  K = A(0, `Nothing`),
-  L = ({
+  L = A(1, `Just`),
+  M = A(0, `Nothing`),
+  N = ({
     a = `light`,
     _
   }) => {
@@ -69,35 +71,46 @@ export const
     (_ ? _(d) : null);
     return C(`span`, {}, [a])
   },
-  M = ({
+  O = ({
     g = `light`
   }) => {
-    const
-      h = D(new K()),
-      i = () => {
-        return E(h.value, [
-          [
-            F(J, [G]),
-            (j) => {
-              return j.b()()
-            }
-          ],
-          [
-            F(K, []),
-            () => {
-              return ``
-            }
-          ]
-        ])
-      };
-    return C(`div`, {
-      "onClick": i
-    }, [C(L, {
-      a: g,
-      _: H(h, J, K)
-    })])
+    const h = B(() => {
+      const i = D({
+        j: () => {
+          return E(i.k.value, [
+            [
+              F(L, [G]),
+              (l) => {
+                return l.b()()
+              }
+            ],
+            [
+              F(M, []),
+              () => {
+                return ``
+              }
+            ]
+          ])
+        },
+        m: () => {
+          return C(`div`, {
+            "onClick": i.j
+          }, [C(N, {
+            a: i.g.value,
+            _: H(i.k, L, M)
+          })])
+        }
+      });
+      return i
+    }, []);
+    I(h, {
+      g: 0
+    });
+    h.g.value = g;
+    h.k = J(new M());
+    return h.m()
   };
 
 export const
-  Button = I(L),
-  Panel = I(M);
+  Button = K(N),
+  Panel = K(O);

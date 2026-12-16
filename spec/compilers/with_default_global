@@ -21,24 +21,34 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as A,
-  signal as B
+  createElement as C,
+  instance as B,
+  useMemo as A,
+  signal as D
 } from "./runtime.js";
 
 export const
-  C = () => {
-    return A(`div`, {})
+  E = () => {
+    const a = A(() => {
+      const b = B({
+        c: () => {
+          return C(`div`, {})
+        }
+      });
+      return b
+    }, []);
+    return a.c()
   },
-  a = B(`light`),
-  b = `light` + `!`,
-  c = () => {
+  d = D(`light`),
+  e = `light` + `!`,
+  f = () => {
     return `light`
   },
-  D = () => {
-    return A(`div`, {}, [
-      b,
-      a.value,
-      c(),
+  F = () => {
+    return C(`div`, {}, [
+      e,
+      d.value,
+      f(),
       `light`
     ])
   };

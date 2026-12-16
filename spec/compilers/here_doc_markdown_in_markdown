@@ -17,68 +17,78 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as A,
-  fragment as B
+  createElement as C,
+  fragment as D,
+  instance as B,
+  useMemo as A
 } from "./runtime.js";
 
-export const C = () => {
-  return A(B, {}, [A('pre', {}, [A('code', {
-    class: "language-mint"
-  }, [
-    A('span', {
-      class: "line"
-    }, [
-      `<<#MD(`,
-      A('span', {
-        class: "keyword"
-      }, [`highlight`]),
-      `)`,
-      A('span', {
-        class: "string"
-      }, [``])
-    ]),
-    A('span', {
-      class: "line"
-    }, [A('span', {
-      class: "string"
-    }, [`This is a paragraph.`])]),
-    A('span', {
-      class: "line"
-    }, [A('span', {
-      class: "string"
-    }, [``])]),
-    A('span', {
-      class: "line"
-    }, [A('span', {
-      class: "string"
-    }, [`\`\`\`mint`])]),
-    A('span', {
-      class: "line"
-    }, [A('span', {
-      class: "string"
-    }, [`module Mint {`])]),
-    A('span', {
-      class: "line"
-    }, [A('span', {
-      class: "string"
-    }, [`  // This will be syntax highlighted`])]),
-    A('span', {
-      class: "line"
-    }, [A('span', {
-      class: "string"
-    }, [`}`])]),
-    A('span', {
-      class: "line"
-    }, [A('span', {
-      class: "string"
-    }, [`\`\`\``])]),
-    A('span', {
-      class: "line"
-    }, [
-      A('span', {
-        class: "string"
-      }, [``]),
-      `MD`
-    ])
-  ])])])
+export const E = () => {
+  const a = A(() => {
+    const b = B({
+      c: () => {
+        return C(D, {}, [C('pre', {}, [C('code', {
+          class: "language-mint"
+        }, [
+          C('span', {
+            class: "line"
+          }, [
+            `<<#MD(`,
+            C('span', {
+              class: "keyword"
+            }, [`highlight`]),
+            `)`,
+            C('span', {
+              class: "string"
+            }, [``])
+          ]),
+          C('span', {
+            class: "line"
+          }, [C('span', {
+            class: "string"
+          }, [`This is a paragraph.`])]),
+          C('span', {
+            class: "line"
+          }, [C('span', {
+            class: "string"
+          }, [``])]),
+          C('span', {
+            class: "line"
+          }, [C('span', {
+            class: "string"
+          }, [`\`\`\`mint`])]),
+          C('span', {
+            class: "line"
+          }, [C('span', {
+            class: "string"
+          }, [`module Mint {`])]),
+          C('span', {
+            class: "line"
+          }, [C('span', {
+            class: "string"
+          }, [`  // This will be syntax highlighted`])]),
+          C('span', {
+            class: "line"
+          }, [C('span', {
+            class: "string"
+          }, [`}`])]),
+          C('span', {
+            class: "line"
+          }, [C('span', {
+            class: "string"
+          }, [`\`\`\``])]),
+          C('span', {
+            class: "line"
+          }, [
+            C('span', {
+              class: "string"
+            }, [``]),
+            `MD`
+          ])
+        ])])])
+      }
+    });
+    return b
+  }, []);
+  return a.c()
 };

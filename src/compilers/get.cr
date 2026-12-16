@@ -8,7 +8,7 @@ module Mint
         body =
           js.arrow_function(hidden_parameters(node)) { body }
 
-        {node, node, body}
+        {node, node, through_instance(node, body)}
       end
     end
   end

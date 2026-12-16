@@ -14,64 +14,74 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as A,
-  fragment as B
+  createElement as C,
+  fragment as D,
+  instance as B,
+  useMemo as A
 } from "./runtime.js";
 
-export const C = () => {
-  return A(B, {}, [
-    A('p', {}, [`#{name}`]),
-    A('pre', {}, [A('code', {
-      class: "language-mint"
-    }, [
-      A('span', {
-        class: "line"
-      }, [`\`Something\`
+export const E = () => {
+  const a = A(() => {
+    const b = B({
+      c: () => {
+        return C(D, {}, [
+          C('p', {}, [`#{name}`]),
+          C('pre', {}, [C('code', {
+            class: "language-mint"
+          }, [
+            C('span', {
+              class: "line"
+            }, [`\`Something\`
 `]),
-      A('span', {
-        class: "line"
-      }, [
-        ``,
-        A('span', {
-          class: "string"
-        }, [`"#{`]),
-        A('span', {
-          class: "variable"
-        }, [`name`]),
-        A('span', {
-          class: "string"
-        }, [`}"`]),
-        `
+            C('span', {
+              class: "line"
+            }, [
+              ``,
+              C('span', {
+                class: "string"
+              }, [`"#{`]),
+              C('span', {
+                class: "variable"
+              }, [`name`]),
+              C('span', {
+                class: "string"
+              }, [`}"`]),
+              `
 `
-      ]),
-      A('span', {
-        class: "line"
-      }, [
-        ``,
-        A('span', {
-          class: "string"
-        }, [`"First line" \\`]),
-        `
+            ]),
+            C('span', {
+              class: "line"
+            }, [
+              ``,
+              C('span', {
+                class: "string"
+              }, [`"First line" \\`]),
+              `
 `
-      ]),
-      A('span', {
-        class: "line"
-      }, [
-        ``,
-        A('span', {
-          class: "string"
-        }, [`"Second line" \\`]),
-        `
+            ]),
+            C('span', {
+              class: "line"
+            }, [
+              ``,
+              C('span', {
+                class: "string"
+              }, [`"Second line" \\`]),
+              `
 `
-      ]),
-      A('span', {
-        class: "line"
-      }, [
-        ``,
-        A('span', {
-          class: "string"
-        }, [`"Third line"`])
-      ])
-    ])])
-  ])
+            ]),
+            C('span', {
+              class: "line"
+            }, [
+              ``,
+              C('span', {
+                class: "string"
+              }, [`"Third line"`])
+            ])
+          ])])
+        ])
+      }
+    });
+    return b
+  }, []);
+  return a.c()
 };

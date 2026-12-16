@@ -6,9 +6,10 @@ module Mint
 
         if fallback = node.fallback
           variable = Variable.new
+          mark = Variable.count
 
           expressions.unshift(js.const(variable,
-            js.arrow_function { js.return(compile(fallback)) }))
+            closure(fallback, fallback, mark) { js.return(compile(fallback)) }))
 
           @fallbacks[fallback] = variable
         end

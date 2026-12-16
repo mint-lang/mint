@@ -8,14 +8,26 @@ component Main {
   }
 }
 --------------------------------------------------------------------------------
-import { promiseAll as A } from "./runtime.js";
+import {
+  promiseAll as C,
+  instance as B,
+  useMemo as A
+} from "./runtime.js";
 
-export const B = () => {
-  (async () => {
-    return await A([
-      `a`,
-      `b`
-    ])
-  })();
-  return `Hello`
+export const D = () => {
+  const a = A(() => {
+    const b = B({
+      c: () => {
+        (async () => {
+          return await C([
+            `a`,
+            `b`
+          ])
+        })();
+        return `Hello`
+      }
+    });
+    return b
+  }, []);
+  return a.c()
 };

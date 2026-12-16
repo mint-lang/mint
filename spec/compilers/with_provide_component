@@ -47,8 +47,12 @@ component UserCard {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as B,
-  record as A
+  createElement as D,
+  instance as C,
+  capture as F,
+  useMemo as B,
+  record as A,
+  cells as E
 } from "./runtime.js";
 
 export const
@@ -58,39 +62,77 @@ export const
     e.log(f);
     return d.baseUrl + f
   },
-  C = ({
+  G = ({
     g,
     h,
     i
   }) => {
-    return B(`div`, {}, [c(g, h, i)])
+    const j = B(() => {
+      const k = C({
+        l: () => {
+          return D(`div`, {}, [c(k.g.value, k.h.value, k.i.value)])
+        }
+      });
+      return k
+    }, []);
+    E(j, {
+      i: 0,
+      g: 0,
+      h: 0
+    });
+    j.i.value = i;
+    j.g.value = g;
+    j.h.value = h;
+    return j.l()
   },
-  D = ({
-    j,
-    k
+  H = ({
+    m,
+    n
   }) => {
-    const l = (m) => {
-      return c(j, k, `1`)
-    };
-    return B(`div`, {
-      "onClick": l
-    }, [B(C, {
-      i: `1`,
-      g: j,
-      h: k
-    })])
+    const o = B(() => {
+      const p = C({
+        q: (r) => {
+          return c(p.m.value, p.n.value, `1`)
+        },
+        s: () => {
+          return D(`div`, {
+            "onClick": p.q
+          }, [D(G, {
+            i: `1`,
+            g: p.m.value,
+            h: p.n.value
+          })])
+        }
+      });
+      return p
+    }, []);
+    E(o, {
+      m: 0,
+      n: 0
+    });
+    o.m.value = m;
+    o.n.value = n;
+    return o.s()
   },
-  E = () => {
-    const n = a({
-      baseUrl: `https://staging`
-    });
-    const o = b({
-      log: (p) => {
-        return null
-      }
-    });
-    return B(D, {
-      j: n,
-      k: o
-    })
+  I = () => {
+    const t = B(() => {
+      const u = C({
+        v: () => {
+          const w = a({
+            baseUrl: `https://staging`
+          });
+          const x = b({
+            log: F(1, (y) => {
+              return null
+            })
+          });
+          return D(H, {
+            m: w,
+            n: x
+          })
+        }
+      });
+      return u
+    }, []);
+    return t.v()
   };

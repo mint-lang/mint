@@ -5,9 +5,21 @@ component Main {
   }
 }
 --------------------------------------------------------------------------------
-import { compare as A } from "./runtime.js";
+import {
+  instance as B,
+  compare as C,
+  useMemo as A
+} from "./runtime.js";
 
-export const B = () => {
-  A(`a`, `b`) && !A(true, false);
-  return ``
+export const D = () => {
+  const a = A(() => {
+    const b = B({
+      c: () => {
+        C(`a`, `b`) && !C(true, false);
+        return ``
+      }
+    });
+    return b
+  }, []);
+  return a.c()
 };

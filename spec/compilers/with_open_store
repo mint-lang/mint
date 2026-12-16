@@ -52,8 +52,12 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as B,
-  signal as A
+  createElement as D,
+  instance as C,
+  capture as F,
+  useMemo as B,
+  signal as A,
+  cells as E
 } from "./runtime.js";
 
 export const
@@ -66,48 +70,92 @@ export const
       d.value = a(d.value, f)
     })()
   },
-  C = ({
+  G = ({
     g
   }) => {
-    return B(`span`, {}, [g])
+    const h = B(() => {
+      const i = C({
+        j: () => {
+          return D(`span`, {}, [i.g.value])
+        }
+      });
+      return i
+    }, []);
+    E(h, {
+      g: 0
+    });
+    h.g.value = g;
+    return h.j()
   },
-  D = () => {
-    const h = `apple`;
-    return B(`button`, {
-      "onClick": (i) => {
-        return e((j) => {
-          return B(C, {
-            g: j.item
-          })
-        })
-      }
-    }, [B(C, {
-      g: h
-    })])
+  H = () => {
+    const k = B(() => {
+      const l = C({
+        m: () => {
+          const n = `apple`;
+          return D(`button`, {
+            "onClick": F(2, (o) => {
+              return e(F(1, (p) => {
+                return D(G, {
+                  g: p.item
+                })
+              }))
+            })
+          }, [D(G, {
+            g: n
+          })])
+        }
+      });
+      return l
+    }, []);
+    return k.m()
   },
-  E = ({
-    k
+  I = ({
+    q
   }) => {
-    return B(`div`, {}, [(() => {
-      const _0 = [];
-      const _1 = d.value;
-      let _i = -1;
-      for (let l of _1) {
-        _i++;
-        _0.push(l({
-          item: k
-        }))
-      };
-      return _0
-    })()])
+    const r = B(() => {
+      const s = C({
+        t: () => {
+          return D(`div`, {}, [(() => {
+            const _0 = [];
+            const _1 = d.value;
+            let _i = -1;
+            for (let u of _1) {
+              _i++;
+              _0.push(u({
+                item: s.q.value
+              }))
+            };
+            return _0
+          })()])
+        }
+      });
+      return s
+    }, []);
+    E(r, {
+      q: 0
+    });
+    r.q.value = q;
+    return r.t()
   },
-  F = ({
-    m = `none`
+  J = ({
+    v = `none`
   }) => {
-    return B(`div`, {}, [
-      B(D, {}),
-      B(E, {
-        k: m
-      })
-    ])
+    const w = B(() => {
+      const x = C({
+        y: () => {
+          return D(`div`, {}, [
+            D(H, {}),
+            D(I, {
+              q: x.v.value
+            })
+          ])
+        }
+      });
+      return x
+    }, []);
+    E(w, {
+      v: 0
+    });
+    w.v.value = v;
+    return w.y()
   };

@@ -40,30 +40,39 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
+  useDimensions as H,
   createElement as D,
-  useDimensions as C,
-  useRefSignal as B,
+  useRefSignal as G,
+  instance as C,
+  useMemo as B,
   variant as A,
   setRef as E,
   or as F
 } from "./runtime.js";
 
 export const
-  G = A(1, `Err`),
-  H = A(1, `Just`),
-  I = A(0, `Nothing`),
-  J = A(1, `Ok`),
+  I = A(1, `Err`),
+  J = A(1, `Just`),
+  K = A(0, `Nothing`),
+  L = A(1, `Ok`),
   a = () => {
     return undefined
   },
   b = (c) => {
     return undefined
   },
-  K = () => {
-    const
-      d = B(new I()),
-      e = C(d, b, H, I);
-    return D(`div`, {
-      ref: E(d, H, I)
-    }, [(F(I, G, e.value, a())).width])
+  M = () => {
+    const d = B(() => {
+      const e = C({
+        f: () => {
+          return D(`div`, {
+            ref: E(e.g, J, K)
+          }, [(F(K, I, e.h.value, a())).width])
+        }
+      });
+      return e
+    }, []);
+    d.g = G(new K());
+    d.h = H(d.g, b, J, K);
+    return d.f()
   };

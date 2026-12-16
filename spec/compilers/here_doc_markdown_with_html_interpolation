@@ -9,16 +9,26 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as B,
-  useSignal as A,
-  fragment as C
+  createElement as C,
+  useSignal as E,
+  fragment as D,
+  instance as B,
+  useMemo as A
 } from "./runtime.js";
 
-export const D = () => {
-  const a = A(B(`div`, {}));
-  return B(C, {}, [B('p', {}, [
-    ``,
-    a.value,
-    ` Some text...`
-  ])])
+export const F = () => {
+  const a = A(() => {
+    const b = B({
+      c: () => {
+        return C(D, {}, [C('p', {}, [
+          ``,
+          b.d.value,
+          ` Some text...`
+        ])])
+      }
+    });
+    return b
+  }, []);
+  a.d = E(C(`div`, {}));
+  return a.c()
 };

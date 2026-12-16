@@ -13,18 +13,41 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  normalizeChildren as A,
-  createElement as B,
-  toArray as C
+  normalizeChildren as C,
+  createElement as E,
+  instance as B,
+  toArray as F,
+  useMemo as A,
+  cells as D
 } from "./runtime.js";
 
 export const
-  D = ({
+  G = ({
     children: a = []
   }) => {
-    a = A(a);
-    return a
+    const b = A(() => {
+      const c = B({
+        d: () => {
+          return c.a.value
+        }
+      });
+      return c
+    }, []);
+    a = C(a);
+    D(b, {
+      a: 0
+    });
+    b.a.value = a;
+    return b.d()
   },
-  E = () => {
-    return B(D, {}, C(``))
+  H = () => {
+    const e = A(() => {
+      const f = B({
+        g: () => {
+          return E(G, {}, F(``))
+        }
+      });
+      return f
+    }, []);
+    return e.g()
   };

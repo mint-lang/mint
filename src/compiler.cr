@@ -6,7 +6,8 @@ module Mint
     # Represents a compiled item
     alias Item = Ast::Node | Builtin | String | Signal | Indent | Raw | Size |
                  Function | Await | SourceMapped | Record | HiddenProp |
-                 Variable | Encoder | Decoder | Asset | Deferred | Tag
+                 Variable | Encoder | Decoder | Asset | Deferred | Tag |
+                 Member
 
     # Represents an generated identifier from the parts of the union type.
     alias Id = Ast::Node | Variable | Encoder | Decoder | Record | Size | Tag
@@ -33,6 +34,13 @@ module Mint
     # A node for tracking source mappings.
     record SourceMapped, value : Compiled, node : Ast::Node
 
+    # Represents a member of the instance of a component (see `Instance`):
+    # `instance.member`, with `.value` when it's a cell or a signal.
+    record Member,
+      instance : Variable,
+      member : Ast::Node | HiddenProp | Signal | Size,
+      value : Bool = false
+
     # Represents a function.
     record Function, value : Compiled
 
@@ -45,8 +53,20 @@ module Mint
     # Represents a size directive associated to an HTML element.
     record Size
 
-    # Represents a variable.
-    class Variable; end
+    # Represents a variable. Each one is numbered in the order they are made.
+    class Variable
+      property number : Int32
+
+      def initialize
+        @number = @@count += 1
+      end
+
+      def self.count : Int32
+        @@count
+      end
+
+      @@count = 0
+    end
 
     # Represents an encoder.
     class Encoder; end
@@ -102,6 +122,9 @@ module Mint
       UseMemo
       Signal
       Batch
+      Capture
+      Cells
+      Instance
 
       # Providers.
       CreateProvider
@@ -508,6 +531,16 @@ module Mint
         case value = item.value
         when Ast::Node
           used.add(value)
+        end
+      in Member
+        case member = item.member
+        when Ast::Node
+          used.add(member)
+        when Signal
+          case value = member.value
+          when Ast::Node
+            used.add(value)
+          end
         end
       in Encoder, Decoder, Record
         used.add(item)

@@ -21,6 +21,8 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
+  instance as D,
+  useMemo as C,
   signal as B,
   record as A
 } from "./runtime.js";
@@ -36,6 +38,14 @@ export const
       })
     })
   })),
-  C = () => {
-    return d.value.level1.level2.name
+  E = () => {
+    const e = C(() => {
+      const f = D({
+        g: () => {
+          return d.value.level1.level2.name
+        }
+      });
+      return f
+    }, []);
+    return e.g()
   };

@@ -33,8 +33,11 @@ module Promise {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as C,
-  useEffect as B,
+  createElement as E,
+  useEffect as F,
+  instance as C,
+  capture as D,
+  useMemo as B,
   record as A
 } from "./runtime.js";
 
@@ -47,17 +50,26 @@ export const
     const g = await e.fetch(f);
     return g + `!`
   },
-  D = () => {
-    B(() => {
-      (async () => {
-        const h = c({
-          fetch: (i) => {
-            return a(i)
-          }
-        });
-        await d(h, `/`);
-        return null
-      })()
+  G = () => {
+    const h = B(() => {
+      const i = C({
+        j: async () => {
+          const k = c({
+            fetch: D(1, (l) => {
+              return a(l)
+            })
+          });
+          await d(k, `/`);
+          return null
+        },
+        m: () => {
+          return E(`div`, {})
+        }
+      });
+      return i
     }, []);
-    return C(`div`, {})
+    F(() => {
+      h.j()
+    }, []);
+    return h.m()
   };

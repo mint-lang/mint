@@ -59,9 +59,11 @@ component Main {
 import {
   lazyComponent as I,
   createElement as G,
-  useEffect as E,
-  useSignal as D,
+  useEffect as K,
+  useSignal as J,
   fragment as H,
+  instance as E,
+  useMemo as D,
   variant as A,
   record as B,
   load as F,
@@ -69,35 +71,44 @@ import {
 } from "./runtime.js";
 
 export const
-  J = A(0, `Loaded`),
-  K = A(0, `Loading`),
+  L = A(0, `Loaded`),
+  M = A(0, `Loading`),
   a = `./1.js`,
   b = B(`User`),
   c = (d) => {
     return `Hello ${d}!`
   },
-  L = C(`./2.js`),
-  M = () => {
-    const e = D(``);
-    E(() => {
-      (async () => {
-        const f = await F(a);
-        return (() => {
-          e.value = f
-        })()
-      })()
-    }, []);
-    return G(H, {}, [
-      G(I, {
-        c: [],
-        key: `Greeter`,
-        p: {
-          a: `World`
+  N = C(`./2.js`),
+  O = () => {
+    const e = D(() => {
+      const f = E({
+        g: async () => {
+          const h = await F(a);
+          return (() => {
+            f.i.value = h
+          })()
         },
-        x: L
-      }),
-      c(`Me`)
-    ])
+        j: () => {
+          return G(H, {}, [
+            G(I, {
+              c: [],
+              key: `Greeter`,
+              p: {
+                a: `World`
+              },
+              x: N
+            }),
+            c(`Me`)
+          ])
+        }
+      });
+      return f
+    }, []);
+    e.i = J(``);
+    K(() => {
+      e.g()
+    }, []);
+    return e.j()
   };
 
 ---=== /__mint__/1.js ===---
@@ -107,17 +118,35 @@ export default a;
 
 ---=== /__mint__/2.js ===---
 import {
+  instance as B,
+  useMemo as A,
+  cells as C
+} from "./runtime.js";
+
+import {
   c,
   b
 } from "./index.js";
 
-export const A = ({
+export const D = ({
   a
 }) => {
-  b({
-    name: `Joe`
+  const d = A(() => {
+    const e = B({
+      f: () => {
+        b({
+          name: `Joe`
+        });
+        return c(e.a.value)
+      }
+    });
+    return e
+  }, []);
+  C(d, {
+    a: 0
   });
-  return c(a)
+  d.a.value = a;
+  return d.f()
 };
 
-export default A;
+export default D;

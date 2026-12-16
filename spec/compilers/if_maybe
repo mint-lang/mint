@@ -19,16 +19,26 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  newVariant as C,
-  isThruthy as B,
+  newVariant as E,
+  isThruthy as D,
+  instance as C,
+  useMemo as B,
   variant as A
 } from "./runtime.js";
 
 export const
-  D = A(1, `Err`),
-  E = A(1, `Just`),
-  F = A(0, `Nothing`),
-  G = A(1, `Ok`),
-  H = () => {
-    return (B(C(E)(`A`), E, G) ? `a` : `b`)
+  F = A(1, `Err`),
+  G = A(1, `Just`),
+  H = A(0, `Nothing`),
+  I = A(1, `Ok`),
+  J = () => {
+    const a = B(() => {
+      const b = C({
+        c: () => {
+          return (D(E(G)(`A`), G, I) ? `a` : `b`)
+        }
+      });
+      return b
+    }, []);
+    return a.c()
   };

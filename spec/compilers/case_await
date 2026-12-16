@@ -12,30 +12,42 @@ component Main {
   }
 }
 --------------------------------------------------------------------------------
-import { match as A } from "./runtime.js";
+import {
+  instance as B,
+  useMemo as A,
+  match as C
+} from "./runtime.js";
 
-export const B = () => {
-  (async () => {
-    return A(await `Hello`, [
-      [
-        `test`,
-        () => {
-          return true
-        }
-      ],
-      [
-        `Hello`,
-        () => {
-          return false
-        }
-      ],
-      [
-        null,
-        () => {
-          return false
-        }
-      ]
-    ])
-  })();
-  return ``
+export const D = () => {
+  const a = A(() => {
+    const b = B({
+      c: () => {
+        (async () => {
+          return C(await `Hello`, [
+            [
+              `test`,
+              () => {
+                return true
+              }
+            ],
+            [
+              `Hello`,
+              () => {
+                return false
+              }
+            ],
+            [
+              null,
+              () => {
+                return false
+              }
+            ]
+          ])
+        })();
+        return ``
+      }
+    });
+    return b
+  }, []);
+  return a.c()
 };

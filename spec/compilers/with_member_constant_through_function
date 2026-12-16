@@ -33,39 +33,60 @@ component Main {
 --------------------------------------------------------------------------------
 import {
   createElement as D,
+  instance as C,
   useMemo as B,
-  signal as C,
-  record as A
+  signal as F,
+  record as A,
+  cells as E
 } from "./runtime.js";
 
 export const
   a = A(`Theme`),
-  E = ({
+  G = ({
     b
   }) => {
-    const
-      c = () => {
-        return d() + `!`
-      },
-      d = () => {
-        return e.value + `!`
-      },
-      e = B(() => {
-        return C(b.color)
-      }, [b]),
-      f = B(() => {
-        return C(d())
-      }, [b]),
-      g = B(() => {
-        return C(c())
-      }, [b]);
-    return D(`span`, {}, [f.value + g.value])
-  },
-  F = () => {
-    const h = a({
-      color: `red`
+    const c = B(() => {
+      const d = C({
+        e: () => {
+          return d.f.value + `!`
+        },
+        g: () => {
+          return d.e() + `!`
+        },
+        h: () => {
+          return D(`span`, {}, [d.i.value + d.j.value])
+        }
+      });
+      return d
+    }, []);
+    E(c, {
+      b: 0
     });
-    return D(E, {
-      b: h
-    })
+    c.b.value = b;
+    c.f = B(() => {
+      return F(c.b.value.color)
+    }, [c.b.value]);
+    c.i = B(() => {
+      return F(c.e())
+    }, [c.b.value]);
+    c.j = B(() => {
+      return F(c.g())
+    }, [c.b.value]);
+    return c.h()
+  },
+  H = () => {
+    const k = B(() => {
+      const l = C({
+        m: () => {
+          const n = a({
+            color: `red`
+          });
+          return D(G, {
+            b: n
+          })
+        }
+      });
+      return l
+    }, []);
+    return k.m()
   };

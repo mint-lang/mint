@@ -7,11 +7,21 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as B,
-  decodeBoolean as A
+  createElement as D,
+  decodeBoolean as C,
+  instance as B,
+  useMemo as A
 } from "./runtime.js";
 
-export const C = () => {
-  (A);
-  return B(`div`, {})
+export const E = () => {
+  const a = A(() => {
+    const b = B({
+      c: () => {
+        (C);
+        return D(`div`, {})
+      }
+    });
+    return b
+  }, []);
+  return a.c()
 };

@@ -21,7 +21,9 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as B,
+  createElement as D,
+  instance as C,
+  useMemo as B,
   record as A
 } from "./runtime.js";
 
@@ -30,9 +32,17 @@ export const
   b = (c) => {
     return c.baseUrl
   },
-  C = () => {
-    const d = a({
-      baseUrl: `https://example.com`
-    });
-    return B(`div`, {}, [b(d)])
+  E = () => {
+    const d = B(() => {
+      const e = C({
+        f: () => {
+          const g = a({
+            baseUrl: `https://example.com`
+          });
+          return D(`div`, {}, [b(g)])
+        }
+      });
+      return e
+    }, []);
+    return d.f()
   };

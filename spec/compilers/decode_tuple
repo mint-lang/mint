@@ -12,20 +12,30 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  decodeNumber as D,
-  decodeString as C,
-  decodeTuple as B,
+  decodeNumber as F,
+  decodeString as E,
+  decodeTuple as D,
+  instance as C,
+  useMemo as B,
   variant as A
 } from "./runtime.js";
 
 export const
-  E = A(1, `Err`),
-  F = A(1, `Ok`),
-  G = () => {
-    B([
-      C(F, E),
-      D(F, E),
-      C(F, E)
-    ], F, E)((([])));
-    return ``
+  G = A(1, `Err`),
+  H = A(1, `Ok`),
+  I = () => {
+    const a = B(() => {
+      const b = C({
+        c: () => {
+          D([
+            E(H, G),
+            F(H, G),
+            E(H, G)
+          ], H, G)((([])));
+          return ``
+        }
+      });
+      return b
+    }, []);
+    return a.c()
   };

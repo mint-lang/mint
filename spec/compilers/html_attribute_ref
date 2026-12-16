@@ -11,18 +11,28 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as C,
-  useRefSignal as B,
+  createElement as D,
+  useRefSignal as F,
+  instance as C,
+  useMemo as B,
   variant as A,
-  setRef as D
+  setRef as E
 } from "./runtime.js";
 
 export const
-  E = A(1, `Just`),
-  F = A(0, `Nothing`),
-  G = () => {
-    const a = B(new F());
-    return C(`div`, {
-      ref: D(a, E, F)
-    })
+  G = A(1, `Just`),
+  H = A(0, `Nothing`),
+  I = () => {
+    const a = B(() => {
+      const b = C({
+        c: () => {
+          return D(`div`, {
+            ref: E(b.d, G, H)
+          })
+        }
+      });
+      return b
+    }, []);
+    a.d = F(new H());
+    return a.c()
   };

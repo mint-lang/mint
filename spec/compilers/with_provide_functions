@@ -55,7 +55,10 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as B,
+  createElement as E,
+  instance as C,
+  capture as D,
+  useMemo as B,
   record as A
 } from "./runtime.js";
 
@@ -83,23 +86,35 @@ export const
       return g(s, t, v)
     })
   },
-  C = () => {
-    const w = a({
-      baseUrl: `https://staging`
-    });
-    const x = b({
-      log: (y) => {
-        return null
-      }
-    });
-    return B(`div`, {}, [
-      k(x, `1`),
-      r(w, x, [
-        `1`,
-        `2`
-      ]),
-      o([`3`], (...z) => {
-        return g(w, x, ...z)
-      })
-    ])
+  F = () => {
+    const w = B(() => {
+      const x = C({
+        y: () => {
+          const z = a({
+            baseUrl: `https://staging`
+          });
+          const aa = b({
+            log: D(1, (ab) => {
+              return null
+            })
+          });
+          return E(`div`, {}, [
+            k(aa, `1`),
+            r(z, aa, [
+              `1`,
+              `2`
+            ]),
+            o([`3`], D([
+              2,
+              z,
+              aa
+            ], (...ac) => {
+              return g(z, aa, ...ac)
+            }))
+          ])
+        }
+      });
+      return x
+    }, []);
+    return w.y()
   };

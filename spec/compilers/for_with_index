@@ -11,27 +11,37 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as B,
-  compare as A
+  createElement as D,
+  instance as B,
+  compare as C,
+  useMemo as A
 } from "./runtime.js";
 
-export const C = () => {
-  return (() => {
-    const _0 = [];
-    const _1 = [
-      `A`,
-      `B`
-    ];
-    let _i = -1;
-    for (let a of _1) {
-      _i++;
-      const b = _i;
-      const _2 = A(b, 10);
-      if (!_2) {
-        continue
-      };
-      _0.push(B(`div`, {}, [a]))
-    };
-    return _0
-  })()
+export const E = () => {
+  const a = A(() => {
+    const b = B({
+      c: () => {
+        return (() => {
+          const _0 = [];
+          const _1 = [
+            `A`,
+            `B`
+          ];
+          let _i = -1;
+          for (let d of _1) {
+            _i++;
+            const e = _i;
+            const _2 = C(e, 10);
+            if (!_2) {
+              continue
+            };
+            _0.push(D(`div`, {}, [d]))
+          };
+          return _0
+        })()
+      }
+    });
+    return b
+  }, []);
+  return a.c()
 };

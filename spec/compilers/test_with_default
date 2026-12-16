@@ -19,25 +19,40 @@ suite "S" {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as A,
-  testRunner as B
+  createElement as C,
+  testRunner as E,
+  instance as B,
+  useMemo as A,
+  cells as D
 } from "./runtime.js";
 
 export const
   a = (b) => {
     return true
   },
-  C = ({
+  F = ({
     c
   }) => {
-    return A(`span`, {}, [c])
+    const d = A(() => {
+      const e = B({
+        f: () => {
+          return C(`span`, {}, [e.c.value])
+        }
+      });
+      return e
+    }, []);
+    D(d, {
+      c: 0
+    });
+    d.c.value = c;
+    return d.f()
   };
 
 export default () => {
-  new B([{
+  new E([{
     tests: [{
       proc: () => {
-        return a(A(C, {
+        return a(C(F, {
           c: `none`
         }))
       },

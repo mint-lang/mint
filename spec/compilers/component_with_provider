@@ -24,28 +24,39 @@ component Main {
 --------------------------------------------------------------------------------
 import {
   createProvider as A,
-  createElement as D,
+  createElement as E,
+  instance as D,
+  capture as G,
+  useMemo as C,
   record as B,
-  useId as C
+  useId as F
 } from "./runtime.js";
 
 export const
   a = new Map(),
-  E = A(a, () => {
+  H = A(a, () => {
     return null
   }),
   b = B(`MouseProvider.Data`),
-  F = () => {
-    const c = C();
-    E(c, () => {
-      return (false ? b({
-        moves: (d) => {
-          return null
-        },
-        ups: (e) => {
-          return null
+  I = () => {
+    const c = C(() => {
+      const d = D({
+        e: () => {
+          return E(`div`, {})
         }
+      });
+      return d
+    }, []);
+    const f = F();
+    H(f, () => {
+      return (false ? b({
+        moves: G(1, (g) => {
+          return null
+        }),
+        ups: G(2, (h) => {
+          return null
+        })
       }) : null)
     });
-    return D(`div`, {})
+    return c.e()
   };

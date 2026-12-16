@@ -1,0 +1,83 @@
+component Counter {
+  property step : Number
+
+  state count : Number = 0
+
+  fun increment : Promise(Void) {
+    next { count: count + 1 }
+  }
+
+  fun render : Html {
+    <div
+      onClick={(event : Html.Event) { increment() }}
+      onMouseOver={(event : Html.Event) { next { count: count + step } }}/>
+  }
+}
+
+component Main {
+  fun render : Html {
+    <Counter step={2}/>
+  }
+}
+--------------------------------------------------------------------------------
+import {
+  createElement as C,
+  useSignal as F,
+  instance as B,
+  capture as D,
+  useMemo as A,
+  cells as E
+} from "./runtime.js";
+
+export const
+  G = ({
+    a
+  }) => {
+    const b = A(() => {
+      const c = B({
+        d: () => {
+          return (() => {
+            c.e.value = c.e.value + 1
+          })()
+        },
+        f: () => {
+          return C(`div`, {
+            "onClick": D([
+              1,
+              c
+            ], (g) => {
+              return c.d()
+            }),
+            "onMouseOver": D([
+              2,
+              c
+            ], (h) => {
+              return (() => {
+                c.e.value = c.e.value + c.a.value
+              })()
+            })
+          })
+        }
+      });
+      return c
+    }, []);
+    E(b, {
+      a: 0
+    });
+    b.a.value = a;
+    b.e = F(0);
+    return b.f()
+  },
+  H = () => {
+    const i = A(() => {
+      const j = B({
+        k: () => {
+          return C(G, {
+            a: 2
+          })
+        }
+      });
+      return j
+    }, []);
+    return i.k()
+  };

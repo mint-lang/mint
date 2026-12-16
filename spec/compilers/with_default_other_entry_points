@@ -55,56 +55,68 @@ component Main {
 import {
   createProvider as B,
   createElement as G,
-  translations as I,
+  translations as L,
+  useEffect as J,
   translate as H,
-  useEffect as E,
-  program as K,
+  instance as E,
+  program as N,
+  capture as K,
+  useMemo as D,
   variant as A,
-  locale as J,
+  locale as M,
   record as C,
-  useId as D,
+  useId as I,
   load as F
 } from "./runtime.js";
 
 export const
-  L = A(1, `Err`),
-  M = A(1, `Ok`),
+  O = A(1, `Err`),
+  P = A(1, `Ok`),
   a = (b) => {
     return b
   },
   c = new Map(),
-  N = B(c, (d = `light`) => {
+  Q = B(c, (d = `light`) => {
     return (console.log(a(d)))
   }),
   e = C(`Prov.Data`),
   f = `./1.js`,
-  O = () => {
-    const g = D();
-    E(() => {
-      (async () => {
-        return (console.log(await F(f)))
-      })()
-    }, []);
-    N(g, () => {
-      return e({
-        item: (h) => {
-          return null
+  R = () => {
+    const g = D(() => {
+      const h = E({
+        i: async () => {
+          return (console.log(await F(f)))
+        },
+        j: () => {
+          return G(`div`, {}, [H(`greeting`)])
         }
+      });
+      return h
+    }, []);
+    const k = I();
+    J(() => {
+      g.i()
+    }, []);
+    Q(k, () => {
+      return e({
+        item: K(1, (l) => {
+          return null
+        })
       })
     });
-    return G(`div`, {}, [H(`greeting`)])
+    return g.j()
   };
 
-I.value = {
+L.value = {
   en: {
     'greeting': a(`light`)
   }
 };
 
-J.value = `en`;
+M.value = `en`;
 
 export default () => {
-  K(O, {}, M, [{
+  N(R, {}, P, [{
     await: false,
     path: `/`,
     decoders: [],

@@ -35,34 +35,57 @@ module Labels {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as A,
-  embed as B
+  createElement as C,
+  instance as B,
+  useMemo as A,
+  embed as E,
+  cells as D
 } from "./runtime.js";
 
 export const
-  C = ({
+  F = ({
     a = `light`
   }) => {
-    return A(`span`, {}, [a])
+    const b = A(() => {
+      const c = B({
+        d: () => {
+          return C(`span`, {}, [c.a.value])
+        }
+      });
+      return c
+    }, []);
+    D(b, {
+      a: 0
+    });
+    b.a.value = a;
+    return b.d()
   },
-  D = () => {
-    const b = `dark`;
-    return A(C, {
-      a: b
-    })
+  G = () => {
+    const e = A(() => {
+      const f = B({
+        g: () => {
+          const h = `dark`;
+          return C(F, {
+            a: h
+          })
+        }
+      });
+      return f
+    }, []);
+    return e.g()
   },
-  c = (d = `light`) => {
-    return d
+  i = (j = `light`) => {
+    return j
   },
-  e = () => {
-    const f = `dark`;
-    return c(f)
+  k = () => {
+    const l = `dark`;
+    return i(l)
   };
 
 export const
-  Button = B(C),
-  Panel = B(D),
-  Labels_label = (...g) => {
-    return c(undefined, ...g)
+  Button = E(F),
+  Panel = E(G),
+  Labels_label = (...m) => {
+    return i(undefined, ...m)
   },
-  Labels_dark = e;
+  Labels_dark = k;

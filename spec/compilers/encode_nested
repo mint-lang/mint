@@ -16,7 +16,9 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
+  instance as E,
   identity as B,
+  useMemo as D,
   encoder as A,
   record as C
 } from "./runtime.js";
@@ -31,12 +33,20 @@ export const
     name: B
   }),
   d = C(`Test`),
-  D = () => {
-    c(d({
-      name: `Hello`,
-      nested: b({
-        name: `Test`
-      })
-    }));
-    return ``
+  F = () => {
+    const e = D(() => {
+      const f = E({
+        g: () => {
+          c(d({
+            name: `Hello`,
+            nested: b({
+              name: `Test`
+            })
+          }));
+          return ``
+        }
+      });
+      return f
+    }, []);
+    return e.g()
   };

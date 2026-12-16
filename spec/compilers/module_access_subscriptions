@@ -27,8 +27,10 @@ component Main {
 import {
   createProvider as B,
   subscriptions as C,
+  instance as E,
+  useMemo as D,
   record as A,
-  useId as D
+  useId as F
 } from "./runtime.js";
 
 export const
@@ -37,17 +39,25 @@ export const
     return c
   },
   d = new Map(),
-  E = B(d, async () => {
+  G = B(d, async () => {
     C(d);
     return await null
   }),
-  F = () => {
-    const e = D();
-    E(e, () => {
+  H = () => {
+    const e = D(() => {
+      const f = E({
+        g: () => {
+          C(d);
+          return b(`a`)
+        }
+      });
+      return f
+    }, []);
+    const h = F();
+    G(h, () => {
       return a({
         test: ``
       })
     });
-    C(d);
-    return b(`a`)
+    return e.g()
   };

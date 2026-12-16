@@ -24,29 +24,38 @@ component Main {
 
 ---=== /__mint__/index.js ===---
 import {
-  createElement as A,
-  style as B
+  createElement as C,
+  instance as B,
+  useMemo as A,
+  style as D
 } from "./runtime.js";
 
-export const C = () => {
-  const
-    a = (b) => {
-      const _ = {
-        [`--a-a`]: b
-      };
-      return _
-    },
-    c = (d) => {
-      const _ = {
-        [`--b-a`]: d
-      };
-      return _
+export const E = () => {
+  const a = A(() => {
+    const b = B({
+      c: () => {
+        return C(`div`, {
+          className: `Main_one Main_two`,
+          style: D([
+            b.d(`red`),
+            b.e(`blue`)
+          ])
+        })
+      }
+    });
+    return b
+  }, []);
+  a.d = (f) => {
+    const _ = {
+      [`--a-a`]: f
     };
-  return A(`div`, {
-    className: `Main_one Main_two`,
-    style: B([
-      a(`red`),
-      c(`blue`)
-    ])
-  })
+    return _
+  };
+  a.e = (g) => {
+    const _ = {
+      [`--b-a`]: g
+    };
+    return _
+  };
+  return a.c()
 };

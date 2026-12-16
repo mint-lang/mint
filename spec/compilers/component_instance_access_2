@@ -16,21 +16,31 @@ global component Global {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as B,
+  createElement as D,
+  instance as C,
+  useMemo as B,
   variant as A,
-  setRef as D,
-  signal as C
+  setRef as F,
+  signal as E
 } from "./runtime.js";
 
 export const
-  E = A(1, `Just`),
-  F = A(0, `Nothing`),
-  G = () => {
-    return B(`div`, {})
+  G = A(1, `Just`),
+  H = A(0, `Nothing`),
+  I = () => {
+    const a = B(() => {
+      const b = C({
+        c: () => {
+          return D(`div`, {})
+        }
+      });
+      return b
+    }, []);
+    return a.c()
   },
-  a = C(new F()),
-  H = () => {
-    return B(G, {
-      _: D(a, E, F)
+  d = E(new H()),
+  J = () => {
+    return D(I, {
+      _: F(d, G, H)
     })
   };

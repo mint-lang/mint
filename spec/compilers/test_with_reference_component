@@ -18,38 +18,44 @@ suite "Test" {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as C,
-  setTestRef as F,
-  testRunner as D,
-  compare as G,
+  createElement as D,
+  setTestRef as G,
+  testRunner as E,
+  instance as C,
+  compare as H,
   useMemo as B,
   variant as A,
-  signal as E
+  signal as F
 } from "./runtime.js";
 
 export const
-  H = A(1, `Just`),
-  I = A(0, `Nothing`),
-  J = ({
+  I = A(1, `Just`),
+  J = A(0, `Nothing`),
+  K = ({
     _
   }) => {
     const a = B(() => {
-      return {}
+      const b = C({
+        c: () => {
+          return D(`div`, {})
+        }
+      });
+      return b
     }, []);
     (_ ? _(a) : null);
-    return C(`div`, {})
+    return a.c()
   };
 
 export default () => {
-  new D([{
+  new E([{
     tests: [{
       proc: () => {
-        const b = E(new I());
+        const d = F(new J());
         return (() => {
-          C(J, {
-            _: F(b, H, I)
+          D(K, {
+            _: G(d, I, J)
           });
-          return G(b.value, new I())
+          return H(d.value, new J())
         })()
       },
       location: {"start":[13,2],"end":[17,3],"filename":"compilers/test_with_reference_component"},

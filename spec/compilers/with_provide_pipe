@@ -31,8 +31,11 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as B,
-  record as A
+  createElement as D,
+  instance as C,
+  useMemo as B,
+  record as A,
+  cells as E
 } from "./runtime.js";
 
 export const
@@ -40,20 +43,40 @@ export const
   b = (c, d) => {
     return c.prefix + d
   },
-  C = ({
+  F = ({
     e
   }) => {
-    return B(`div`, {}, [b(e, e.prefix)])
-  },
-  D = () => {
-    const f = a({
-      prefix: `>`
+    const f = B(() => {
+      const g = C({
+        h: () => {
+          return D(`div`, {}, [b(g.e.value, g.e.value.prefix)])
+        }
+      });
+      return g
+    }, []);
+    E(f, {
+      e: 0
     });
-    return B(`div`, {}, [
-      b(f, `a`),
-      b(f, b(f, `b`)),
-      B(C, {
-        e: f
-      })
-    ])
+    f.e.value = e;
+    return f.h()
+  },
+  G = () => {
+    const i = B(() => {
+      const j = C({
+        k: () => {
+          const l = a({
+            prefix: `>`
+          });
+          return D(`div`, {}, [
+            b(l, `a`),
+            b(l, b(l, `b`)),
+            D(F, {
+              e: l
+            })
+          ])
+        }
+      });
+      return j
+    }, []);
+    return i.k()
   };

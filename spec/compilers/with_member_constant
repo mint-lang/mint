@@ -22,30 +22,51 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as E,
-  useSignal as D,
+  createElement as D,
+  useSignal as G,
+  instance as C,
   useMemo as B,
-  signal as C,
-  record as A
+  signal as F,
+  record as A,
+  cells as E
 } from "./runtime.js";
 
 export const
   a = A(`Theme`),
-  F = ({
+  H = ({
     b
   }) => {
-    const
-      c = B(() => {
-        return C(b.color)
-      }, [b]),
-      d = D(`big`);
-    return E(`span`, {}, [c.value + d.value])
-  },
-  G = () => {
-    const e = a({
-      color: `red`
+    const c = B(() => {
+      const d = C({
+        e: () => {
+          return D(`span`, {}, [d.f.value + d.g.value])
+        }
+      });
+      return d
+    }, []);
+    E(c, {
+      b: 0
     });
-    return E(F, {
-      b: e
-    })
+    c.b.value = b;
+    c.f = B(() => {
+      return F(c.b.value.color)
+    }, [c.b.value]);
+    c.g = G(`big`);
+    return c.e()
+  },
+  I = () => {
+    const h = B(() => {
+      const i = C({
+        j: () => {
+          const k = a({
+            color: `red`
+          });
+          return D(H, {
+            b: k
+          })
+        }
+      });
+      return i
+    }, []);
+    return h.j()
   };

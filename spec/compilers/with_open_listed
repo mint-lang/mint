@@ -53,8 +53,12 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as B,
-  signal as A
+  createElement as D,
+  instance as C,
+  capture as F,
+  useMemo as B,
+  signal as A,
+  cells as E
 } from "./runtime.js";
 
 export const
@@ -67,52 +71,90 @@ export const
       d.value = a(d.value, f)
     })()
   },
-  C = ({
+  G = ({
     g,
     h
   }) => {
-    return B(`span`, {
-      className: h
-    }, [g])
+    const i = B(() => {
+      const j = C({
+        k: () => {
+          return D(`span`, {
+            className: j.h.value
+          }, [j.g.value])
+        }
+      });
+      return j
+    }, []);
+    E(i, {
+      g: 0,
+      h: 0
+    });
+    i.g.value = g;
+    i.h.value = h;
+    return i.k()
   },
-  D = () => {
-    const i = `apple`;
-    const j = `light`;
-    return B(`button`, {
-      "onClick": (k) => {
-        return e((l) => {
-          const m = `pear`;
-          return B(C, {
-            g: m,
-            h: l.theme
-          })
-        })
-      }
-    }, [B(C, {
-      g: i,
-      h: j
-    })])
+  H = () => {
+    const l = B(() => {
+      const m = C({
+        n: () => {
+          const o = `apple`;
+          const p = `light`;
+          return D(`button`, {
+            "onClick": F(2, (q) => {
+              return e(F(1, (r) => {
+                const s = `pear`;
+                return D(G, {
+                  g: s,
+                  h: r.theme
+                })
+              }))
+            })
+          }, [D(G, {
+            g: o,
+            h: p
+          })])
+        }
+      });
+      return m
+    }, []);
+    return l.n()
   },
-  E = () => {
-    return B(`div`, {}, [(() => {
-      const _0 = [];
-      const _1 = d.value;
-      let _i = -1;
-      for (let n of _1) {
-        _i++;
-        _0.push((() => {
-          const o = `dark`;
-          return n({
-            theme: o
-          })
-        })())
-      };
-      return _0
-    })()])
+  I = () => {
+    const t = B(() => {
+      const u = C({
+        v: () => {
+          return D(`div`, {}, [(() => {
+            const _0 = [];
+            const _1 = d.value;
+            let _i = -1;
+            for (let w of _1) {
+              _i++;
+              _0.push((() => {
+                const x = `dark`;
+                return w({
+                  theme: x
+                })
+              })())
+            };
+            return _0
+          })()])
+        }
+      });
+      return u
+    }, []);
+    return t.v()
   },
-  F = () => {
-    return B(`div`, {}, [
-      B(D, {}),
-      B(E, {})
-    ])
+  J = () => {
+    const y = B(() => {
+      const z = C({
+        aa: () => {
+          return D(`div`, {}, [
+            D(H, {}),
+            D(I, {})
+          ])
+        }
+      });
+      return z
+    }, []);
+    return y.aa()
   };

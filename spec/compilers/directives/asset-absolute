@@ -5,8 +5,21 @@ component Main {
 }
 --------------------------------------------------------------------------------
 ---=== /__mint__/index.js ===---
-export const A = () => {
-  return `/__mint__/icon_c97b81630bc53286dadc8996727d348e.svg`
+import {
+  instance as B,
+  useMemo as A
+} from "./runtime.js";
+
+export const C = () => {
+  const a = A(() => {
+    const b = B({
+      c: () => {
+        return `/__mint__/icon_c97b81630bc53286dadc8996727d348e.svg`
+      }
+    });
+    return b
+  }, []);
+  return a.c()
 };
 
 ---=== /__mint__/icon_c97b81630bc53286dadc8996727d348e.svg ===---

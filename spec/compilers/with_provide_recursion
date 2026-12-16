@@ -29,7 +29,9 @@ module Number {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as B,
+  createElement as D,
+  instance as C,
+  useMemo as B,
   record as A
 } from "./runtime.js";
 
@@ -41,9 +43,17 @@ export const
   d = (e, f) => {
     return (f > e.max ? f : d(e, f + 1))
   },
-  C = () => {
-    const g = a({
-      max: 10
-    });
-    return B(`div`, {}, [b(d(g, 0))])
+  E = () => {
+    const g = B(() => {
+      const h = C({
+        i: () => {
+          const j = a({
+            max: 10
+          });
+          return D(`div`, {}, [b(d(j, 0))])
+        }
+      });
+      return h
+    }, []);
+    return g.i()
   };

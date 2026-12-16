@@ -6,13 +6,25 @@ component Main {
   }
 }
 --------------------------------------------------------------------------------
-import { match as A } from "./runtime.js";
+import {
+  instance as B,
+  useMemo as A,
+  match as C
+} from "./runtime.js";
 
-export const B = () => {
-  return A(`Hello`, [[
-    null,
-    () => {
-      return `false`
-    }
-  ]])
+export const D = () => {
+  const a = A(() => {
+    const b = B({
+      c: () => {
+        return C(`Hello`, [[
+          null,
+          () => {
+            return `false`
+          }
+        ]])
+      }
+    });
+    return b
+  }, []);
+  return a.c()
 };

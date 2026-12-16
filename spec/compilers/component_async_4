@@ -40,51 +40,107 @@ component Main {
 --------------------------------------------------------------------------------
 ---=== /__mint__/index.js ===---
 import {
-  lazyComponent as C,
-  createElement as A,
-  lazy as B
+  lazyComponent as F,
+  createElement as C,
+  instance as B,
+  useMemo as A,
+  cells as D,
+  lazy as E
 } from "./runtime.js";
 
 export const
-  D = ({
+  G = ({
     a = ``
   }) => {
-    return A(`div`, {}, [a])
+    const b = A(() => {
+      const c = B({
+        d: () => {
+          return C(`div`, {}, [c.a.value])
+        }
+      });
+      return c
+    }, []);
+    D(b, {
+      a: 0
+    });
+    b.a.value = a;
+    return b.d()
   },
-  E = ({
-    b = 18
+  H = ({
+    e = 18
   }) => {
-    return A(`div`, {}, [`${b}px`])
+    const f = A(() => {
+      const g = B({
+        h: () => {
+          return C(`div`, {}, [`${g.e.value}px`])
+        }
+      });
+      return g
+    }, []);
+    D(f, {
+      e: 0
+    });
+    f.e.value = e;
+    return f.h()
   },
-  F = B(`./1.js`),
-  G = () => {
-    return A(`div`, {}, [
-      A(D, {
-        a: `blah`
-      }),
-      A(E, {}),
-      A(C, {
-        c: [],
-        key: `Test`,
-        p: {},
-        x: F
-      })
-    ])
+  I = E(`./1.js`),
+  J = () => {
+    const i = A(() => {
+      const j = B({
+        k: () => {
+          return C(`div`, {}, [
+            C(G, {
+              a: `blah`
+            }),
+            C(H, {}),
+            C(F, {
+              c: [],
+              key: `Test`,
+              p: {},
+              x: I
+            })
+          ])
+        }
+      });
+      return j
+    }, []);
+    return i.k()
   };
 
 ---=== /__mint__/1.js ===---
-import { createElement as B } from "./runtime.js";
+import {
+  createElement as D,
+  instance as C,
+  useMemo as B,
+  cells as E
+} from "./runtime.js";
 
-import { E as A } from "./index.js";
+import { H as A } from "./index.js";
 
-export const C = ({
+export const F = ({
   a = ``,
   b = ``,
   c = ``
 }) => {
-  return B(A, {
-    b: 16
-  })
+  const d = B(() => {
+    const e = C({
+      f: () => {
+        return D(A, {
+          e: 16
+        })
+      }
+    });
+    return e
+  }, []);
+  E(d, {
+    a: 0,
+    b: 0,
+    c: 0
+  });
+  d.a.value = a;
+  d.b.value = b;
+  d.c.value = c;
+  return d.f()
 };
 
-export default C;
+export default F;

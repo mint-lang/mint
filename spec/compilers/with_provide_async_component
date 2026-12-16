@@ -20,36 +20,63 @@ component Main {
 --------------------------------------------------------------------------------
 ---=== /__mint__/index.js ===---
 import {
-  lazyComponent as D,
-  createElement as C,
+  lazyComponent as F,
+  createElement as E,
+  instance as D,
+  useMemo as C,
   record as A,
   lazy as B
 } from "./runtime.js";
 
 export const
   a = A(`Theme`),
-  E = B(`./1.js`),
-  F = () => {
-    const b = a({
-      color: `red`
-    });
-    return C(D, {
-      c: [],
-      key: `Test`,
-      p: {
-        a: b
-      },
-      x: E
-    })
+  G = B(`./1.js`),
+  H = () => {
+    const b = C(() => {
+      const c = D({
+        d: () => {
+          const e = a({
+            color: `red`
+          });
+          return E(F, {
+            c: [],
+            key: `Test`,
+            p: {
+              a: e
+            },
+            x: G
+          })
+        }
+      });
+      return c
+    }, []);
+    return b.d()
   };
 
 ---=== /__mint__/1.js ===---
-import { createElement as A } from "./runtime.js";
+import {
+  createElement as C,
+  instance as B,
+  useMemo as A,
+  cells as D
+} from "./runtime.js";
 
-export const B = ({
+export const E = ({
   a
 }) => {
-  return A(`div`, {}, [a.color])
+  const b = A(() => {
+    const c = B({
+      d: () => {
+        return C(`div`, {}, [c.a.value.color])
+      }
+    });
+    return c
+  }, []);
+  D(b, {
+    a: 0
+  });
+  b.a.value = a;
+  return b.d()
 };
 
-export default B;
+export default E;

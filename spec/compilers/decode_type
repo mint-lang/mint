@@ -27,32 +27,42 @@ import {
   decodeNumber as E,
   decodeString as D,
   decodeType as B,
+  instance as G,
+  useMemo as F,
   variant as A
 } from "./runtime.js";
 
 export const
-  F = A(0, `Empty`),
-  G = A(1, `Err`),
-  H = A(1, `Just`),
-  I = A(0, `Nothing`),
-  J = A(1, `Ok`),
-  K = A(2, `Params`),
-  L = A([
+  H = A(0, `Empty`),
+  I = A(1, `Err`),
+  J = A(1, `Just`),
+  K = A(0, `Nothing`),
+  L = A(1, `Ok`),
+  M = A(2, `Params`),
+  N = A([
     "name",
     "age"
   ], `Record`),
   a = B(`Test`, {
-    "Record": C(L, [
-      D(J, G),
-      E(J, G)
-    ], J, G),
-    "Params": C(K, [
-      D(J, G),
-      E(J, G)
-    ], J, G),
-    "Empty": C(F, null, J, G)
-  }, J, G),
-  M = () => {
-    a(((null)));
-    return ``
+    "Record": C(N, [
+      D(L, I),
+      E(L, I)
+    ], L, I),
+    "Params": C(M, [
+      D(L, I),
+      E(L, I)
+    ], L, I),
+    "Empty": C(H, null, L, I)
+  }, L, I),
+  O = () => {
+    const b = F(() => {
+      const c = G({
+        d: () => {
+          a(((null)));
+          return ``
+        }
+      });
+      return c
+    }, []);
+    return b.d()
   };

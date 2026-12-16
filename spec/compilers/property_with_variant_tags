@@ -27,51 +27,74 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  patternVariable as D,
-  createElement as E,
-  newVariant as G,
-  fragment as F,
-  pattern as C,
+  patternVariable as F,
+  createElement as H,
+  newVariant as J,
+  fragment as I,
+  instance as C,
+  pattern as E,
+  useMemo as B,
   variant as A,
-  match as B
+  cells as G,
+  match as D
 } from "./runtime.js";
 
 export const
-  H = A(1, `Custom`),
-  I = A(0, `Horizontal`),
-  J = A(0, `Vertical`),
-  K = ({
-    a = new I()
+  K = A(1, `Custom`),
+  L = A(0, `Horizontal`),
+  M = A(0, `Vertical`),
+  N = ({
+    a = new L()
   }) => {
-    return B(a, [
-      [
-        C(I, []),
-        () => {
-          return `horizontal`
+    const b = B(() => {
+      const c = C({
+        d: () => {
+          return D(c.a.value, [
+            [
+              E(L, []),
+              () => {
+                return `horizontal`
+              }
+            ],
+            [
+              E(M, []),
+              () => {
+                return `vertical`
+              }
+            ],
+            [
+              E(K, [F]),
+              (e) => {
+                return e
+              }
+            ]
+          ])
         }
-      ],
-      [
-        C(J, []),
-        () => {
-          return `vertical`
-        }
-      ],
-      [
-        C(H, [D]),
-        (b) => {
-          return b
-        }
-      ]
-    ])
+      });
+      return c
+    }, []);
+    G(b, {
+      a: 0
+    });
+    b.a.value = a;
+    return b.d()
   },
-  L = () => {
-    return E(F, {}, [
-      E(K, {}),
-      E(K, {
-        a: new J()
-      }),
-      E(K, {
-        a: G(H)(`200`)
-      })
-    ])
+  O = () => {
+    const f = B(() => {
+      const g = C({
+        h: () => {
+          return H(I, {}, [
+            H(N, {}),
+            H(N, {
+              a: new M()
+            }),
+            H(N, {
+              a: J(K)(`200`)
+            })
+          ])
+        }
+      });
+      return g
+    }, []);
+    return f.h()
   };

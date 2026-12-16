@@ -21,35 +21,45 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  patternVariable as D,
-  patternRecord as C,
+  patternVariable as F,
+  patternRecord as E,
+  instance as C,
+  useMemo as B,
   record as A,
-  match as B
+  match as D
 } from "./runtime.js";
 
 export const
   a = A(`Test`),
-  E = () => {
-    const b = a({
-      matchString: `MATCHSTRING`,
-      content: `CONTENT`,
-      key: `KEY`
-    });
-    return B(b, [
-      [
-        C({
-          content: D,
-          key: `KEY`
-        }),
-        (c) => {
-          return c
+  G = () => {
+    const b = B(() => {
+      const c = C({
+        d: () => {
+          const e = a({
+            matchString: `MATCHSTRING`,
+            content: `CONTENT`,
+            key: `KEY`
+          });
+          return D(e, [
+            [
+              E({
+                content: F,
+                key: `KEY`
+              }),
+              (f) => {
+                return f
+              }
+            ],
+            [
+              null,
+              () => {
+                return ``
+              }
+            ]
+          ])
         }
-      ],
-      [
-        null,
-        () => {
-          return ``
-        }
-      ]
-    ])
+      });
+      return c
+    }, []);
+    return b.d()
   };

@@ -16,16 +16,31 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  normalizeChildren as A,
-  embed as B
+  normalizeChildren as C,
+  instance as B,
+  useMemo as A,
+  embed as E,
+  cells as D
 } from "./runtime.js";
 
-export const C = ({
+export const F = ({
   children: children = []
 }) => {
-  children = A(children);
-  return children
+  const a = A(() => {
+    const b = B({
+      c: () => {
+        return b.children.value
+      }
+    });
+    return b
+  }, []);
+  children = C(children);
+  D(a, {
+    children: 0
+  });
+  a.children.value = children;
+  return a.c()
 };
 
 export const
-  Test = B(C);
+  Test = E(F);

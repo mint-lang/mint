@@ -28,8 +28,12 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as B,
-  record as A
+  createElement as D,
+  instance as C,
+  capture as F,
+  useMemo as B,
+  record as A,
+  cells as E
 } from "./runtime.js";
 
 export const
@@ -42,21 +46,46 @@ export const
       form: d
     })
   },
-  C = ({
+  G = ({
     e,
     f
   }) => {
-    return B(`input`, {
-      "name": e.name,
-      className: f
-    })
+    const g = B(() => {
+      const h = C({
+        i: () => {
+          return D(`input`, {
+            "name": h.e.value.name,
+            className: h.f.value
+          })
+        }
+      });
+      return h
+    }, []);
+    E(g, {
+      e: 0,
+      f: 0
+    });
+    g.e.value = e;
+    g.f.value = f;
+    return g.i()
   },
-  D = () => {
-    const g = `dark`;
-    return b((h) => {
-      return B(C, {
-        e: h.form,
-        f: g
-      })
-    })
+  H = () => {
+    const j = B(() => {
+      const k = C({
+        l: () => {
+          const m = `dark`;
+          return b(F([
+            1,
+            m
+          ], (n) => {
+            return D(G, {
+              e: n.form,
+              f: m
+            })
+          }))
+        }
+      });
+      return k
+    }, []);
+    return j.l()
   };

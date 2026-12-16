@@ -6,13 +6,26 @@ component Main {
   }
 }
 --------------------------------------------------------------------------------
-export const A = () => {
-  const [
-    a,
-    b
-  ] = [
-    `Some string...`,
-    `B`
-  ];
-  return a + `, other string...`
+import {
+  instance as B,
+  useMemo as A
+} from "./runtime.js";
+
+export const C = () => {
+  const a = A(() => {
+    const b = B({
+      c: () => {
+        const [
+          d,
+          e
+        ] = [
+          `Some string...`,
+          `B`
+        ];
+        return d + `, other string...`
+      }
+    });
+    return b
+  }, []);
+  return a.c()
 };
