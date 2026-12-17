@@ -57,8 +57,12 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as B,
-  signal as A
+  createElement as D,
+  instance as C,
+  capture as E,
+  useMemo as B,
+  signal as A,
+  cells as F
 } from "./runtime.js";
 
 export const
@@ -71,41 +75,75 @@ export const
       d.value = a(d.value, f)
     })()
   },
-  C = ({
+  G = ({
     g
   }) => {
-    return B(`button`, {
-      "onClick": (h) => {
-        const i = g;
-        return e((j) => {
-          return B(`span`, {}, [`${j.item} ${i}`])
-        })
-      }
-    }, [g])
+    const h = B(() => {
+      const i = C({
+        j: () => {
+          return D(`button`, {
+            "onClick": E([
+              2,
+              i
+            ], (k) => {
+              const l = i.g.value;
+              return e(E([
+                1,
+                l
+              ], (m) => {
+                return D(`span`, {}, [`${m.item} ${l}`])
+              }))
+            })
+          }, [i.g.value])
+        }
+      });
+      return i
+    }, []);
+    F(h, {
+      g: 0
+    });
+    h.g.value = g;
+    return h.j()
   },
-  D = () => {
-    return B(`div`, {}, [(() => {
-      const _0 = [];
-      const _1 = d.value;
-      let _i = -1;
-      for (let k of _1) {
-        _i++;
-        _0.push((() => {
-          const l = `host`;
-          return k({
-            item: l
-          })
-        })())
-      };
-      return _0
-    })()])
+  H = () => {
+    const n = B(() => {
+      const o = C({
+        p: () => {
+          return D(`div`, {}, [(() => {
+            const _0 = [];
+            const _1 = d.value;
+            let _i = -1;
+            for (let q of _1) {
+              _i++;
+              _0.push((() => {
+                const r = `host`;
+                return q({
+                  item: r
+                })
+              })())
+            };
+            return _0
+          })()])
+        }
+      });
+      return o
+    }, []);
+    return n.p()
   },
-  E = () => {
-    const m = `row`;
-    return B(`div`, {}, [
-      B(C, {
-        g: m
-      }),
-      B(D, {})
-    ])
+  I = () => {
+    const s = B(() => {
+      const t = C({
+        u: () => {
+          const v = `row`;
+          return D(`div`, {}, [
+            D(G, {
+              g: v
+            }),
+            D(H, {})
+          ])
+        }
+      });
+      return t
+    }, []);
+    return s.u()
   };

@@ -11,38 +11,48 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as A,
-  fragment as B
+  createElement as C,
+  fragment as D,
+  instance as B,
+  useMemo as A
 } from "./runtime.js";
 
-export const C = () => {
-  const a = [
-    0,
-    0
-  ];
-  return A(B, {}, [A('pre', {}, [A('code', {
-    class: "language-mint"
-  }, [A('span', {
-    class: "line"
-  }, [
-    `<`,
-    A('span', {
-      class: "namespace"
-    }, [`div`]),
-    `>`,
-    A('span', {
-      class: "string"
-    }, [
-      `"`,
-      a[0],
-      `, `,
-      a[1],
-      `"`
-    ]),
-    `</`,
-    A('span', {
-      class: "namespace"
-    }, [`div`]),
-    `>`
-  ])])])])
+export const E = () => {
+  const a = A(() => {
+    const b = B({
+      c: () => {
+        const d = [
+          0,
+          0
+        ];
+        return C(D, {}, [C('pre', {}, [C('code', {
+          class: "language-mint"
+        }, [C('span', {
+          class: "line"
+        }, [
+          `<`,
+          C('span', {
+            class: "namespace"
+          }, [`div`]),
+          `>`,
+          C('span', {
+            class: "string"
+          }, [
+            `"`,
+            d[0],
+            `, `,
+            d[1],
+            `"`
+          ]),
+          `</`,
+          C('span', {
+            class: "namespace"
+          }, [`div`]),
+          `>`
+        ])])])])
+      }
+    });
+    return b
+  }, []);
+  return a.c()
 };

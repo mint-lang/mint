@@ -10,15 +10,25 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as A,
-  style as B
+  createElement as C,
+  instance as B,
+  useMemo as A,
+  style as D
 } from "./runtime.js";
 
-export const C = () => {
-  const a = () => {
-    return undefined
-  };
-  return A(`div`, {
-    style: B([a()])
-  })
+export const E = () => {
+  const a = A(() => {
+    const b = B({
+      c: () => {
+        return undefined
+      },
+      d: () => {
+        return C(`div`, {
+          style: D([b.c()])
+        })
+      }
+    });
+    return b
+  }, []);
+  return a.d()
 };

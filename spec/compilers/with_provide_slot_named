@@ -33,37 +33,73 @@ component Main {
 --------------------------------------------------------------------------------
 import {
   createElement as B,
-  record as A
+  instance as D,
+  capture as F,
+  useMemo as C,
+  record as A,
+  cells as E
 } from "./runtime.js";
 
 export const
   a = A(`Theme`),
-  C = ({
+  G = ({
     b = () => {
       return B(`div`, {})
     }
   }) => {
-    return B(`div`, {}, [(() => {
-      const c = a({
-        color: `red`
-      });
-      return b(c)
-    })()])
-  },
-  D = ({
-    d
-  }) => {
-    return B(`span`, {}, [d.color])
-  },
-  E = () => {
-    return B(`div`, {}, [
-      B(C, {
-        b: (e) => {
-          return B(D, {
-            d: e
-          })
+    const c = C(() => {
+      const d = D({
+        e: () => {
+          return B(`div`, {}, [(() => {
+            const f = a({
+              color: `red`
+            });
+            return d.b.value(f)
+          })()])
         }
-      }),
-      B(C, {})
-    ])
+      });
+      return d
+    }, []);
+    E(c, {
+      b: 0
+    });
+    c.b.value = b;
+    return c.e()
+  },
+  H = ({
+    g
+  }) => {
+    const h = C(() => {
+      const i = D({
+        j: () => {
+          return B(`span`, {}, [i.g.value.color])
+        }
+      });
+      return i
+    }, []);
+    E(h, {
+      g: 0
+    });
+    h.g.value = g;
+    return h.j()
+  },
+  I = () => {
+    const k = C(() => {
+      const l = D({
+        m: () => {
+          return B(`div`, {}, [
+            B(G, {
+              b: F(1, (n) => {
+                return B(H, {
+                  g: n
+                })
+              })
+            }),
+            B(G, {})
+          ])
+        }
+      });
+      return l
+    }, []);
+    return k.m()
   };

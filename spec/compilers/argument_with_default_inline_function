@@ -11,10 +11,24 @@ component Main {
   }
 }
 --------------------------------------------------------------------------------
-export const A = () => {
-  const a = (b, c = 0) => {
-    return c
-  };
-  a(``);
-  return ``
+import {
+  instance as B,
+  capture as C,
+  useMemo as A
+} from "./runtime.js";
+
+export const D = () => {
+  const a = A(() => {
+    const b = B({
+      c: () => {
+        const d = C(1, (e, f = 0) => {
+          return f
+        });
+        d(``);
+        return ``
+      }
+    });
+    return b
+  }, []);
+  return a.c()
 };

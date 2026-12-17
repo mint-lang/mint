@@ -16,15 +16,30 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as A,
-  embed as B
+  createElement as C,
+  instance as B,
+  useMemo as A,
+  embed as E,
+  cells as D
 } from "./runtime.js";
 
-export const C = ({
+export const F = ({
   name = `Joe`
 }) => {
-  return A(`div`, {}, [name])
+  const a = A(() => {
+    const b = B({
+      c: () => {
+        return C(`div`, {}, [b.name.value])
+      }
+    });
+    return b
+  }, []);
+  D(a, {
+    name: 0
+  });
+  a.name.value = name;
+  return a.c()
 };
 
 export const
-  Test = B(C);
+  Test = E(F);

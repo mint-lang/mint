@@ -25,7 +25,9 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  access as B,
+  instance as C,
+  useMemo as B,
+  access as D,
   record as A
 } from "./runtime.js";
 
@@ -34,14 +36,22 @@ export const
     return undefined
   },
   d = A(`X`),
-  C = () => {
-    a([
-      d({
-        name: `Joe`
-      }),
-      d({
-        name: `Doe`
-      })
-    ], B(`name`));
-    return `asd`
+  E = () => {
+    const e = B(() => {
+      const f = C({
+        g: () => {
+          a([
+            d({
+              name: `Joe`
+            }),
+            d({
+              name: `Doe`
+            })
+          ], D(`name`));
+          return `asd`
+        }
+      });
+      return f
+    }, []);
+    return e.g()
   };

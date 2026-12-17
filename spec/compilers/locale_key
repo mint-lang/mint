@@ -9,19 +9,29 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  translations as B,
-  translate as A,
-  locale as C
+  translations as D,
+  translate as C,
+  instance as B,
+  useMemo as A,
+  locale as E
 } from "./runtime.js";
 
-export const D = () => {
-  return A(`test`)
+export const F = () => {
+  const a = A(() => {
+    const b = B({
+      c: () => {
+        return C(`test`)
+      }
+    });
+    return b
+  }, []);
+  return a.c()
 };
 
-B.value = {
+D.value = {
   en: {
     'test': `Hello`
   }
 };
 
-C.value = `en`;
+E.value = `en`;

@@ -20,7 +20,11 @@ component Main {
   }
 }
 --------------------------------------------------------------------------------
-import { compare as A } from "./runtime.js";
+import {
+  instance as C,
+  useMemo as B,
+  compare as A
+} from "./runtime.js";
 
 export const
   a = (b) => {
@@ -29,7 +33,15 @@ export const
     };
     return c(b, 1)
   },
-  B = () => {
-    a(3);
-    return ``
+  D = () => {
+    const f = B(() => {
+      const g = C({
+        h: () => {
+          a(3);
+          return ``
+        }
+      });
+      return g
+    }, []);
+    return f.h()
   };

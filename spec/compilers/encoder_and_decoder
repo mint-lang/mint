@@ -20,7 +20,9 @@ component Main {
 import {
   decodeNumber as D,
   decodeString as C,
+  instance as I,
   identity as F,
+  useMemo as H,
   encoder as E,
   decoder as B,
   variant as A,
@@ -28,22 +30,30 @@ import {
 } from "./runtime.js";
 
 export const
-  H = A(1, `Err`),
-  I = A(1, `Ok`),
+  J = A(1, `Err`),
+  K = A(1, `Ok`),
   a = B(`Test`, {
-    string: C(I, H),
-    number: D(I, H)
-  }, I, H),
+    string: C(K, J),
+    number: D(K, J)
+  }, K, J),
   b = E({
     string: F,
     number: F
   }),
   c = G(`Test`),
-  J = () => {
-    a(undefined);
-    b(c({
-      string: `String`,
-      number: 10
-    }));
-    return ``
+  L = () => {
+    const d = H(() => {
+      const e = I({
+        f: () => {
+          a(undefined);
+          b(c({
+            string: `String`,
+            number: 10
+          }));
+          return ``
+        }
+      });
+      return e
+    }, []);
+    return d.f()
   };

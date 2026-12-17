@@ -13,20 +13,35 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as C,
-  useSignal as B,
-  record as A
+  createElement as D,
+  useSignal as F,
+  instance as C,
+  useMemo as B,
+  record as A,
+  cells as E
 } from "./runtime.js";
 
 export const
   a = A(`Ui`),
-  D = ({
+  G = ({
     b = a({
       theme: `light`
     })
   }) => {
-    const c = B(b.theme);
-    return C(`div`, {
-      className: c.value
-    })
+    const c = B(() => {
+      const d = C({
+        e: () => {
+          return D(`div`, {
+            className: d.f.value
+          })
+        }
+      });
+      return d
+    }, []);
+    E(c, {
+      b: 0
+    });
+    c.b.value = b;
+    c.f = F(c.b.value.theme);
+    return c.e()
   };

@@ -12,7 +12,9 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
+  instance as E,
   identity as B,
+  useMemo as D,
   encoder as A,
   record as C
 } from "./runtime.js";
@@ -26,10 +28,18 @@ export const
     age: B
   }),
   b = C(`Test`),
-  D = () => {
-    a(b({
-      name: `Hello`,
-      age: 20
-    }));
-    return ``
+  F = () => {
+    const c = D(() => {
+      const d = E({
+        e: () => {
+          a(b({
+            name: `Hello`,
+            age: 20
+          }));
+          return ``
+        }
+      });
+      return d
+    }, []);
+    return c.e()
   };

@@ -18,17 +18,28 @@ component Main {
   }
 }
 --------------------------------------------------------------------------------
-import { compare as A } from "./runtime.js";
+import {
+  instance as B,
+  compare as C,
+  useMemo as A
+} from "./runtime.js";
 
-export const B = () => {
-  const
-    a = async (b) => {
-      return await b
-    },
-    c = async () => {
-      const d = await a(await a(`Hello`));
-      return A(d, `asd`)
-    };
-  c();
-  return ``
+export const D = () => {
+  const a = A(() => {
+    const b = B({
+      c: async (d) => {
+        return await d
+      },
+      e: async () => {
+        const f = await b.c(await b.c(`Hello`));
+        return C(f, `asd`)
+      },
+      g: () => {
+        b.e();
+        return ``
+      }
+    });
+    return b
+  }, []);
+  return a.g()
 };

@@ -17,18 +17,28 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as B,
+  createElement as D,
+  instance as C,
+  useMemo as B,
   record as A
 } from "./runtime.js";
 
 export const
   a = A(`Theme`),
-  C = () => {
-    const b = (c) => {
-      return c.color
-    };
-    const d = a({
-      color: `red`
-    });
-    return B(`div`, {}, [b(d)])
+  E = () => {
+    const b = B(() => {
+      const c = C({
+        d: (e) => {
+          return e.color
+        },
+        f: () => {
+          const g = a({
+            color: `red`
+          });
+          return D(`div`, {}, [c.d(g)])
+        }
+      });
+      return c
+    }, []);
+    return b.f()
   };

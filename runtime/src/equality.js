@@ -3,7 +3,7 @@ import { Signal } from "@preact/signals";
 // This file contains code to have value equality instead of reference equality.
 // We use a `Symbol` to have a custom equality functions and then use these
 // functions when comparing two values.
-import { Equals } from "./symbols";
+import { Captures, Equals } from "./symbols";
 
 /* v8 ignore next 3 */
 if (typeof Node === "undefined") {
@@ -24,7 +24,32 @@ Date.prototype[Equals] = function (other) {
   return +this === +other;
 };
 
-Function.prototype[Equals] = Node.prototype[Equals] = function (other) {
+// A function is equal to itself, and a closure the compiler made (see
+// `capture` in memo.js) to one of the same place in the source whose
+// captured bindings are equal.
+Function.prototype[Equals] = function (other) {
+  if (this === other) return true;
+
+  const a = this[Captures];
+
+  if (a === undefined) return false;
+
+  const b = other == null ? undefined : other[Captures];
+
+  if (b === undefined) return false;
+
+  if (typeof a === "number" || typeof b === "number") return a === b;
+
+  if (a[0] !== b[0] || a.length !== b.length) return false;
+
+  for (let index = 1; index < a.length; index++) {
+    if (!compare(a[index], b[index])) return false;
+  }
+
+  return true;
+};
+
+Node.prototype[Equals] = function (other) {
   return this === other;
 };
 
@@ -136,14 +161,33 @@ export const isVnode = (object) =>
   "key" in object &&
   "__" in object;
 
+// A virtual node as this version of Preact makes it (see its `isValidElement`).
+const isVirtualNode = (object) =>
+  object !== null &&
+  typeof object == "object" &&
+  object.constructor === undefined &&
+  "type" in object &&
+  "props" in object &&
+  "key" in object;
+
 // This is the custom comparison function.
 export const compare = (a, b) => {
-  if ((a === undefined && b === undefined) || (a === null && b === null)) {
+  if (a === b) {
+    return true;
+  } else if ((a === undefined && b === undefined) || (a === null && b === null)) {
     return true;
   } else if (a != null && a != undefined && a[Equals]) {
     return a[Equals](b);
   } else if (b != null && b != undefined && b[Equals]) {
     return b[Equals](a);
+  } else if (isVirtualNode(a) && isVirtualNode(b)) {
+    // A virtual node is its type, key and properties (not the fields Preact
+    // adds to the ones it renders).
+    return (
+      a.type === b.type &&
+      a.key === b.key &&
+      compareObjects(a.props, b.props)
+    );
   } else if (isVnode(a) || isVnode(b) || a instanceof Signal || b instanceof Signal) {
     return a === b;
   } else {
@@ -154,19 +198,13 @@ export const compare = (a, b) => {
 // This is the custom comparison function for plain objects.
 export const compareObjects = (a, b) => {
   if (a instanceof Object && b instanceof Object) {
-    const aKeys = Object.keys(a);
-    const bKeys = Object.keys(b);
-
-    if (aKeys.length !== bKeys.length) {
-      return false;
+    // A key with an undefined value is the same as a missing one.
+    for (let key in a) {
+      if (Object.hasOwn(a, key) && !compare(a[key], b[key])) return false;
     }
 
-    const keys = new Set(aKeys.concat(bKeys));
-
-    for (let key of keys) {
-      if (!compare(a[key], b[key])) {
-        return false;
-      }
+    for (let key in b) {
+      if (Object.hasOwn(b, key) && !compare(a[key], b[key])) return false;
     }
 
     return true;

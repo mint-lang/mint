@@ -13,25 +13,37 @@ component Main {
 --------------------------------------------------------------------------------
 ---=== /__mint__/index.js ===---
 import {
-  lazyComponent as C,
-  createElement as B,
+  lazyComponent as E,
+  createElement as D,
+  instance as C,
+  useMemo as B,
   lazy as A
 } from "./runtime.js";
 
 export const
-  D = A(`./1.js`),
-  E = () => {
-    return B(C, {
-      c: [],
-      key: `X`,
-      p: {},
-      x: D
-    })
+  F = A(`./1.js`),
+  G = () => {
+    const a = B(() => {
+      const b = C({
+        c: () => {
+          return D(E, {
+            c: [],
+            key: `X`,
+            p: {},
+            x: F
+          })
+        }
+      });
+      return b
+    }, []);
+    return a.c()
   };
 
 ---=== /__mint__/1.js ===---
 import {
+  instance as E,
   identity as B,
+  useMemo as D,
   encoder as A,
   record as C
 } from "./runtime.js";
@@ -41,11 +53,19 @@ export const
     name: B
   }),
   b = C(`A`),
-  D = () => {
-    a(b({
-      name: `Hello`
-    }));
-    return null
+  F = () => {
+    const c = D(() => {
+      const d = E({
+        e: () => {
+          a(b({
+            name: `Hello`
+          }));
+          return null
+        }
+      });
+      return d
+    }, []);
+    return c.e()
   };
 
-export default D;
+export default F;

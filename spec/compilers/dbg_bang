@@ -4,11 +4,24 @@ component Main {
   }
 }
 --------------------------------------------------------------------------------
-export const A = () => {
-  return (() => {
-    const a = `Hello World!`;
-    console.log(`compilers/dbg_bang:3:4`);
-    console.log(a);
-    return a
-  })()
+import {
+  instance as B,
+  useMemo as A
+} from "./runtime.js";
+
+export const C = () => {
+  const a = A(() => {
+    const b = B({
+      c: () => {
+        return (() => {
+          const d = `Hello World!`;
+          console.log(`compilers/dbg_bang:3:4`);
+          console.log(d);
+          return d
+        })()
+      }
+    });
+    return b
+  }, []);
+  return a.c()
 };

@@ -27,52 +27,91 @@ component Main {
 --------------------------------------------------------------------------------
 ---=== /__mint__/index.js ===---
 import {
-  lazyComponent as C,
-  createElement as B,
-  toArray as D,
+  lazyComponent as F,
+  createElement as E,
+  instance as C,
+  toArray as H,
+  capture as G,
+  useMemo as B,
+  cells as D,
   lazy as A
 } from "./runtime.js";
 
 export const
-  E = A(`./1.js`),
-  F = ({
+  I = A(`./1.js`),
+  J = ({
     a
   }) => {
-    return a
+    const b = B(() => {
+      const c = C({
+        d: () => {
+          return c.a.value
+        }
+      });
+      return c
+    }, []);
+    D(b, {
+      a: 0
+    });
+    b.a.value = a;
+    return b.d()
   },
-  G = () => {
-    return B(`div`, {}, [
-      B(C, {
-        key: `Form`,
-        p: {},
-        x: E
-      }),
-      B(C, {
-        c: (b) => {
-          return D(B(F, {
-            a: b
-          }))
-        },
-        key: `Form`,
-        p: {},
-        x: E
-      })
-    ])
+  K = () => {
+    const e = B(() => {
+      const f = C({
+        g: () => {
+          return E(`div`, {}, [
+            E(F, {
+              key: `Form`,
+              p: {},
+              x: I
+            }),
+            E(F, {
+              c: G(1, (h) => {
+                return H(E(J, {
+                  a: h
+                }))
+              }),
+              key: `Form`,
+              p: {},
+              x: I
+            })
+          ])
+        }
+      });
+      return f
+    }, []);
+    return e.g()
   };
 
 ---=== /__mint__/1.js ===---
 import {
-  normalizeChildren as B,
-  createElement as A
+  normalizeChildren as D,
+  createElement as C,
+  instance as B,
+  useMemo as A,
+  cells as E
 } from "./runtime.js";
 
-export const C = ({
+export const F = ({
   children: a = () => {
     return []
   }
 }) => {
-  const b = `a`;
-  return A(`div`, {}, [B(a(b))])
+  const b = A(() => {
+    const c = B({
+      d: () => {
+        const e = `a`;
+        return C(`div`, {}, [D(c.a.value(e))])
+      }
+    });
+    return c
+  }, []);
+  E(b, {
+    a: 0
+  });
+  b.a.value = a;
+  return b.d()
 };
 
-export default C;
+export default F;

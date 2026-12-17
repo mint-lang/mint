@@ -15,15 +15,25 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
+  instance as C,
+  useMemo as B,
   variant as A,
-  or as B
+  or as D
 } from "./runtime.js";
 
 export const
-  C = A(1, `Err`),
-  D = A(1, `Just`),
-  E = A(0, `Nothing`),
-  F = A(1, `Ok`),
-  G = () => {
-    return B(E, C, new E(), `Hello`)
+  E = A(1, `Err`),
+  F = A(1, `Just`),
+  G = A(0, `Nothing`),
+  H = A(1, `Ok`),
+  I = () => {
+    const a = B(() => {
+      const b = C({
+        c: () => {
+          return D(G, E, new G(), `Hello`)
+        }
+      });
+      return b
+    }, []);
+    return a.c()
   };

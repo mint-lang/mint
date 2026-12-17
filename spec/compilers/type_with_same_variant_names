@@ -19,35 +19,45 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  newVariant as C,
-  pattern as D,
+  newVariant as E,
+  instance as C,
+  pattern as F,
+  useMemo as B,
   variant as A,
-  match as B
+  match as D
 } from "./runtime.js";
 
 export const
-  E = A(0, `Indefinite`),
-  F = A(0, `None`),
-  G = A(1, `Progress`),
-  H = () => {
-    return B(C(G)(new E()), [
-      [
-        D(G, [D(E, [])]),
-        () => {
-          return `indefinite`
+  G = A(0, `Indefinite`),
+  H = A(0, `None`),
+  I = A(1, `Progress`),
+  J = () => {
+    const a = B(() => {
+      const b = C({
+        c: () => {
+          return D(E(I)(new G()), [
+            [
+              F(I, [F(G, [])]),
+              () => {
+                return `indefinite`
+              }
+            ],
+            [
+              F(I, [F(I, [])]),
+              () => {
+                return `progress`
+              }
+            ],
+            [
+              F(H, []),
+              () => {
+                return `none`
+              }
+            ]
+          ])
         }
-      ],
-      [
-        D(G, [D(G, [])]),
-        () => {
-          return `progress`
-        }
-      ],
-      [
-        D(F, []),
-        () => {
-          return `none`
-        }
-      ]
-    ])
+      });
+      return b
+    }, []);
+    return a.c()
   };

@@ -38,8 +38,10 @@ component Main {
 --------------------------------------------------------------------------------
 ---=== /__mint__/index.js ===---
 import {
-  lazyComponent as C,
-  createElement as B,
+  lazyComponent as E,
+  createElement as D,
+  instance as C,
+  useMemo as B,
   lazy as A
 } from "./runtime.js";
 
@@ -50,50 +52,82 @@ export const
   b = () => {
     return a()
   },
-  D = A(`./1.js`),
-  E = A(`./2.js`),
-  F = () => {
-    return B(`div`, {}, [
-      B(C, {
-        c: [],
-        key: `First`,
-        p: {},
-        x: D
-      }),
-      B(C, {
-        c: [],
-        key: `Second`,
-        p: {},
-        x: E
-      }),
-      b()
-    ])
+  F = A(`./1.js`),
+  G = A(`./2.js`),
+  H = () => {
+    const c = B(() => {
+      const d = C({
+        e: () => {
+          return D(`div`, {}, [
+            D(E, {
+              c: [],
+              key: `First`,
+              p: {},
+              x: F
+            }),
+            D(E, {
+              c: [],
+              key: `Second`,
+              p: {},
+              x: G
+            }),
+            b()
+          ])
+        }
+      });
+      return d
+    }, []);
+    return c.e()
   };
 
 ---=== /__mint__/1.js ===---
-import { createElement as A } from "./runtime.js";
+import {
+  createElement as C,
+  instance as B,
+  useMemo as A
+} from "./runtime.js";
 
 import { b as a } from "./index.js";
 
-export const B = () => {
-  return A(`div`, {}, [
-    `First`,
-    a()
-  ])
+export const D = () => {
+  const b = A(() => {
+    const c = B({
+      d: () => {
+        return C(`div`, {}, [
+          `First`,
+          a()
+        ])
+      }
+    });
+    return c
+  }, []);
+  return b.d()
 };
 
-export default B;
+export default D;
 
 ---=== /__mint__/2.js ===---
-import { createElement as A } from "./runtime.js";
+import {
+  createElement as C,
+  instance as B,
+  useMemo as A
+} from "./runtime.js";
 
 import { b as a } from "./index.js";
 
-export const B = () => {
-  return A(`div`, {}, [
-    `Second`,
-    a()
-  ])
+export const D = () => {
+  const b = A(() => {
+    const c = B({
+      d: () => {
+        return C(`div`, {}, [
+          `Second`,
+          a()
+        ])
+      }
+    });
+    return c
+  }, []);
+  return b.d()
 };
 
-export default B;
+export default D;

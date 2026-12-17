@@ -9,30 +9,40 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  patternVariable as B,
-  createElement as C,
-  destructure as A
+  patternVariable as D,
+  createElement as E,
+  destructure as C,
+  instance as B,
+  useMemo as A
 } from "./runtime.js";
 
-export const D = () => {
-  return (() => {
-    const _0 = [];
-    const _1 = [[
-      0,
-      0
-    ]];
-    let _i = -1;
-    for (let a of _1) {
-      _i++;
-      const [
-        b,
-        c
-      ] = A(a, [
-        B,
-        B
-      ]);
-      _0.push(C(`div`, {}, [`${b},${c}`]))
-    };
-    return _0
-  })()
+export const F = () => {
+  const a = A(() => {
+    const b = B({
+      c: () => {
+        return (() => {
+          const _0 = [];
+          const _1 = [[
+            0,
+            0
+          ]];
+          let _i = -1;
+          for (let d of _1) {
+            _i++;
+            const [
+              e,
+              f
+            ] = C(d, [
+              D,
+              D
+            ]);
+            _0.push(E(`div`, {}, [`${e},${f}`]))
+          };
+          return _0
+        })()
+      }
+    });
+    return b
+  }, []);
+  return a.c()
 };

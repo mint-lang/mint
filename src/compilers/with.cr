@@ -128,16 +128,24 @@ module Mint
       given =
         needs_object(names)
 
-      wrapped =
-        if open
-          needs =
-            Variable.new
+      needs =
+        Variable.new
 
-          js.arrow_function(arguments + [[needs] of Item]) do
+      mark =
+        Variable.count
+
+      own =
+        arguments.each_with_object([] of Variable | Ast::Node) do |argument, memo|
+          memo << argument.first.as(Variable)
+        end
+
+      own << needs
+
+      wrapped =
+        closure(node, node, mark, own, open ? arguments + [[needs] of Item] : arguments) do
+          if open
             js.return(js.call(value, arguments + [js.call("Object.assign", [given, [needs] of Item])]))
-          end
-        else
-          js.arrow_function(arguments) do
+          else
             js.return(js.call(value, arguments + [given]))
           end
         end
@@ -162,8 +170,16 @@ module Mint
       when Ast::Function, Ast::Get
         parent = node.parent
 
-        if parent.is_a?(Ast::Component) && (node.in?(artifacts.shortcuts) ||
-           (node.is_a?(Ast::Function) && node.name.value.in?(TypeChecker::LIFECYCLE_FUNCTIONS)))
+        # A member of an instance reads the values of the component through
+        # the instance; what it needs as a parameter (passed down to it, to
+        # give to something below) is the parameter.
+        if instance = instance_of(node)
+          instance_members(instance).merge(
+            hidden_names(node)
+              .zip(parameter_variables(node))
+              .to_h { |(name, variable)| {name, [variable] of Item} })
+        elsif parent.is_a?(Ast::Component) && (node.in?(artifacts.shortcuts) ||
+              (node.is_a?(Ast::Function) && node.name.value.in?(TypeChecker::LIFECYCLE_FUNCTIONS)))
           default_values(parent).merge(component_values(parent))
         else
           hidden_names(node)
@@ -171,8 +187,9 @@ module Mint
             .to_h { |(name, variable)| {name, [variable] of Item} }
         end
       when Ast::Constant, Ast::State
-        case parent = node.parent
-        when Ast::Component
+        if instance = instance_of(node)
+          default_values(node).merge(instance_members(instance))
+        elsif (parent = node.parent).is_a?(Ast::Component)
           default_values(parent).merge(component_values(parent))
         else
           default_values(node)
@@ -214,6 +231,11 @@ module Mint
     # parameters.
     def hidden_names(node : Ast::Node) : Array(String)
       if node.in?(artifacts.shortcuts)
+        [] of String
+      elsif instance_of(node) && node.is_a?(Ast::Function) &&
+            node.name.value.in?(TypeChecker::LIFECYCLE_FUNCTIONS)
+        # The component calls them itself, without arguments: they read
+        # every value through the instance.
         [] of String
       else
         artifacts.requirements[node]? || [] of String
@@ -270,7 +292,10 @@ module Mint
         rest =
           ["..."] + [Variable.new] of Item
 
-        js.arrow_function([rest]) do
+        mark =
+          Variable.count
+
+        closure("bind #{reference.object_id}", reference, mark, [rest.last.as(Variable)] of Variable | Ast::Node, [rest]) do
           js.return(js.call(compiled, arguments + [rest]))
         end
       end
@@ -298,9 +323,12 @@ module Mint
 
     # Compiles the content of an Html property as a function of the values
     # the component gives to it.
-    def slot(names : Array(String), &) : Compiled
+    def slot(names : Array(String), key : Ast::Node, &) : Compiled
       variables =
         names.map { Variable.new }
+
+      mark =
+        Variable.count
 
       values =
         @values.merge(names.zip(variables).to_h { |(name, variable)| {name, [variable] of Item} })
@@ -310,7 +338,7 @@ module Mint
           with_cut(@cut.reject { |name, _| names.includes?(name) }) { yield }
         end
 
-      js.arrow_function(variables.map { |variable| [variable] of Item }) do
+      closure(key, key, mark, variables.map { |variable| variable.as(Variable | Ast::Node) }, variables.map { |variable| [variable] of Item }) do
         js.return(body)
       end
     end

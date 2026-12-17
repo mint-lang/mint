@@ -4,7 +4,11 @@ component Main {
   }
 }
 --------------------------------------------------------------------------------
-import { createElement as A } from "./runtime.js";
+import {
+  createElement as A,
+  instance as C,
+  useMemo as B
+} from "./runtime.js";
 
 export const
   a = A(`svg`, {
@@ -15,6 +19,14 @@ export const
     height: `24`,
     width: `24`
   }),
-  B = () => {
-    return a
+  D = () => {
+    const b = B(() => {
+      const c = C({
+        d: () => {
+          return a
+        }
+      });
+      return c
+    }, []);
+    return b.d()
   };

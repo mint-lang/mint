@@ -15,51 +15,61 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as A,
-  fragment as B
+  createElement as C,
+  fragment as D,
+  instance as B,
+  useMemo as A
 } from "./runtime.js";
 
-export const C = () => {
-  return A(B, {}, [
-    A('p', {}, [`Text`]),
-    A('pre', {}, [A('code', {
-      class: "language-mint"
-    }, [
-      A('span', {
-        class: "line"
-      }, [
-        A('span', {
-          class: "keyword"
-        }, [`module`]),
-        ` `,
-        A('span', {
-          class: "type"
-        }, [`Time`]),
-        ` {
+export const E = () => {
+  const a = A(() => {
+    const b = B({
+      c: () => {
+        return C(D, {}, [
+          C('p', {}, [`Text`]),
+          C('pre', {}, [C('code', {
+            class: "language-mint"
+          }, [
+            C('span', {
+              class: "line"
+            }, [
+              C('span', {
+                class: "keyword"
+              }, [`module`]),
+              ` `,
+              C('span', {
+                class: "type"
+              }, [`Time`]),
+              ` {
 `
-      ]),
-      A('span', {
-        class: "line"
-      }, [
-        `  `,
-        A('span', {
-          class: "keyword"
-        }, [`const`]),
-        ` `,
-        A('span', {
-          class: "type"
-        }, [`NOW`]),
-        ` = `,
-        A('span', {
-          class: "string"
-        }, [`""`]),
-        `
+            ]),
+            C('span', {
+              class: "line"
+            }, [
+              `  `,
+              C('span', {
+                class: "keyword"
+              }, [`const`]),
+              ` `,
+              C('span', {
+                class: "type"
+              }, [`NOW`]),
+              ` = `,
+              C('span', {
+                class: "string"
+              }, [`""`]),
+              `
 `
-      ]),
-      A('span', {
-        class: "line"
-      }, [`}`])
-    ])]),
-    A('p', {}, [`Text`])
-  ])
+            ]),
+            C('span', {
+              class: "line"
+            }, [`}`])
+          ])]),
+          C('p', {}, [`Text`])
+        ])
+      }
+    });
+    return b
+  }, []);
+  return a.c()
 };

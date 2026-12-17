@@ -2,7 +2,7 @@ module Mint
   class Compiler
     def resolve(node : Ast::Function)
       resolve node do
-        {node, node, compile_function(node, contents: nil, args: nil, skip_const: true)}
+        {node, node, through_instance(node, compile_function(node, contents: nil, args: nil, skip_const: true))}
       end
     end
 

@@ -26,20 +26,30 @@ component Main {
 --------------------------------------------------------------------------------
 import {
   createElement as A,
-  signal as B
+  instance as C,
+  useMemo as B,
+  signal as D
 } from "./runtime.js";
 
 export const
-  C = () => {
+  E = () => {
     return A(`div`, {}, [a()])
   },
   b = (c) => {
     return c
   },
-  D = () => {
-    return A(`div`, {}, [b(`Hello`)])
+  F = () => {
+    const d = B(() => {
+      const e = C({
+        f: () => {
+          return A(`div`, {}, [b(`Hello`)])
+        }
+      });
+      return e
+    }, []);
+    return d.f()
   },
-  d = B(``),
+  g = D(``),
   a = () => {
-    return d.value
+    return g.value
   };

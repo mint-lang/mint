@@ -34,48 +34,71 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  patternVariable as E,
-  createElement as G,
+  patternVariable as G,
+  createElement as J,
   newVariant as B,
-  fragment as H,
-  pattern as D,
+  fragment as K,
+  instance as D,
+  pattern as F,
+  useMemo as C,
   variant as A,
-  signal as F,
-  match as C
+  signal as I,
+  cells as H,
+  match as E
 } from "./runtime.js";
 
 export const
-  I = A(1, `Data`),
-  J = A(1, `Html`),
-  K = ({
-    a = B(I)(``)
+  L = A(1, `Data`),
+  M = A(1, `Html`),
+  N = ({
+    a = B(L)(``)
   }) => {
-    return C(a, [
-      [
-        D(J, [E]),
-        (b) => {
-          return b
+    const b = C(() => {
+      const c = D({
+        d: () => {
+          return E(c.a.value, [
+            [
+              F(M, [G]),
+              (e) => {
+                return e
+              }
+            ],
+            [
+              F(L, [G]),
+              (f) => {
+                return f
+              }
+            ]
+          ])
         }
-      ],
-      [
-        D(I, [E]),
-        (c) => {
-          return c
+      });
+      return c
+    }, []);
+    H(b, {
+      a: 0
+    });
+    b.a.value = a;
+    return b.d()
+  },
+  g = (h) => {
+    return `<${h}>`
+  },
+  i = I(``),
+  O = () => {
+    const j = C(() => {
+      const k = D({
+        l: () => {
+          return J(K, {}, [
+            J(N, {
+              a: B(M)(g(`a`))
+            }),
+            J(N, {
+              a: B(L)(i.value)
+            })
+          ])
         }
-      ]
-    ])
-  },
-  d = (e) => {
-    return `<${e}>`
-  },
-  f = F(``),
-  L = () => {
-    return G(H, {}, [
-      G(K, {
-        a: B(J)(d(`a`))
-      }),
-      G(K, {
-        a: B(I)(f.value)
-      })
-    ])
+      });
+      return k
+    }, []);
+    return j.l()
   };

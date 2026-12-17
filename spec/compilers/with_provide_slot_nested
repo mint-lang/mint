@@ -43,51 +43,105 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  normalizeChildren as C,
-  createElement as B,
-  toArray as D,
-  record as A
+  normalizeChildren as E,
+  createElement as D,
+  instance as C,
+  toArray as H,
+  capture as G,
+  useMemo as B,
+  record as A,
+  cells as F
 } from "./runtime.js";
 
 export const
   a = A(`Form`),
   b = A(`Theme`),
-  E = ({
+  I = ({
     children: c = () => {
       return []
     }
   }) => {
-    const d = b({
-      color: `red`
+    const d = B(() => {
+      const e = C({
+        f: () => {
+          const g = b({
+            color: `red`
+          });
+          return D(`div`, {}, [E(e.c.value(g))])
+        }
+      });
+      return e
+    }, []);
+    F(d, {
+      c: 0
     });
-    return B(`div`, {}, [C(c(d))])
+    d.c.value = c;
+    return d.f()
   },
-  F = ({
-    children: e = () => {
+  J = ({
+    children: h = () => {
       return []
     }
   }) => {
-    const f = a({
-      name: `form`
+    const i = B(() => {
+      const j = C({
+        k: () => {
+          const l = a({
+            name: `form`
+          });
+          return D(I, {}, G([
+            1,
+            j,
+            l
+          ], (m) => {
+            return H(E(j.h.value(l, m)))
+          }))
+        }
+      });
+      return j
+    }, []);
+    F(i, {
+      h: 0
     });
-    return B(E, {}, (g) => {
-      return D(C(e(f, g)))
-    })
+    i.h.value = h;
+    return i.k()
   },
-  G = ({
-    h,
-    i
+  K = ({
+    n,
+    o
   }) => {
-    return B(`input`, {
-      "name": h.name,
-      className: i.color
-    })
+    const p = B(() => {
+      const q = C({
+        r: () => {
+          return D(`input`, {
+            "name": q.n.value.name,
+            className: q.o.value.color
+          })
+        }
+      });
+      return q
+    }, []);
+    F(p, {
+      n: 0,
+      o: 0
+    });
+    p.n.value = n;
+    p.o.value = o;
+    return p.r()
   },
-  H = () => {
-    return B(F, {}, (j, k) => {
-      return D(B(G, {
-        h: j,
-        i: k
-      }))
-    })
+  L = () => {
+    const s = B(() => {
+      const t = C({
+        u: () => {
+          return D(J, {}, G(2, (v, w) => {
+            return H(D(K, {
+              n: v,
+              o: w
+            }))
+          }))
+        }
+      });
+      return t
+    }, []);
+    return s.u()
   };

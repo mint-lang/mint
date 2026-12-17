@@ -29,29 +29,58 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as A,
-  embed as B
+  createElement as C,
+  instance as B,
+  useMemo as A,
+  embed as E,
+  cells as D
 } from "./runtime.js";
 
 export const
-  C = ({
+  F = ({
     a
   }) => {
-    return A(`span`, {}, [a])
+    const b = A(() => {
+      const c = B({
+        d: () => {
+          return C(`span`, {}, [c.a.value])
+        }
+      });
+      return c
+    }, []);
+    D(b, {
+      a: 0
+    });
+    b.a.value = a;
+    return b.d()
   },
-  D = ({
-    b = `none`,
+  G = ({
+    e = `none`,
     content
   }) => {
-    return A(`div`, {}, [
-      A(C, {
-        a: b
-      }),
-      content({
-        item: b
-      })
-    ])
+    const f = A(() => {
+      const g = B({
+        h: () => {
+          return C(`div`, {}, [
+            C(F, {
+              a: g.e.value
+            }),
+            g.content.value({
+              item: g.e.value
+            })
+          ])
+        }
+      });
+      return g
+    }, []);
+    D(f, {
+      content: 0,
+      e: 0
+    });
+    f.content.value = content;
+    f.e.value = e;
+    return f.h()
   };
 
 export const
-  Button = B(D);
+  Button = E(G);

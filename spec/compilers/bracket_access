@@ -20,24 +20,34 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  bracketAccess as B,
-  mapAccess as C,
+  bracketAccess as D,
+  mapAccess as E,
+  instance as C,
+  useMemo as B,
   variant as A
 } from "./runtime.js";
 
 export const
-  D = A(1, `Just`),
-  E = A(0, `Nothing`),
-  F = () => {
-    B([
-      `Hello`,
-      `Blah`,
-      `Joe`
-    ], 1, D, E);
-    B([], 1, D, E);
-    C([[
-      `key`,
-      `value`
-    ]], `key`, D, E);
-    return ``
+  F = A(1, `Just`),
+  G = A(0, `Nothing`),
+  H = () => {
+    const a = B(() => {
+      const b = C({
+        c: () => {
+          D([
+            `Hello`,
+            `Blah`,
+            `Joe`
+          ], 1, F, G);
+          D([], 1, F, G);
+          E([[
+            `key`,
+            `value`
+          ]], `key`, F, G);
+          return ``
+        }
+      });
+      return b
+    }, []);
+    return a.c()
   };

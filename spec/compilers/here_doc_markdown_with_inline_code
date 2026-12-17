@@ -7,14 +7,24 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as A,
-  fragment as B
+  createElement as C,
+  fragment as D,
+  instance as B,
+  useMemo as A
 } from "./runtime.js";
 
-export const C = () => {
-  return A(B, {}, [A('ul', {}, [A('li', {}, [
-    `When open pressing `,
-    A('code', {}, [`Esc`]),
-    ` closes it.`
-  ])])])
+export const E = () => {
+  const a = A(() => {
+    const b = B({
+      c: () => {
+        return C(D, {}, [C('ul', {}, [C('li', {}, [
+          `When open pressing `,
+          C('code', {}, [`Esc`]),
+          ` closes it.`
+        ])])])
+      }
+    });
+    return b
+  }, []);
+  return a.c()
 };

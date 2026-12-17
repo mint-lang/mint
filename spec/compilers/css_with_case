@@ -23,17 +23,30 @@ component Main {
 
 ---=== /__mint__/index.js ===---
 import {
-  createElement as B,
-  style as C,
-  match as A
+  createElement as C,
+  instance as B,
+  useMemo as A,
+  match as E,
+  style as D
 } from "./runtime.js";
 
-export const D = () => {
-  const a = () => {
+export const F = () => {
+  const a = A(() => {
+    const b = B({
+      c: () => {
+        return C(`div`, {
+          className: `Main_test`,
+          style: D([b.d()])
+        })
+      }
+    });
+    return b
+  }, []);
+  a.d = () => {
     const _ = {
       [`--a-a`]: `initial`
     };
-    A(`a`, [
+    E(`a`, [
       [
         `a`,
         () => {
@@ -53,8 +66,5 @@ export const D = () => {
     ]);
     return _
   };
-  return B(`div`, {
-    className: `Main_test`,
-    style: C([a()])
-  })
+  return a.c()
 };

@@ -1,0 +1,49 @@
+component Main {
+  state view : String = "Home"
+  state previous : String = ""
+
+  fun test : Promise(Void) {
+    next
+      {
+        view: "Album",
+        previous: view
+      }
+  }
+
+  fun render : String {
+    test()
+
+    ""
+  }
+}
+--------------------------------------------------------------------------------
+import {
+  useSignal as D,
+  instance as B,
+  useMemo as A,
+  batch as C
+} from "./runtime.js";
+
+export const E = () => {
+  const a = A(() => {
+    const b = B({
+      c: () => {
+        return C(() => {
+          const
+            d = `Album`,
+            e = b.f.value;
+          b.f.value = d;
+          b.g.value = e
+        })
+      },
+      h: () => {
+        b.c();
+        return ``
+      }
+    });
+    return b
+  }, []);
+  a.f = D(`Home`);
+  a.g = D(``);
+  return a.h()
+};

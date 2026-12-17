@@ -55,68 +55,92 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as B,
-  newVariant as E,
-  useSignal as C,
-  pattern as F,
+  createElement as C,
+  newVariant as H,
+  useSignal as J,
+  instance as E,
+  pattern as I,
+  useMemo as D,
+  capture as B,
   variant as A,
-  match as D
+  match as G,
+  cells as F
 } from "./runtime.js";
 
 export const
-  G = A(1, `Just`),
-  H = A(0, `Nothing`),
-  I = ({
-    a = (b) => {
-      return B(`b`, {}, [b.theme])
-    }
+  K = A(1, `Just`),
+  L = A(0, `Nothing`),
+  M = ({
+    a = B(1, (b) => {
+      return C(`b`, {}, [b.theme])
+    })
   }) => {
-    const c = `dark`;
-    return B(`div`, {}, [a({
-      theme: c
-    })])
+    const c = D(() => {
+      const d = E({
+        e: () => {
+          const f = `dark`;
+          return C(`div`, {}, [d.a.value({
+            theme: f
+          })])
+        }
+      });
+      return d
+    }, []);
+    F(c, {
+      a: 0
+    });
+    c.a.value = a;
+    return c.e()
   },
-  d = () => {
-    return (e) => {
-      return B(`i`, {}, [e.theme])
+  g = () => {
+    return (h) => {
+      return C(`i`, {}, [h.theme])
     }
   },
-  J = () => {
-    const f = C(true);
-    return B(`div`, {}, [
-      B(I, {}),
-      B(I, {
-        a: (f.value ? (g) => {
-          return B(`span`, {}, [g.theme])
-        } : (h) => {
-          return B(`span`, {})
-        })
-      }),
-      B(I, {
-        a: D(E(G)(``), [
-          [
-            F(G, []),
-            () => {
-              return (i) => {
-                return B(`span`, {}, [i.theme])
-              }
-            }
-          ],
-          [
-            F(H, []),
-            () => {
-              return (j) => {
-                return B(`span`, {})
-              }
-            }
-          ]
-        ])
-      }),
-      (() => {
-        const k = `light`;
-        return d()({
-          theme: k
-        })
-      })()
-    ])
+  N = () => {
+    const i = D(() => {
+      const j = E({
+        k: () => {
+          return C(`div`, {}, [
+            C(M, {}),
+            C(M, {
+              a: (j.l.value ? B(2, (m) => {
+                return C(`span`, {}, [m.theme])
+              }) : B(3, (n) => {
+                return C(`span`, {})
+              }))
+            }),
+            C(M, {
+              a: G(H(K)(``), [
+                [
+                  I(K, []),
+                  () => {
+                    return B(4, (o) => {
+                      return C(`span`, {}, [o.theme])
+                    })
+                  }
+                ],
+                [
+                  I(L, []),
+                  () => {
+                    return B(5, (p) => {
+                      return C(`span`, {})
+                    })
+                  }
+                ]
+              ])
+            }),
+            (() => {
+              const q = `light`;
+              return g()({
+                theme: q
+              })
+            })()
+          ])
+        }
+      });
+      return j
+    }, []);
+    i.l = J(true);
+    return i.k()
   };

@@ -1,0 +1,88 @@
+component Leaf {
+  property format : Function(String) = () : String { "" }
+
+  fun render : Html {
+    <div>{format()}</div>
+  }
+}
+
+component Test {
+  property label : String = "Joe"
+  property format : Function(String) = () : String { label }
+
+  fun render : Html {
+    <Leaf format={format}/>
+  }
+}
+
+component Main {
+  fun render : Html {
+    <Test label="Bob"/>
+  }
+}
+--------------------------------------------------------------------------------
+import {
+  createElement as D,
+  instance as C,
+  useMemo as B,
+  capture as A,
+  cells as E
+} from "./runtime.js";
+
+export const
+  F = ({
+    a = A(1, () => {
+      return ``
+    })
+  }) => {
+    const b = B(() => {
+      const c = C({
+        d: () => {
+          return D(`div`, {}, [c.a.value()])
+        }
+      });
+      return c
+    }, []);
+    E(b, {
+      a: 0
+    });
+    b.a.value = a;
+    return b.d()
+  },
+  G = ({
+    e = `Joe`,
+    f = () => {
+      return e
+    }
+  }) => {
+    const g = B(() => {
+      const h = C({
+        i: () => {
+          return D(F, {
+            a: h.f.value
+          })
+        }
+      });
+      return h
+    }, []);
+    E(g, {
+      e: 0,
+      f: 0
+    });
+    g.e.value = e;
+    g.f.value = f;
+    return g.i()
+  },
+  H = () => {
+    const j = B(() => {
+      const k = C({
+        l: () => {
+          return D(G, {
+            e: `Bob`
+          })
+        }
+      });
+      return k
+    }, []);
+    return j.l()
+  };

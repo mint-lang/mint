@@ -25,56 +25,66 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  patternVariable as H,
+  patternVariable as I,
   createElement as D,
-  useRefSignal as B,
-  pattern as G,
-  useMemo as C,
+  useRefSignal as F,
+  instance as C,
+  pattern as H,
+  useMemo as B,
   variant as A,
   setRef as E,
-  match as F
+  match as G
 } from "./runtime.js";
 
 export const
-  I = A(1, `Just`),
-  J = A(0, `Nothing`),
-  K = ({
+  J = A(1, `Just`),
+  K = A(0, `Nothing`),
+  L = ({
     _
   }) => {
-    const a = B(new J());
-    const b = C(() => {
-      return {}
+    const a = B(() => {
+      const b = C({
+        c: () => {
+          return D(`div`, {
+            ref: E(b.d, J, K)
+          })
+        }
+      });
+      return b
     }, []);
-    Object.assign(b, {
-      a
-    });
-    (_ ? _(b) : null);
-    return D(`div`, {
-      ref: E(a, I, J)
-    })
+    a.d = F(new K());
+    (_ ? _(a) : null);
+    return a.c()
   },
-  L = () => {
-    const
-      c = B(new J()),
-      d = () => {
-        return F(c.value, [
-          [
-            G(I, [H]),
-            (e) => {
-              return e.a.value
-            }
-          ],
-          [
-            G(J, []),
-            () => {
-              return new J()
-            }
-          ]
-        ])
-      };
-    return D(`div`, {
-      "onClick": d
-    }, [D(K, {
-      _: E(c, I, J)
-    })])
+  M = () => {
+    const e = B(() => {
+      const f = C({
+        g: () => {
+          return G(f.h.value, [
+            [
+              H(J, [I]),
+              (i) => {
+                return i.d.value
+              }
+            ],
+            [
+              H(K, []),
+              () => {
+                return new K()
+              }
+            ]
+          ])
+        },
+        j: () => {
+          return D(`div`, {
+            "onClick": f.g
+          }, [D(L, {
+            _: E(f.h, J, K)
+          })])
+        }
+      });
+      return f
+    }, []);
+    e.h = F(new K());
+    return e.j()
   };

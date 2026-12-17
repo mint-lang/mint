@@ -39,7 +39,8 @@ component Main {
 import {
   patternVariable as H,
   createElement as D,
-  useRefSignal as E,
+  useRefSignal as J,
+  instance as E,
   pattern as G,
   useMemo as C,
   variant as A,
@@ -49,10 +50,10 @@ import {
 } from "./runtime.js";
 
 export const
-  J = A(1, `Just`),
-  K = A(0, `Nothing`),
+  K = A(1, `Just`),
+  L = A(0, `Nothing`),
   a = B(`Theme`),
-  L = ({
+  M = ({
     b,
     _
   }) => {
@@ -72,32 +73,39 @@ export const
     (_ ? _(e) : null);
     return D(`div`, {})
   },
-  M = () => {
-    const
-      h = E(new K()),
-      i = () => {
-        return F(h.value, [
-          [
-            G(J, [H]),
-            (j) => {
-              return j.c()()
-            }
-          ],
-          [
-            G(K, []),
-            () => {
-              return ``
-            }
-          ]
-        ])
-      };
-    const k = a({
-      color: `red`
-    });
-    return D(`div`, {
-      "onClick": i
-    }, [D(L, {
-      b: k,
-      _: I(h, J, K)
-    })])
+  N = () => {
+    const h = C(() => {
+      const i = E({
+        j: () => {
+          return F(i.k.value, [
+            [
+              G(K, [H]),
+              (l) => {
+                return l.c()()
+              }
+            ],
+            [
+              G(L, []),
+              () => {
+                return ``
+              }
+            ]
+          ])
+        },
+        m: () => {
+          const n = a({
+            color: `red`
+          });
+          return D(`div`, {
+            "onClick": i.j
+          }, [D(M, {
+            b: n,
+            _: I(i.k, K, L)
+          })])
+        }
+      });
+      return i
+    }, []);
+    h.k = J(new L());
+    return h.m()
   };

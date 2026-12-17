@@ -28,9 +28,11 @@ component Main {
 --------------------------------------------------------------------------------
 ---=== /__mint__/index.js ===---
 import {
-  createElement as C,
-  useEffect as A,
-  load as B
+  createElement as D,
+  useEffect as E,
+  instance as B,
+  useMemo as A,
+  load as C
 } from "./runtime.js";
 
 export const
@@ -38,14 +40,23 @@ export const
     return `Blah`
   },
   b = `./1.js`,
-  D = () => {
-    A(() => {
-      (async () => {
-        const c = await B(b);
-        return c
-      })()
+  F = () => {
+    const c = A(() => {
+      const d = B({
+        e: async () => {
+          const f = await C(b);
+          return f
+        },
+        g: () => {
+          return D(`div`, {}, [a()])
+        }
+      });
+      return d
     }, []);
-    return C(`div`, {}, [a()])
+    E(() => {
+      c.e()
+    }, []);
+    return c.g()
   };
 
 ---=== /__mint__/1.js ===---

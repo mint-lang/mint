@@ -3,7 +3,7 @@ module Mint
     def resolve(node : Ast::Constant)
       resolve node do
         compiled =
-          compile(node.expression)
+          through_instance(node, compile(node.expression))
 
         item =
           if (parent = node.parent).is_a?(Ast::Component) && !parent.global?

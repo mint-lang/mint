@@ -14,7 +14,7 @@ module Mint
             if names
               # The content is a function of the values the component gives
               # to it.
-              slot(names) { js.call(Builtin::ToArray, compile(node.children)) }
+              slot(names, node) { js.call(Builtin::ToArray, compile(node.children)) }
             else
               js.call(Builtin::ToArray, compile(node.children))
             end
@@ -47,7 +47,8 @@ module Mint
         if component.async?
           fallback =
             if fallback_node = node.fallback_node
-              js.arrow_function { js.return(compile(fallback_node)) }
+              mark = Variable.count
+              closure(fallback_node, fallback_node, mark) { js.return(compile(fallback_node)) }
             end
 
           js.call(Builtin::CreateElement, [

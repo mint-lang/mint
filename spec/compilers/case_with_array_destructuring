@@ -11,52 +11,62 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  patternVariable as B,
-  patternSpread as C,
-  match as A
+  patternVariable as D,
+  patternSpread as E,
+  instance as B,
+  useMemo as A,
+  match as C
 } from "./runtime.js";
 
-export const D = () => {
-  return A([], [
-    [
-      [],
-      () => {
-        return [``]
+export const F = () => {
+  const a = A(() => {
+    const b = B({
+      c: () => {
+        return C([], [
+          [
+            [],
+            () => {
+              return [``]
+            }
+          ],
+          [
+            [`a`],
+            () => {
+              return [`a`]
+            }
+          ],
+          [
+            [D],
+            (d) => {
+              return [d]
+            }
+          ],
+          [
+            [
+              D,
+              D
+            ],
+            (e, f) => {
+              return [
+                e,
+                f
+              ]
+            }
+          ],
+          [
+            [
+              D,
+              D,
+              E
+            ],
+            (g, h, i) => {
+              return i
+            }
+          ]
+        ])
       }
-    ],
-    [
-      [`a`],
-      () => {
-        return [`a`]
-      }
-    ],
-    [
-      [B],
-      (a) => {
-        return [a]
-      }
-    ],
-    [
-      [
-        B,
-        B
-      ],
-      (b, c) => {
-        return [
-          b,
-          c
-        ]
-      }
-    ],
-    [
-      [
-        B,
-        B,
-        C
-      ],
-      (d, e, f) => {
-        return f
-      }
-    ]
-  ])
+    });
+    return b
+  }, []);
+  return a.c()
 };

@@ -25,39 +25,80 @@ component Main {
 --------------------------------------------------------------------------------
 ---=== /__mint__/index.js ===---
 import {
-  lazyComponent as C,
-  createElement as B,
-  lazy as A
+  lazyComponent as F,
+  createElement as E,
+  instance as B,
+  useMemo as A,
+  cells as C,
+  lazy as D
 } from "./runtime.js";
 
 export const
-  D = ({
+  G = ({
     a = ``
   }) => {
-    return a
+    const b = A(() => {
+      const c = B({
+        d: () => {
+          return c.a.value
+        }
+      });
+      return c
+    }, []);
+    C(b, {
+      a: 0
+    });
+    b.a.value = a;
+    return b.d()
   },
-  E = A(`./1.js`),
-  F = () => {
-    return B(`div`, {}, [
-      B(D, {
-        a: `Blah`
-      }),
-      B(C, {
-        c: [],
-        key: `Lesson`,
-        p: {
-          a: `Hello`
-        },
-        x: E
-      })
-    ])
+  H = D(`./1.js`),
+  I = () => {
+    const e = A(() => {
+      const f = B({
+        g: () => {
+          return E(`div`, {}, [
+            E(G, {
+              a: `Blah`
+            }),
+            E(F, {
+              c: [],
+              key: `Lesson`,
+              p: {
+                a: `Hello`
+              },
+              x: H
+            })
+          ])
+        }
+      });
+      return f
+    }, []);
+    return e.g()
   };
 
 ---=== /__mint__/1.js ===---
-export const A = ({
+import {
+  instance as B,
+  useMemo as A,
+  cells as C
+} from "./runtime.js";
+
+export const D = ({
   a = ``
 }) => {
-  return a
+  const b = A(() => {
+    const c = B({
+      d: () => {
+        return c.a.value
+      }
+    });
+    return c
+  }, []);
+  C(b, {
+    a: 0
+  });
+  b.a.value = a;
+  return b.d()
 };
 
-export default A;
+export default D;

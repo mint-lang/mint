@@ -13,21 +13,31 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  patternVariable as E,
-  destructure as B,
-  newVariant as C,
-  pattern as D,
+  patternVariable as G,
+  destructure as D,
+  newVariant as E,
+  instance as C,
+  pattern as F,
+  useMemo as B,
   variant as A
 } from "./runtime.js";
 
 export const
-  F = A(1, `A`),
-  G = A(1, `B`),
-  H = () => {
-    const a = B(C(F)(`Some string...`), D(F, [E]));
-    if (a === false) {
-      return `RETURN`
-    };
-    const [b] = a;
-    return b
+  H = A(1, `A`),
+  I = A(1, `B`),
+  J = () => {
+    const a = B(() => {
+      const b = C({
+        c: () => {
+          const d = D(E(H)(`Some string...`), F(H, [G]));
+          if (d === false) {
+            return `RETURN`
+          };
+          const [e] = d;
+          return e
+        }
+      });
+      return b
+    }, []);
+    return a.c()
   };

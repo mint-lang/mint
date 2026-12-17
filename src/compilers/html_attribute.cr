@@ -7,7 +7,7 @@ module Mint
       value =
         if names = slot_names(lookups[node]?.try(&.[0]))
           # The content is a function of the values the component gives to it.
-          slot(names) { compile node.value }
+          slot(names, node) { compile node.value }
         else
           compile node.value
         end

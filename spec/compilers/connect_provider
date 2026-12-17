@@ -16,16 +16,28 @@ component Main {
   }
 }
 --------------------------------------------------------------------------------
-import { createProvider as A } from "./runtime.js";
+import {
+  createProvider as A,
+  instance as C,
+  useMemo as B
+} from "./runtime.js";
 
 export const
   a = () => {
     return ``
   },
   b = new Map(),
-  B = A(b, () => {
+  D = A(b, () => {
     return null
   }),
-  C = () => {
-    return a()
+  E = () => {
+    const c = B(() => {
+      const d = C({
+        e: () => {
+          return a()
+        }
+      });
+      return d
+    }, []);
+    return c.e()
   };

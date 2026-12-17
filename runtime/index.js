@@ -17,4 +17,5 @@ export * from "./src/portals";
 export * from "./src/variant";
 export * from "./src/styles";
 export * from "./src/debug";
+export * from "./src/memo";
 

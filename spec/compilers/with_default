@@ -43,62 +43,93 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as E,
+  createElement as G,
+  instance as F,
+  useMemo as E,
   pattern as D,
   variant as A,
   record as B,
+  cells as H,
   match as C
 } from "./runtime.js";
 
 export const
-  F = A(0, `Dark`),
-  G = A(0, `Light`),
+  I = A(0, `Dark`),
+  J = A(0, `Light`),
   a = B(`Ui`),
   b = `light`,
   c = (d) => {
     return C(d, [
       [
-        D(G, []),
+        D(J, []),
         () => {
           return `light`
         }
       ],
       [
-        D(F, []),
+        D(I, []),
         () => {
           return `dark`
         }
       ]
     ])
   },
-  H = ({
+  K = ({
     e,
     f
   }) => {
-    return E(`button`, {
-      className: f.theme
-    }, [c(e)])
+    const g = E(() => {
+      const h = F({
+        i: () => {
+          return G(`button`, {
+            className: h.f.value.theme
+          }, [c(h.e.value)])
+        }
+      });
+      return h
+    }, []);
+    H(g, {
+      e: 0,
+      f: 0
+    });
+    g.e.value = e;
+    g.f.value = f;
+    return g.i()
   },
-  I = ({
-    g = new G(),
-    h = a({
+  L = ({
+    j = new J(),
+    k = a({
       theme: b
     })
   }) => {
-    return E(`div`, {}, [
-      E(H, {
-        e: g,
-        f: h
-      }),
-      (() => {
-        const i = a({
-          theme: `dark`
-        });
-        const j = new F();
-        return E(H, {
-          e: j,
-          f: i
-        })
-      })()
-    ])
+    const l = E(() => {
+      const m = F({
+        n: () => {
+          return G(`div`, {}, [
+            G(K, {
+              e: m.j.value,
+              f: m.k.value
+            }),
+            (() => {
+              const o = a({
+                theme: `dark`
+              });
+              const p = new I();
+              return G(K, {
+                e: p,
+                f: o
+              })
+            })()
+          ])
+        }
+      });
+      return m
+    }, []);
+    H(l, {
+      j: 0,
+      k: 0
+    });
+    l.j.value = j;
+    l.k.value = k;
+    return l.n()
   };

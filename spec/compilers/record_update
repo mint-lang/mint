@@ -12,20 +12,30 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as C,
-  useSignal as B,
+  createElement as D,
+  useSignal as E,
+  instance as C,
+  useMemo as B,
   record as A
 } from "./runtime.js";
 
 export const
   a = A(`Record`),
-  D = () => {
-    const b = B(a({
+  F = () => {
+    const b = B(() => {
+      const c = C({
+        d: () => {
+          {
+            ...c.e.value,
+            name: `John`
+          };
+          return D(`div`, {})
+        }
+      });
+      return c
+    }, []);
+    b.e = E(a({
       name: `Doe`
     }));
-    {
-      ...b.value,
-      name: `John`
-    };
-    return C(`div`, {})
+    return b.d()
   };

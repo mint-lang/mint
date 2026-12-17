@@ -12,15 +12,25 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  decodeNumber as C,
-  decodeMap as B,
+  decodeNumber as E,
+  decodeMap as D,
+  instance as C,
+  useMemo as B,
   variant as A
 } from "./runtime.js";
 
 export const
-  D = A(1, `Err`),
-  E = A(1, `Ok`),
-  F = () => {
-    B(C(E, D), E, D)((([])));
-    return ``
+  F = A(1, `Err`),
+  G = A(1, `Ok`),
+  H = () => {
+    const a = B(() => {
+      const b = C({
+        c: () => {
+          D(E(G, F), G, F)((([])));
+          return ``
+        }
+      });
+      return b
+    }, []);
+    return a.c()
   };

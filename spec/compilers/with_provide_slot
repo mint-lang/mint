@@ -35,40 +35,78 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  normalizeChildren as C,
-  createElement as B,
-  toArray as D,
-  record as A
+  normalizeChildren as E,
+  createElement as D,
+  instance as C,
+  toArray as H,
+  capture as G,
+  useMemo as B,
+  record as A,
+  cells as F
 } from "./runtime.js";
 
 export const
   a = A(`Form`),
-  E = ({
+  I = ({
     children: b = () => {
       return []
     }
   }) => {
-    const c = (d) => {
+    const c = B(() => {
+      const d = C({
+        e: (f) => {
+          return f
+        },
+        g: () => {
+          const h = a({
+            get: d.e
+          });
+          return D(`form`, {}, [E(d.b.value(h))])
+        }
+      });
       return d
-    };
-    const e = a({
-      get: c
+    }, []);
+    F(c, {
+      b: 0
     });
-    return B(`form`, {}, [C(b(e))])
+    c.b.value = b;
+    return c.g()
   },
-  F = ({
-    f,
-    g
+  J = ({
+    i,
+    j
   }) => {
-    return B(`input`, {
-      "value": f.get(g)
-    })
+    const k = B(() => {
+      const l = C({
+        m: () => {
+          return D(`input`, {
+            "value": l.i.value.get(l.j.value)
+          })
+        }
+      });
+      return l
+    }, []);
+    F(k, {
+      j: 0,
+      i: 0
+    });
+    k.j.value = j;
+    k.i.value = i;
+    return k.m()
   },
-  G = () => {
-    return B(E, {}, (h) => {
-      return D(B(F, {
-        g: `email`,
-        f: h
-      }))
-    })
+  K = () => {
+    const n = B(() => {
+      const o = C({
+        p: () => {
+          return D(I, {}, G(1, (q) => {
+            return H(D(J, {
+              j: `email`,
+              i: q
+            }))
+          }))
+        }
+      });
+      return o
+    }, []);
+    return n.p()
   };

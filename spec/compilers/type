@@ -20,20 +20,30 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  newVariant as B,
+  newVariant as D,
+  instance as C,
+  useMemo as B,
   variant as A
 } from "./runtime.js";
 
 export const
-  C = A(1, `Error`),
-  D = A(1, `Ok`),
-  E = A(2, `Other`),
-  F = A(0, `X`),
-  G = A(0, `Y`),
-  H = A(1, `Z`),
-  I = () => {
-    new F();
-    B(E)(``, ``);
-    B(H)(B(C)(``));
-    return ``
+  E = A(1, `Error`),
+  F = A(1, `Ok`),
+  G = A(2, `Other`),
+  H = A(0, `X`),
+  I = A(0, `Y`),
+  J = A(1, `Z`),
+  K = () => {
+    const a = B(() => {
+      const b = C({
+        c: () => {
+          new H();
+          D(G)(``, ``);
+          D(J)(D(E)(``));
+          return ``
+        }
+      });
+      return b
+    }, []);
+    return a.c()
   };

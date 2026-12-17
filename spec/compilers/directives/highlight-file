@@ -5,63 +5,73 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as A,
-  fragment as B
+  createElement as C,
+  fragment as D,
+  instance as B,
+  useMemo as A
 } from "./runtime.js";
 
-export const C = () => {
-  return A(B, {}, [
-    A("span", {
-      className: "line"
-    }, [
-      A("span", {
-        className: "keyword"
-      }, [`component`]),
-      ` `,
-      A("span", {
-        className: "type"
-      }, [`Main`]),
-      ` {
+export const E = () => {
+  const a = A(() => {
+    const b = B({
+      c: () => {
+        return C(D, {}, [
+          C("span", {
+            className: "line"
+          }, [
+            C("span", {
+              className: "keyword"
+            }, [`component`]),
+            ` `,
+            C("span", {
+              className: "type"
+            }, [`Main`]),
+            ` {
 `
-    ]),
-    A("span", {
-      className: "line"
-    }, [
-      `  `,
-      A("span", {
-        className: "keyword"
-      }, [`fun`]),
-      ` render : `,
-      A("span", {
-        className: "type"
-      }, [`Html`]),
-      ` {
+          ]),
+          C("span", {
+            className: "line"
+          }, [
+            `  `,
+            C("span", {
+              className: "keyword"
+            }, [`fun`]),
+            ` render : `,
+            C("span", {
+              className: "type"
+            }, [`Html`]),
+            ` {
 `
-    ]),
-    A("span", {
-      className: "line"
-    }, [
-      `    <`,
-      A("span", {
-        className: "namespace"
-      }, [`div`]),
-      `></`,
-      A("span", {
-        className: "namespace"
-      }, [`div`]),
-      `>
+          ]),
+          C("span", {
+            className: "line"
+          }, [
+            `    <`,
+            C("span", {
+              className: "namespace"
+            }, [`div`]),
+            `></`,
+            C("span", {
+              className: "namespace"
+            }, [`div`]),
+            `>
 `
-    ]),
-    A("span", {
-      className: "line"
-    }, [`  }
+          ]),
+          C("span", {
+            className: "line"
+          }, [`  }
 `]),
-    A("span", {
-      className: "line"
-    }, [`}
+          C("span", {
+            className: "line"
+          }, [`}
 `]),
-    A("span", {
-      className: "line"
-    }, [``])
-  ])
+          C("span", {
+            className: "line"
+          }, [``])
+        ])
+      }
+    });
+    return b
+  }, []);
+  return a.c()
 };

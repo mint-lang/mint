@@ -8,11 +8,25 @@ component Main {
   }
 }
 --------------------------------------------------------------------------------
-export const A = () => {
-  (async () => {
-    return await (() => {
-      return ``
-    })
-  })();
-  return `Hello`
+import {
+  instance as B,
+  capture as C,
+  useMemo as A
+} from "./runtime.js";
+
+export const D = () => {
+  const a = A(() => {
+    const b = B({
+      c: () => {
+        (async () => {
+          return await (C(1, () => {
+            return ``
+          }))
+        })();
+        return `Hello`
+      }
+    });
+    return b
+  }, []);
+  return a.c()
 };

@@ -36,31 +36,41 @@ import {
   decodeArray as F,
   decodeMaybe as D,
   decodeTime as H,
+  instance as J,
+  useMemo as I,
   decoder as B,
   variant as A
 } from "./runtime.js";
 
 export const
-  I = A(1, `Err`),
-  J = A(1, `Just`),
-  K = A(0, `Nothing`),
-  L = A(1, `Ok`),
+  K = A(1, `Err`),
+  L = A(1, `Just`),
+  M = A(0, `Nothing`),
+  N = A(1, `Ok`),
   a = B(`Y`, {
     size: [
-      C(L, I),
+      C(N, K),
       "SIIIZEEE"
     ]
-  }, L, I),
+  }, N, K),
   b = B(`X`, {
-    maybe: D(E(L, I), L, I, J, K),
-    array: F(E(L, I), L, I),
-    string: E(L, I),
-    number: C(L, I),
-    bool: G(L, I),
-    time: H(L, I),
+    maybe: D(E(N, K), N, K, L, M),
+    array: F(E(N, K), N, K),
+    string: E(N, K),
+    number: C(N, K),
+    bool: G(N, K),
+    time: H(N, K),
     y: a
-  }, L, I),
-  M = () => {
-    b(undefined);
-    return ``
+  }, N, K),
+  O = () => {
+    const c = I(() => {
+      const d = J({
+        e: () => {
+          b(undefined);
+          return ``
+        }
+      });
+      return d
+    }, []);
+    return c.e()
   };

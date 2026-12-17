@@ -24,32 +24,66 @@ component Main {
   }
 }
 --------------------------------------------------------------------------------
-import { createElement as A } from "./runtime.js";
+import {
+  createElement as C,
+  instance as B,
+  capture as D,
+  useMemo as A,
+  cells as E
+} from "./runtime.js";
 
 export const
-  B = ({
+  F = ({
     a
   }) => {
-    const b = `dark`;
-    return A(`div`, {}, [
-      A(`p`, {}, [(((c) => {
-        return a(c, {
-          theme: b
-        })
-      })("x"))]),
-      A(`p`, {}, [((d) => {
-        return a(d, {
-          theme: b
-        })
-      })(`y`, {
-        theme: b
-      })])
-    ])
+    const b = A(() => {
+      const c = B({
+        d: () => {
+          const e = `dark`;
+          return C(`div`, {}, [
+            C(`p`, {}, [((D([
+              1,
+              c,
+              e
+            ], (f) => {
+              return c.a.value(f, {
+                theme: e
+              })
+            }))("x"))]),
+            C(`p`, {}, [(D([
+              2,
+              c,
+              e
+            ], (g) => {
+              return c.a.value(g, {
+                theme: e
+              })
+            }))(`y`, {
+              theme: e
+            })])
+          ])
+        }
+      });
+      return c
+    }, []);
+    E(b, {
+      a: 0
+    });
+    b.a.value = a;
+    return b.d()
   },
-  C = () => {
-    return A(B, {
-      a: (e, f) => {
-        return A(`span`, {}, [e + f.theme])
-      }
-    })
+  G = () => {
+    const h = A(() => {
+      const i = B({
+        j: () => {
+          return C(F, {
+            a: D(3, (k, l) => {
+              return C(`span`, {}, [k + l.theme])
+            })
+          })
+        }
+      });
+      return i
+    }, []);
+    return h.j()
   };

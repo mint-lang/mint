@@ -8,8 +8,21 @@ component Main {
   }
 }
 --------------------------------------------------------------------------------
-export const A = () => {
-  return `Hello There!
+import {
+  instance as B,
+  useMemo as A
+} from "./runtime.js";
+
+export const C = () => {
+  const a = A(() => {
+    const b = B({
+      c: () => {
+        return `Hello There!
   This line should be indented by 2 spaces.
     This line should be indented by 4 spaces.`
+      }
+    });
+    return b
+  }, []);
+  return a.c()
 };

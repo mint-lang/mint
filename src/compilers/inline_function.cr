@@ -2,6 +2,8 @@ module Mint
   class Compiler
     def compile(node : Ast::InlineFunction) : Compiled
       compile node do
+        mark = Variable.count
+
         # An open function gets values from whoever calls it as its last
         # argument.
         needs =
@@ -31,7 +33,14 @@ module Mint
 
         arguments << [needs[0]] of Item if needs
 
-        js.arrow_function(arguments) { body }
+        own =
+          node.arguments.each_with_object([] of Variable | Ast::Node) do |argument, memo|
+            memo << argument
+          end
+
+        own << needs[0] if needs
+
+        closure(node, node, mark, own, arguments) { body }
       end
     end
   end

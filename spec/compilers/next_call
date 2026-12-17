@@ -18,20 +18,32 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  useSignal as A,
-  batch as B
+  useSignal as D,
+  instance as B,
+  useMemo as A,
+  batch as C
 } from "./runtime.js";
 
-export const C = () => {
-  const
-    a = A(`Joe`),
-    b = A(24),
-    c = () => {
-      return B(() => {
-        a.value = `Hello`;
-        b.value = 30
-      })
-    };
-  c();
-  return ``
+export const E = () => {
+  const a = A(() => {
+    const b = B({
+      c: () => {
+        return C(() => {
+          const
+            d = `Hello`,
+            e = 30;
+          b.f.value = d;
+          b.g.value = e
+        })
+      },
+      h: () => {
+        b.c();
+        return ``
+      }
+    });
+    return b
+  }, []);
+  a.f = D(`Joe`);
+  a.g = D(24);
+  return a.h()
 };

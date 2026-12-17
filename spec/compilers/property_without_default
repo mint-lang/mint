@@ -12,16 +12,41 @@ component Main {
   }
 }
 --------------------------------------------------------------------------------
-import { createElement as A } from "./runtime.js";
+import {
+  createElement as C,
+  instance as B,
+  useMemo as A,
+  cells as D
+} from "./runtime.js";
 
 export const
-  B = ({
+  E = ({
     a
   }) => {
-    return A(`div`, {})
+    const b = A(() => {
+      const c = B({
+        d: () => {
+          return C(`div`, {})
+        }
+      });
+      return c
+    }, []);
+    D(b, {
+      a: 0
+    });
+    b.a.value = a;
+    return b.d()
   },
-  C = () => {
-    return A(B, {
-      a: `HELLO`
-    })
+  F = () => {
+    const e = A(() => {
+      const f = B({
+        g: () => {
+          return C(E, {
+            a: `HELLO`
+          })
+        }
+      });
+      return f
+    }, []);
+    return e.g()
   };

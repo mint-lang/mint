@@ -22,21 +22,31 @@ component Main {
 --------------------------------------------------------------------------------
 import {
   decodeString as C,
+  instance as E,
+  useMemo as D,
   decoder as B,
   variant as A
 } from "./runtime.js";
 
 export const
-  D = A(1, `Err`),
-  E = A(1, `Ok`),
+  F = A(1, `Err`),
+  G = A(1, `Ok`),
   a = B(`X.Y`, {
-    blah: C(E, D)
-  }, E, D),
+    blah: C(G, F)
+  }, G, F),
   b = B(`X`, {
-    name: C(E, D),
+    name: C(G, F),
     y: a
-  }, E, D),
-  F = () => {
-    (b)((null));
-    return ``
+  }, G, F),
+  H = () => {
+    const c = D(() => {
+      const d = E({
+        e: () => {
+          (b)((null));
+          return ``
+        }
+      });
+      return d
+    }, []);
+    return c.e()
   };

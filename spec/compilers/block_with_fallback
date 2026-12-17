@@ -16,29 +16,40 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  createElement as B,
-  destructure as C,
-  newVariant as D,
-  pattern as E,
+  createElement as E,
+  destructure as F,
+  newVariant as G,
+  instance as C,
+  pattern as H,
+  capture as D,
+  useMemo as B,
   variant as A
 } from "./runtime.js";
 
 export const
-  F = A(1, `Just`),
-  G = A(0, `Nothing`),
-  H = () => {
-    const a = () => {
-      return B(`span`, {}, [`Fallback`])
-    };
-    const b = C(D(F)(``), E(F, [null]));
-    if (b === false) {
-      return a()
-    };
-    const [] = b;
-    const c = C(D(F)(``), E(F, [null]));
-    if (c === false) {
-      return a()
-    };
-    const [] = c;
-    return B(`span`, {}, [`Hello`])
+  I = A(1, `Just`),
+  J = A(0, `Nothing`),
+  K = () => {
+    const a = B(() => {
+      const b = C({
+        c: () => {
+          const d = D(1, () => {
+            return E(`span`, {}, [`Fallback`])
+          });
+          const e = F(G(I)(``), H(I, [null]));
+          if (e === false) {
+            return d()
+          };
+          const [] = e;
+          const f = F(G(I)(``), H(I, [null]));
+          if (f === false) {
+            return d()
+          };
+          const [] = f;
+          return E(`span`, {}, [`Hello`])
+        }
+      });
+      return b
+    }, []);
+    return a.c()
   };

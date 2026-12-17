@@ -10,10 +10,22 @@ component Main {
   }
 }
 --------------------------------------------------------------------------------
-import { createElement as A } from "./runtime.js";
+import {
+  createElement as C,
+  instance as B,
+  useMemo as A
+} from "./runtime.js";
 
 export const
   a = `ASD`,
-  B = () => {
-    return A(`div`, {}, [a])
+  D = () => {
+    const b = A(() => {
+      const c = B({
+        d: () => {
+          return C(`div`, {}, [a])
+        }
+      });
+      return c
+    }, []);
+    return b.d()
   };

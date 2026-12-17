@@ -1,5 +1,5 @@
 import { expect, test, describe } from "vitest";
-import { compare } from "../index_testing";
+import { compare, capture, instance } from "../index_testing";
 
 test("comparing nulls", () => {
   expect(compare(null, null)).toBe(true);
@@ -283,5 +283,158 @@ describe("FormData", () => {
     b.append("a", "b");
 
     expect(compare(a, b)).toBe(true);
+  });
+});
+
+test("comparing objects with an undefined value and without its key", () => {
+  // A property set to undefined is the same as a missing one (as Preact
+  // treats the properties of an element).
+  expect(compare({ x: undefined }, {})).toBe(true);
+  expect(compare({}, { x: undefined })).toBe(true);
+  expect(compare({ x: 1 }, {})).toBe(false);
+});
+
+describe("functions with captures", () => {
+  const f = () => {};
+  const g = () => {};
+
+  test("capture tags and returns the same function", () => {
+    const fn = () => {};
+    expect(capture(1, fn)).toBe(fn);
+  });
+
+  test("a function is equal to itself (even untagged)", () => {
+    expect(compare(f, f)).toBe(true);
+  });
+
+  test("an untagged function is not equal to a tagged one", () => {
+    const tagged = capture(1, () => {});
+    expect(compare(() => {}, tagged)).toBe(false);
+    expect(compare(tagged, () => {})).toBe(false);
+  });
+
+  test("bare ids", () => {
+    expect(
+      compare(
+        capture(1, () => {}),
+        capture(1, () => {}),
+      ),
+    ).toBe(true);
+    expect(
+      compare(
+        capture(1, () => {}),
+        capture(2, () => {}),
+      ),
+    ).toBe(false);
+  });
+
+  test("a bare id is not equal to an array tag of the same id", () => {
+    expect(
+      compare(
+        capture(1, () => {}),
+        capture([1, "a"], () => {}),
+      ),
+    ).toBe(false);
+    expect(
+      compare(
+        capture([1, "a"], () => {}),
+        capture(1, () => {}),
+      ),
+    ).toBe(false);
+  });
+
+  test("same id with deeply equal bindings", () => {
+    expect(
+      compare(
+        capture([1, ["a", "b"], { x: 1 }], () => {}),
+        capture([1, ["a", "b"], { x: 1 }], () => {}),
+      ),
+    ).toBe(true);
+  });
+
+  test("same id with a different binding", () => {
+    expect(
+      compare(
+        capture([1, "a"], () => {}),
+        capture([1, "b"], () => {}),
+      ),
+    ).toBe(false);
+  });
+
+  test("same id with a different number of bindings", () => {
+    expect(
+      compare(
+        capture([1, "a"], () => {}),
+        capture([1, "a", "b"], () => {}),
+      ),
+    ).toBe(false);
+  });
+
+  test("different ids with the same bindings", () => {
+    expect(
+      compare(
+        capture([1, "a"], () => {}),
+        capture([2, "a"], () => {}),
+      ),
+    ).toBe(false);
+  });
+
+  test("captured closures are compared recursively", () => {
+    const inner = (binding) => capture([5, binding], () => {});
+
+    expect(
+      compare(
+        capture([1, inner("a")], () => {}),
+        capture([1, inner("a")], () => {}),
+      ),
+    ).toBe(true);
+
+    expect(
+      compare(
+        capture([1, inner("a")], () => {}),
+        capture([1, inner("b")], () => {}),
+      ),
+    ).toBe(false);
+
+    expect(
+      compare(
+        capture([1, f], () => {}),
+        capture([1, g], () => {}),
+      ),
+    ).toBe(false);
+  });
+
+  test("closures of different instances are not equal", () => {
+    const a = instance({ value: 1 });
+    const b = instance({ value: 1 });
+
+    expect(
+      compare(
+        capture([1, a], () => {}),
+        capture([1, a], () => {}),
+      ),
+    ).toBe(true);
+
+    expect(
+      compare(
+        capture([1, a], () => {}),
+        capture([1, b], () => {}),
+      ),
+    ).toBe(false);
+  });
+
+  test("comparing with null and undefined", () => {
+    const tagged = capture([1, "a"], () => {});
+
+    expect(compare(tagged, null)).toBe(false);
+    expect(compare(tagged, undefined)).toBe(false);
+    expect(compare(null, tagged)).toBe(false);
+    expect(compare(undefined, tagged)).toBe(false);
+    expect(
+      compare(
+        capture(1, () => {}),
+        null,
+      ),
+    ).toBe(false);
   });
 });

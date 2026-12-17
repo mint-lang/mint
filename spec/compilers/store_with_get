@@ -15,14 +15,26 @@ component Main {
   }
 }
 --------------------------------------------------------------------------------
-import { signal as A } from "./runtime.js";
+import {
+  instance as C,
+  useMemo as B,
+  signal as A
+} from "./runtime.js";
 
 export const
   a = A(``),
   b = () => {
     return `hello`
   },
-  B = () => {
-    a.value;
-    return b()
+  D = () => {
+    const c = B(() => {
+      const d = C({
+        e: () => {
+          a.value;
+          return b()
+        }
+      });
+      return d
+    }, []);
+    return c.e()
   };

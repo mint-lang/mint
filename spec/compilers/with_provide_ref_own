@@ -55,23 +55,25 @@ component Main {
 import {
   patternVariable as H,
   createElement as D,
-  useRefSignal as E,
+  useRefSignal as K,
+  instance as E,
   pattern as G,
   useMemo as C,
   variant as A,
   setRef as I,
   record as B,
+  cells as J,
   match as F
 } from "./runtime.js";
 
 export const
-  J = A(1, `Just`),
-  K = A(0, `Nothing`),
+  L = A(1, `Just`),
+  M = A(0, `Nothing`),
   a = B(`Logger`),
   b = (c) => {
     return c.name
   },
-  L = ({
+  N = ({
     d,
     _
   }) => {
@@ -91,44 +93,63 @@ export const
     (_ ? _(g) : null);
     return D(`span`, {})
   },
-  M = ({
+  O = ({
     j
   }) => {
-    const
-      k = E(new K()),
-      l = () => {
-        return b(j) + F(k.value, [
-          [
-            G(J, [H]),
-            (m) => {
-              return m.e()()
-            }
-          ],
-          [
-            G(K, []),
-            () => {
-              return ``
-            }
-          ]
-        ])
-      };
-    return D(`div`, {
-      "onClick": l
-    }, [(() => {
-      const n = a({
-        name: `child`
+    const k = C(() => {
+      const l = E({
+        m: () => {
+          return b(l.j.value) + F(l.n.value, [
+            [
+              G(L, [H]),
+              (o) => {
+                return o.e()()
+              }
+            ],
+            [
+              G(M, []),
+              () => {
+                return ``
+              }
+            ]
+          ])
+        },
+        p: () => {
+          return D(`div`, {
+            "onClick": l.m
+          }, [(() => {
+            const q = a({
+              name: `child`
+            });
+            return D(N, {
+              d: q,
+              _: I(l.n, L, M)
+            })
+          })()])
+        }
       });
-      return D(L, {
-        d: n,
-        _: I(k, J, K)
-      })
-    })()])
-  },
-  N = () => {
-    const o = a({
-      name: `parent`
+      return l
+    }, []);
+    J(k, {
+      j: 0
     });
-    return D(M, {
-      j: o
-    })
+    k.j.value = j;
+    k.n = K(new M());
+    return k.p()
+  },
+  P = () => {
+    const r = C(() => {
+      const s = E({
+        t: () => {
+          const u = a({
+            name: `parent`
+          });
+          return D(O, {
+            j: u
+          })
+        }
+      });
+      return s
+    }, []);
+    return r.t()
   };

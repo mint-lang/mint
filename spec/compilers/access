@@ -8,12 +8,24 @@ component Main {
   }
 }
 --------------------------------------------------------------------------------
-import { record as A } from "./runtime.js";
+import {
+  instance as C,
+  useMemo as B,
+  record as A
+} from "./runtime.js";
 
 export const
   a = A(`X`),
-  B = () => {
-    return a({
-      name: `test`
-    }).name
+  D = () => {
+    const b = B(() => {
+      const c = C({
+        d: () => {
+          return a({
+            name: `test`
+          }).name
+        }
+      });
+      return c
+    }, []);
+    return b.d()
   };

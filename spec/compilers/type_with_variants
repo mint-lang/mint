@@ -13,35 +13,45 @@ component Main {
 }
 --------------------------------------------------------------------------------
 import {
-  patternVariable as E,
-  newVariant as C,
-  pattern as D,
+  patternVariable as G,
+  newVariant as E,
+  instance as C,
+  pattern as F,
+  useMemo as B,
   variant as A,
-  match as B
+  match as D
 } from "./runtime.js";
 
 export const
-  F = A([
+  H = A([
     "name",
     "age"
   ], `B`),
-  G = A(0, `C`),
-  H = () => {
-    return B(C(F)(`Joe`, 32), [
-      [
-        D(F, [
-          E,
-          E
-        ]),
-        (a, b) => {
-          return a
+  I = A(0, `C`),
+  J = () => {
+    const a = B(() => {
+      const b = C({
+        c: () => {
+          return D(E(H)(`Joe`, 32), [
+            [
+              F(H, [
+                G,
+                G
+              ]),
+              (d, e) => {
+                return d
+              }
+            ],
+            [
+              F(I, []),
+              () => {
+                return ``
+              }
+            ]
+          ])
         }
-      ],
-      [
-        D(G, []),
-        () => {
-          return ``
-        }
-      ]
-    ])
+      });
+      return b
+    }, []);
+    return a.c()
   };

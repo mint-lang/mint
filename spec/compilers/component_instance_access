@@ -31,7 +31,8 @@ component Main {
 import {
   patternVariable as G,
   createElement as C,
-  useRefSignal as D,
+  useRefSignal as I,
+  instance as D,
   pattern as F,
   useMemo as B,
   variant as A,
@@ -40,9 +41,9 @@ import {
 } from "./runtime.js";
 
 export const
-  I = A(1, `Just`),
-  J = A(0, `Nothing`),
-  K = ({
+  J = A(1, `Just`),
+  K = A(0, `Nothing`),
+  L = ({
     _
   }) => {
     const a = () => {
@@ -57,28 +58,35 @@ export const
     (_ ? _(b) : null);
     return C(`div`, {})
   },
-  L = () => {
-    const
-      c = D(new J()),
-      d = () => {
-        return E(c.value, [
-          [
-            F(I, [G]),
-            (e) => {
-              return e.a()
-            }
-          ],
-          [
-            F(J, []),
-            () => {
-              return ``
-            }
-          ]
-        ])
-      };
-    return C(`div`, {
-      "onClick": d
-    }, [C(K, {
-      _: H(c, I, J)
-    })])
+  M = () => {
+    const c = B(() => {
+      const d = D({
+        e: () => {
+          return E(d.f.value, [
+            [
+              F(J, [G]),
+              (g) => {
+                return g.a()
+              }
+            ],
+            [
+              F(K, []),
+              () => {
+                return ``
+              }
+            ]
+          ])
+        },
+        h: () => {
+          return C(`div`, {
+            "onClick": d.e
+          }, [C(L, {
+            _: H(d.f, J, K)
+          })])
+        }
+      });
+      return d
+    }, []);
+    c.f = I(new K());
+    return c.h()
   };

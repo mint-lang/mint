@@ -19,24 +19,53 @@ component Main {
   }
 }
 --------------------------------------------------------------------------------
-import { createElement as A } from "./runtime.js";
+import {
+  createElement as C,
+  instance as B,
+  useMemo as A,
+  cells as D
+} from "./runtime.js";
 
 export const
-  B = ({
+  E = ({
     a
   }) => {
-    return A(`span`, {}, [a])
+    const b = A(() => {
+      const c = B({
+        d: () => {
+          return C(`span`, {}, [c.a.value])
+        }
+      });
+      return c
+    }, []);
+    D(b, {
+      a: 0
+    });
+    b.a.value = a;
+    return b.d()
   },
-  b = A(B, {
+  e = C(E, {
     a: `default`
   }),
-  C = ({
-    c = `default`
+  F = ({
+    f = `default`
   }) => {
-    return A(`div`, {}, [
-      A(B, {
-        a: c
-      }),
-      b
-    ])
+    const g = A(() => {
+      const h = B({
+        i: () => {
+          return C(`div`, {}, [
+            C(E, {
+              a: h.f.value
+            }),
+            e
+          ])
+        }
+      });
+      return h
+    }, []);
+    D(g, {
+      f: 0
+    });
+    g.f.value = f;
+    return g.i()
   };
