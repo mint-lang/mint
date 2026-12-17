@@ -288,6 +288,34 @@ component Test.Http.Responses {
   }
 }
 
+/*
+The responses come from the test server, so how long they take depends on the
+machine: wait until the response is rendered instead of for a fixed time.
+*/
+module Test.Http.Wait {
+  fun forResponse (
+    context : Test.Context(Dom.Element)
+  ) : Test.Context(Dom.Element) {
+    `
+    #{context}.step(async (element) => {
+      const deadline = Date.now() + 2000
+
+      while (Date.now() < deadline) {
+        const type = element.querySelector("type")
+
+        if (type && type.textContent !== "") {
+          break
+        }
+
+        await new Promise((resolve) => setTimeout(resolve, 10))
+      }
+
+      return element
+    })
+    `
+  }
+}
+
 suite "Http.Error" {
   test "BadUrl" {
     <Test.Http url="http://::?/"/>
@@ -323,35 +351,35 @@ suite "Http.Error" {
   test "JSON" {
     <Test.Http.Responses url="/test.json"/>
     |> Test.Html.start()
-    |> Test.Context.timeout(50)
+    |> Test.Http.Wait.forResponse()
     |> Test.Html.assertTextOf("type", "JSON")
   }
 
   test "HTML" {
     <Test.Http.Responses url="/test.html"/>
     |> Test.Html.start()
-    |> Test.Context.timeout(50)
+    |> Test.Http.Wait.forResponse()
     |> Test.Html.assertTextOf("type", "HTML")
   }
 
   test "XML" {
     <Test.Http.Responses url="/test.xml"/>
     |> Test.Html.start()
-    |> Test.Context.timeout(50)
+    |> Test.Http.Wait.forResponse()
     |> Test.Html.assertTextOf("type", "XML")
   }
 
   test "Text" {
     <Test.Http.Responses url="/test.txt"/>
     |> Test.Html.start()
-    |> Test.Context.timeout(50)
+    |> Test.Http.Wait.forResponse()
     |> Test.Html.assertTextOf("type", "Text")
   }
 
   test "File" {
     <Test.Http.Responses url="/test.png"/>
     |> Test.Html.start()
-    |> Test.Context.timeout(50)
+    |> Test.Http.Wait.forResponse()
     |> Test.Html.assertTextOf("type", "File")
   }
 }
