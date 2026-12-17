@@ -29,18 +29,21 @@ export const E = () => {
     const b = B({
       c: () => {
         return C(() => {
-          b.d.value = `Hello`;
-          b.e.value = 30
+          const
+            d = `Hello`,
+            e = 30;
+          b.f.value = d;
+          b.g.value = e
         })
       },
-      f: () => {
+      h: () => {
         b.c();
         return ``
       }
     });
     return b
   }, []);
-  a.d = D(`Joe`);
-  a.e = D(24);
-  return a.f()
+  a.f = D(`Joe`);
+  a.g = D(24);
+  return a.h()
 };
