@@ -17,7 +17,7 @@ module Mint
     # The id of every closure by the node (or other key) of its place.
     @closure_ids = {} of Ast::Node | String => Int32
 
-    # Whether a property default is being compiled (see `closure`).
+    # Whether the default of a property is being compiled (see `closure`).
     @in_default = false
 
     # Whether the node is within the other one (in the same file).
@@ -44,7 +44,6 @@ module Mint
       arrow = js.arrow_function(arguments) { yield }
 
       return arrow unless instance = @instance
-      return arrow if @in_default
 
       # The values of the instance (properties, states, functions...) are
       # only read through its object once the code of the member is
@@ -73,6 +72,13 @@ module Mint
             false
           end
         end
+
+      # A property default is evaluated in the parameters, where the
+      # instance doesn't exist yet and the other properties are plain
+      # bindings: a closure in it which captures anything is not tagged, so
+      # a new one is always a change. (One which captures nothing is the same
+      # in every render.)
+      return arrow if @in_default && !captures.empty?
 
       id = @closure_ids[key] ||= @closure_ids.size + 1
 

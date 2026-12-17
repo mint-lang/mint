@@ -1,6 +1,6 @@
 import { expect, test, describe } from "vitest";
 import { Component, createElement, render } from "preact";
-import { Cell, cells, capture, instance } from "../index_testing";
+import { Cell, cells, capture, instance, useMemo } from "../index_testing";
 
 describe("Cell", () => {
   const notifications = (cell) => {
@@ -154,5 +154,42 @@ describe("a shared component given closures of different instances", () => {
 
     // The menu kept the first closure: it was equal to the second.
     expect(calls).toEqual(["first"]);
+  });
+});
+
+describe("a closure in a property default", () => {
+  // The compiled output of `spec/compilers/property_with_function_default`:
+  // `Test` has `property format : Function(String) = () : String { label }`.
+  // The default is evaluated in the parameters, so it can't capture the
+  // instance (declared in the body) and is not tagged.
+  const Leaf = ({ a }) => {
+    const b = useMemo(() => {
+      const c = instance({ d: () => createElement("div", {}, [c.a.value()]) });
+      return c;
+    }, []);
+    cells(b, { a: 0 });
+    b.a.value = a;
+    return b.d();
+  };
+
+  const Test = ({ e = "Joe", f = () => e }) => {
+    const g = useMemo(() => {
+      const h = instance({ i: () => createElement(Leaf, { a: h.f.value }) });
+      return h;
+    }, []);
+    cells(g, { e: 0, f: 0 });
+    g.e.value = e;
+    g.f.value = f;
+    return g.i();
+  };
+
+  test("sees the new value of the property it reads", () => {
+    const root = document.createElement("div");
+
+    render(createElement(Test, { e: "hello" }), root);
+    expect(root.textContent).toBe("hello");
+
+    render(createElement(Test, { e: "bye" }), root);
+    expect(root.textContent).toBe("bye");
   });
 });

@@ -115,8 +115,16 @@ module Mint
             end
 
           if default = prop.default
+            # A default is evaluated in the parameters, before the instance
+            # exists: its closures which capture anything are not tagged (see
+            # `closure`).
             value =
-              compile(default)
+              begin
+                @in_default = true
+                compile(default)
+              ensure
+                @in_default = false
+              end
 
             # The content of an Html property which gets values from the
             # component is a function of them, so is the default.
