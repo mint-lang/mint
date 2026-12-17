@@ -74,7 +74,7 @@ Component.prototype.shouldComponentUpdate = function (props, state) {
     return true;
   }
 
-  for (let key in state) return true;
+  if (state && Object.keys(state).length > 0) return true;
 
   const old = this.props;
 
