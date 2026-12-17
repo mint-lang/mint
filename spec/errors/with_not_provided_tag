@@ -1,0 +1,35 @@
+type Entry {
+  Item(id : String, content : Function(Html) with *)
+}
+
+component Main {
+  fun render : Html {
+    // The type of a bare tag isn't known here: the function stays closed.
+    let entry =
+      Item("a", () { with value : String { <b>value</b> } })
+
+    <div/>
+  }
+}
+--------------------------------------------------------------------------------
+░ ERROR (WITH_NOT_PROVIDED) ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+The value "value" is needed here but nothing provides it:
+
+  Main.render
+  → with value : String (errors/with_not_provided_tag:9:27)
+
+The value is needed by this:
+
+    ┌ errors/with_not_provided_tag:9:27
+    ├───────────────────────────────────────────────────────────────────────────
+   5│ component Main {
+   6│   fun render : Html {
+   7│     // The type of a bare tag isn't known here: the function stays closed.
+   8│     let entry =
+   9│       Item("a", () { with value : String { <b>value</b> } })
+    │                           ⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃
+  10│
+  11│     <div/>
+  12│   }
+  13│ }

@@ -1,0 +1,123 @@
+program: true
+================================================================================
+type Result(error, value) {
+  Err(error)
+  Ok(value)
+}
+
+type Prov.Data {
+  item : Function(String, Void)
+}
+
+module Theme {
+  fun name : String {
+    with theme : String = "light" {
+      theme
+    }
+  }
+}
+
+module Data {
+  const ITEM = defer Theme.name()
+}
+
+provider Prov : Prov.Data {
+  fun update : Void {
+    `console.log(#{Theme.name()})`
+  }
+}
+
+locale en {
+  greeting: Theme.name()
+}
+
+routes {
+  / {
+    `console.log(#{Theme.name()})`
+  }
+}
+
+component Main {
+  use Prov {
+    item: (value : String) : Void { void }
+  }
+
+  fun componentDidMount : Promise(Void) {
+    `console.log(#{await Data.ITEM})`
+  }
+
+  fun render : Html {
+    <div>:greeting</div>
+  }
+}
+--------------------------------------------------------------------------------
+---=== /__mint__/index.js ===---
+import {
+  createProvider as B,
+  createElement as G,
+  translations as I,
+  translate as H,
+  useEffect as E,
+  program as K,
+  variant as A,
+  locale as J,
+  record as C,
+  useId as D,
+  load as F
+} from "./runtime.js";
+
+export const
+  L = A(1, `Err`),
+  M = A(1, `Ok`),
+  a = (b) => {
+    return b
+  },
+  c = new Map(),
+  N = B(c, (d = `light`) => {
+    return (console.log(a(d)))
+  }),
+  e = C(`Prov.Data`),
+  f = `./1.js`,
+  O = () => {
+    const g = D();
+    E(() => {
+      (async () => {
+        return (console.log(await F(f)))
+      })()
+    }, []);
+    N(g, () => {
+      return e({
+        item: (h) => {
+          return null
+        }
+      })
+    });
+    return G(`div`, {}, [H(`greeting`)])
+  };
+
+I.value = {
+  en: {
+    'greeting': a(`light`)
+  }
+};
+
+J.value = `en`;
+
+export default () => {
+  K(O, {}, M, [{
+    await: false,
+    path: `/`,
+    decoders: [],
+    mapping: [],
+    handler: () => {
+      return (console.log(a(`light`)))
+    }
+  }], false)
+};
+
+---=== /__mint__/1.js ===---
+import { a } from "./index.js";
+
+export const b = a(`light`);
+
+export default b;

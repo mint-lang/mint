@@ -1,0 +1,56 @@
+module Config {
+  fun url : String {
+    with base : String {
+      base
+    }
+  }
+}
+
+component Test {
+  with value : String = Config.url()
+
+  fun render : String {
+    value
+  }
+}
+
+component Main {
+  fun render : Html {
+    <div><Test/></div>
+  }
+}
+--------------------------------------------------------------------------------
+░ ERROR (WITH_DEFAULT_NEEDS_VALUE) ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+The default value of a value uses something which needs the value "base" but the
+default is used where nothing provides values.
+
+The default value uses this:
+
+    ┌ errors/with_default_needs_value:10:25
+    ├──────────────────────────────────────
+   6│   }
+   7│ }
+   8│
+   9│ component Test {
+  10│   with value : String = Config.url()
+    │                         ⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃
+  11│
+  12│   fun render : String {
+  13│     value
+  14│   }
+
+The value in question is here:
+
+    ┌ errors/with_default_needs_value:10:3
+    ├─────────────────────────────────────
+   6│   }
+   7│ }
+   8│
+   9│ component Test {
+  10│   with value : String = Config.url()
+    │   ⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃
+  11│
+  12│   fun render : String {
+  13│     value
+  14│   }

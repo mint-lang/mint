@@ -1,0 +1,56 @@
+component A {
+  with value : String = "a"
+
+  fun render : String {
+    value
+  }
+}
+
+component B {
+  with value : String = "b"
+
+  fun render : String {
+    value
+  }
+}
+
+component Main {
+  fun render : Html {
+    <div>
+      <A/>
+      <B/>
+    </div>
+  }
+}
+--------------------------------------------------------------------------------
+░ ERROR (WITH_DEFAULT_CONFLICT) ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+The value "value" has different default values, so it can't be decided which one
+to use where nothing provides it.
+
+One is here:
+
+   ┌ errors/with_default_conflict:2:3
+   ├─────────────────────────────────
+  1│ component A {
+  2│   with value : String = "a"
+   │   ⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃
+  3│
+  4│   fun render : String {
+  5│     value
+  6│   }
+
+The other is here:
+
+    ┌ errors/with_default_conflict:10:3
+    ├──────────────────────────────────
+   6│   }
+   7│ }
+   8│
+   9│ component B {
+  10│   with value : String = "b"
+    │   ⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃
+  11│
+  12│   fun render : String {
+  13│     value
+  14│   }

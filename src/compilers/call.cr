@@ -2,6 +2,12 @@ module Mint
   class Compiler
     def compile(node : Ast::Call) : Compiled
       compile node do
+        # Functions which take values are called directly with them.
+        function =
+          callee(node.expression)
+
+        @callees.add(node.expression) if function
+
         expression =
           compile node.expression
 
@@ -11,8 +17,17 @@ module Mint
         args =
           artifacts.call_arguments[node].dup
 
-        while args.size > 0 && args.last.nil?
+        # An open function gets the values as its last argument.
+        needs =
+          artifacts.open_calls[node]?
+
+        if needs
+          # The last one is the place of the return type.
           args.pop
+        else
+          while args.size > 0 && args.last.nil?
+            args.pop
+          end
         end
 
         arguments =
@@ -35,8 +50,10 @@ module Mint
             expression
           end
 
+        arguments << needs_object(needs) if needs
+
         call =
-          js.call(receiver, arguments)
+          js.call(receiver, (function ? hidden_arguments(function) : [] of Compiled) + arguments)
 
         if captures.size > 0
           ["("] + js.arrow_function(captures) { js.return(call) } + [")"]

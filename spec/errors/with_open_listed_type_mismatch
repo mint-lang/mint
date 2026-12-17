@@ -1,0 +1,71 @@
+component Label {
+  with item : Number
+
+  fun render : Html {
+    <span>"#{item}"</span>
+  }
+}
+
+module Forms {
+  fun field (render : Function(Html) with { item : String }) : Html {
+    provide { item: "a" } {
+      render()
+    }
+  }
+}
+
+component Main {
+  fun render : Html {
+    Forms.field(() { <Label/> })
+  }
+}
+--------------------------------------------------------------------------------
+░ ERROR (WITH_TYPE_CONFLICT) ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+The value "item" is needed as two different types in the same place, so nothing
+can provide it.
+
+It is needed as this type:
+
+  String
+
+  Forms.field
+  → with item : String (errors/with_open_listed_type_mismatch:10:45)
+
+And as this type:
+
+  Number
+
+  Main.render
+  → <Label/> (errors/with_open_listed_type_mismatch:19:22)
+  → with item : Number (errors/with_open_listed_type_mismatch:5:14)
+
+The first is needed by this:
+
+    ┌ errors/with_open_listed_type_mismatch:10:45
+    ├──────────────────────────────────────────────────────────────────────
+   6│   }
+   7│ }
+   8│
+   9│ module Forms {
+  10│   fun field (render : Function(Html) with { item : String }) : Html {
+    │                                             ⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃
+  11│     provide { item: "a" } {
+  12│       render()
+  13│     }
+  14│   }
+
+The second is needed by this:
+
+    ┌ errors/with_open_listed_type_mismatch:5:14
+    ├───────────────────────────────────────────
+   1│ component Label {
+   2│   with item : Number
+   3│
+   4│   fun render : Html {
+   5│     <span>"#{item}"</span>
+    │              ⌃⌃⌃⌃
+   6│   }
+   7│ }
+   8│
+   9│ module Forms {

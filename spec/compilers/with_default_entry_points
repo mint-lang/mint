@@ -1,0 +1,42 @@
+component Label {
+  with text : String = "default"
+
+  fun render : Html {
+    <span>text</span>
+  }
+}
+
+module Labels {
+  const LABEL = <Label/>
+}
+
+component Main {
+  fun render : Html {
+    <div>
+      <Label/>
+      Labels.LABEL
+    </div>
+  }
+}
+--------------------------------------------------------------------------------
+import { createElement as A } from "./runtime.js";
+
+export const
+  B = ({
+    a
+  }) => {
+    return A(`span`, {}, [a])
+  },
+  b = A(B, {
+    a: `default`
+  }),
+  C = ({
+    c = `default`
+  }) => {
+    return A(`div`, {}, [
+      A(B, {
+        a: c
+      }),
+      b
+    ])
+  };

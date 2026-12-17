@@ -1,0 +1,111 @@
+component Host {
+  connect Dialogs exposing { renders }
+
+  fun render : Html {
+    <div>
+      for view of renders {
+        provide { item: "host" } {
+          view()
+        }
+      }
+    </div>
+  }
+}
+
+store Dialogs {
+  state renders : Array(Function(Html) with *) = []
+
+  fun open (render : Function(Html) with *) : Promise(Void) {
+    next { renders: List.append(renders, render) }
+  }
+}
+
+module List {
+  fun append (items : Array(a), item : a) : Array(a) {
+    `[...#{items}, #{item}]`
+  }
+}
+
+component Row {
+  with item : String
+
+  fun render : Html {
+    <button
+      onClick={
+        (event : Html.Event) {
+          let own =
+            item
+
+          Dialogs.open(() { <span>"#{item} #{own}"</span> })
+        }
+      }>
+
+      item
+    </button>
+  }
+}
+
+component Main {
+  fun render : Html {
+    provide { item: "row" } {
+      <div>
+        <Row/>
+        <Host/>
+      </div>
+    }
+  }
+}
+--------------------------------------------------------------------------------
+import {
+  createElement as B,
+  signal as A
+} from "./runtime.js";
+
+export const
+  a = (b, c) => {
+    return ([...b, c])
+  },
+  d = A([]),
+  e = (f) => {
+    return (() => {
+      d.value = a(d.value, f)
+    })()
+  },
+  C = ({
+    g
+  }) => {
+    return B(`button`, {
+      "onClick": (h) => {
+        const i = g;
+        return e((j) => {
+          return B(`span`, {}, [`${j.item} ${i}`])
+        })
+      }
+    }, [g])
+  },
+  D = () => {
+    return B(`div`, {}, [(() => {
+      const _0 = [];
+      const _1 = d.value;
+      let _i = -1;
+      for (let k of _1) {
+        _i++;
+        _0.push((() => {
+          const l = `host`;
+          return k({
+            item: l
+          })
+        })())
+      };
+      return _0
+    })()])
+  },
+  E = () => {
+    const m = `row`;
+    return B(`div`, {}, [
+      B(C, {
+        g: m
+      }),
+      B(D, {})
+    ])
+  };

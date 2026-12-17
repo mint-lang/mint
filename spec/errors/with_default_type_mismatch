@@ -1,0 +1,31 @@
+component Test {
+  with value : String = 1
+
+  fun render : String {
+    value
+  }
+}
+--------------------------------------------------------------------------------
+░ ERROR (WITH_DEFAULT_TYPE_MISMATCH) ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+The type of the default value of a value does not match its type.
+
+I was expecting:
+
+  String
+
+Instead it is:
+
+  Number
+
+The value in question is here:
+
+   ┌ errors/with_default_type_mismatch:2:3
+   ├──────────────────────────────────────
+  1│ component Test {
+  2│   with value : String = 1
+   │   ⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃
+  3│
+  4│   fun render : String {
+  5│     value
+  6│   }

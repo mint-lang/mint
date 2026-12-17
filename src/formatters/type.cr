@@ -7,7 +7,18 @@ module Mint
       name =
         format node.name
 
-      name + parameters
+      if needs = node.needs
+        name + parameters + [" with "] + group(
+          items: needs.map(&->format(Ast::Node)),
+          behavior: Behavior::BreakAll,
+          ends: {"{", "}"},
+          separator: ",",
+          pad: true)
+      elsif node.open
+        name + parameters + [" with *"]
+      else
+        name + parameters
+      end
     end
   end
 end

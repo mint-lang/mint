@@ -1,0 +1,68 @@
+exports:
+  - Button
+  - Panel
+  - Labels.label
+  - Labels.dark
+================================================================================
+component Button {
+  with theme : String = "light"
+
+  fun render : Html {
+    <span>theme</span>
+  }
+}
+
+component Panel {
+  fun render : Html {
+    provide { theme: "dark" } {
+      <Button/>
+    }
+  }
+}
+
+module Labels {
+  fun label : String {
+    with theme : String = "light" {
+      theme
+    }
+  }
+
+  fun dark : String {
+    provide { theme: "dark" } {
+      label()
+    }
+  }
+}
+--------------------------------------------------------------------------------
+import {
+  createElement as A,
+  embed as B
+} from "./runtime.js";
+
+export const
+  C = ({
+    a = `light`
+  }) => {
+    return A(`span`, {}, [a])
+  },
+  D = () => {
+    const b = `dark`;
+    return A(C, {
+      a: b
+    })
+  },
+  c = (d = `light`) => {
+    return d
+  },
+  e = () => {
+    const f = `dark`;
+    return c(f)
+  };
+
+export const
+  Button = B(C),
+  Panel = B(D),
+  Labels_label = (...g) => {
+    return c(undefined, ...g)
+  },
+  Labels_dark = e;

@@ -1,0 +1,43 @@
+component Test {
+  property name : String = "a"
+
+  with value : String = name
+
+  fun render : String {
+    value
+  }
+}
+--------------------------------------------------------------------------------
+░ ERROR (WITH_DEFAULT_NOT_GLOBAL) ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+
+The default value of a value can only use the constants, functions and types of
+modules, stores and providers, because it is used where nothing provides the
+value.
+
+It uses this:
+
+   ┌ errors/with_default_not_global:4:25
+   ├────────────────────────────────────
+  1│ component Test {
+  2│   property name : String = "a"
+  3│
+  4│   with value : String = name
+   │                         ⌃⌃⌃⌃
+  5│
+  6│   fun render : String {
+  7│     value
+  8│   }
+
+The value in question is here:
+
+   ┌ errors/with_default_not_global:4:3
+   ├───────────────────────────────────
+  1│ component Test {
+  2│   property name : String = "a"
+  3│
+  4│   with value : String = name
+   │   ⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃⌃
+  5│
+  6│   fun render : String {
+  7│     value
+  8│   }
